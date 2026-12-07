@@ -115,13 +115,22 @@ export default function CollectionPage({
     [categorySlug]
   )
 
+  const normalizeCat = (s = '') =>
+    String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+
   const filteredProducts = useMemo(() => {
+    const targetName = normalizeCat(activeCategoryObj?.name || '')
+    const targetShort = normalizeCat(activeCategoryObj?.shortName || '')
+    const targetSlug = normalizeCat(categorySlug || '')
+
     let result = products.filter((item) => {
+      const itemType = normalizeCat(item.type || '')
+      const itemRawCat = normalizeCat(item.raw?.category || '')
       const matchCat =
         !categorySlug ||
-        (item.type || '').toLowerCase().includes((activeCategoryObj?.name || categorySlug).replace(/-/g, ' ').toLowerCase()) ||
-        (item.type || '').toLowerCase().includes((activeCategoryObj?.shortName || '').toLowerCase()) ||
-        (item.raw?.category || '').toLowerCase().includes((activeCategoryObj?.name || categorySlug).replace(/-/g, ' ').toLowerCase())
+        (targetName && (itemType.includes(targetName) || itemRawCat.includes(targetName))) ||
+        (targetShort && (itemType.includes(targetShort) || itemRawCat.includes(targetShort))) ||
+        (targetSlug && (itemType.includes(targetSlug) || itemRawCat.includes(targetSlug)))
       const matchType = selectedType === 'All Types' || item.type === selectedType
       const matchModel = selectedModel === 'All Models' || item.model === selectedModel
       const matchStock = !inStockOnly || item.inStock
