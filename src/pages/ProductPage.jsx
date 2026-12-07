@@ -757,7 +757,7 @@ export default function ProductPage({
                           <span>{rev.date}</span>
                         </div>
                         <div className="flex items-center text-[#FECD08] mb-2">
-                          {[...Array(rev.rating)].map((_, j) => (
+                          {[...Array(Math.max(0, Math.min(5, Math.round(Number(rev.rating) || 5))))].map((_, j) => (
                             <Star key={j} className="w-3.5 h-3.5 fill-[#FECD08] text-[#FECD08]" />
                           ))}
                         </div>

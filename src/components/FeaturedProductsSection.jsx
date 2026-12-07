@@ -335,7 +335,7 @@ function ProductCard({ product, isAdded, onAddToCart, onSelectProduct }) {
           {/* Star Rating & Review Count */}
           <div className="flex items-center gap-1.5 sm:gap-2 mt-1.5 sm:mt-2.5">
             <div className="flex items-center text-[#FECD08]">
-              {[...Array(product.rating)].map((_, i) => (
+              {[...Array(Math.max(0, Math.min(5, Math.round(Number(product.rating) || 5))))].map((_, i) => (
                 <Star
                   key={i}
                   className="w-3 h-3 sm:w-4 sm:h-4 fill-[#FECD08] text-[#FECD08]"
