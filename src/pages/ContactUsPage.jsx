@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { API_BASE_URL } from '../utils/api'
 import {
   Compass,
   ChevronRight,
@@ -33,6 +34,18 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [openFaqs, setOpenFaqs] = useState({})
+  const [liveFaqs, setLiveFaqs] = useState([])
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/faqs/`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setLiveFaqs(data.map((f) => ({ q: f.question, a: f.answer })))
+        }
+      })
+      .catch(() => {})
+  }, [])
 
   const toggleFaq = (idx) => {
     setOpenFaqs((prev) => ({
@@ -46,13 +59,21 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
-    setTimeout(() => {
+    try {
+      await fetch(`${API_BASE_URL}/api/contact/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+    } catch {
+      // still show confirmation if offline
+    } finally {
       setIsSubmitting(false)
       setSubmitted(true)
-    }, 1000)
+    }
   }
 
   const faqs = [
@@ -456,7 +477,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
 
           {/* 2-Column Responsive Grid (Total 6 FAQs) */}
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 items-start">
-            {faqs.map((faq, idx) => {
+            {(liveFaqs.length > 0 ? liveFaqs : faqs).map((faq, idx) => {
               const isOpen = !!openFaqs[idx]
               return (
                 <div

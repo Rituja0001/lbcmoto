@@ -46,10 +46,11 @@ export default function FloatingSocialReviews({ followerCount = '10.6K' }) {
           <X className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
         </button>
 
-        {/* 1. Google Reviews Card (Pinned flush to left edge, exact match to reference) */}
+        {/* 1. Google Reviews Card */}
         <a
-          href="#"
-          onClick={(e) => e.preventDefault()}
+          href={googleReviewsLink}
+          target="_blank"
+          rel="noopener noreferrer"
           className="p-3 flex flex-col items-center justify-center text-center hover:bg-slate-50 transition-colors group/card border-b border-slate-100 cursor-pointer"
         >
           {/* Authentic Google Multi-Color "G" */}
@@ -91,10 +92,11 @@ export default function FloatingSocialReviews({ followerCount = '10.6K' }) {
           </div>
         </a>
 
-        {/* 2. Instagram Followers Card (Displaying Follower Count) */}
+        {/* 2. Instagram Followers Card */}
         <a
-          href="#"
-          onClick={(e) => e.preventDefault()}
+          href={instagramLink}
+          target="_blank"
+          rel="noopener noreferrer"
           className="p-3 flex flex-col items-center justify-center text-center hover:bg-slate-50 transition-colors group/card rounded-br-2xl cursor-pointer"
         >
           {/* Authentic Gradient Instagram Camera Icon */}

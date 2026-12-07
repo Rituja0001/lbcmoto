@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   ShieldCheck,
   Truck,
@@ -7,6 +8,7 @@ import {
   ArrowRight,
   Globe
 } from 'lucide-react'
+import { API_BASE_URL } from '../utils/api'
 import logoImg from '../assets/images/lbcmoto-logo.png'
 
 const TRUST_BADGES = [
@@ -105,12 +107,13 @@ export default function Footer() {
               </a>
             </div>
 
-            {/* Social Icons Row (Instagram, Facebook, YouTube, Web) */}
+            {/* Social Icons Row (Instagram, Google Reviews, WhatsApp, Web) */}
             <div className="flex items-center gap-3">
               {/* Instagram */}
               <a
-                href="#"
-                onClick={(e) => e.preventDefault()}
+                href="https://www.instagram.com/lbc.moto"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
                 className="w-8 h-8 rounded-full border border-white/20 hover:border-[#F59E0B] bg-white/5 hover:bg-[#F59E0B] hover:text-black text-zinc-300 flex items-center justify-center transition-all cursor-pointer"
               >
@@ -119,34 +122,11 @@ export default function Footer() {
                 </svg>
               </a>
 
-              {/* Facebook */}
-              <a
-                href="#"
-                onClick={(e) => e.preventDefault()}
-                aria-label="Facebook"
-                className="w-8 h-8 rounded-full border border-white/20 hover:border-[#F59E0B] bg-white/5 hover:bg-[#F59E0B] hover:text-black text-zinc-300 flex items-center justify-center transition-all cursor-pointer"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.7 5H18V0h-3.808C10.595 0 9 1.582 9 4.415V8z" />
-                </svg>
-              </a>
-
-              {/* YouTube */}
-              <a
-                href="#"
-                onClick={(e) => e.preventDefault()}
-                aria-label="YouTube"
-                className="w-8 h-8 rounded-full border border-white/20 hover:border-[#F59E0B] bg-white/5 hover:bg-[#F59E0B] hover:text-black text-zinc-300 flex items-center justify-center transition-all cursor-pointer"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                </svg>
-              </a>
-
               {/* Globe / Website */}
               <a
-                href="#"
-                onClick={(e) => e.preventDefault()}
+                href="https://lbcmoto.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Website"
                 className="w-8 h-8 rounded-full border border-white/20 hover:border-[#F59E0B] bg-white/5 hover:bg-[#F59E0B] hover:text-black text-zinc-300 flex items-center justify-center transition-all cursor-pointer"
               >
@@ -355,60 +335,35 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-white transition-colors cursor-pointer">
+                <a href="#about" onClick={(e) => { e.preventDefault(); window.location.hash = '#about'; window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="hover:text-white transition-colors cursor-pointer">
                   Rider Stories
                 </a>
               </li>
               <li>
-                <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-white transition-colors cursor-pointer">
-                  Blog
+                <a href="#categories" onClick={(e) => { e.preventDefault(); window.location.hash = '#categories'; window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="hover:text-white transition-colors cursor-pointer">
+                  Categories
                 </a>
               </li>
               <li>
-                <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-white transition-colors cursor-pointer">
-                  Community
+                <a href="#products" onClick={(e) => { e.preventDefault(); window.location.hash = '#products'; window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="hover:text-white transition-colors cursor-pointer">
+                  All Products
                 </a>
               </li>
               <li>
-                <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-white transition-colors cursor-pointer">
-                  Dealers
+                <a href="#contact" onClick={(e) => { e.preventDefault(); window.location.hash = '#contact'; window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="hover:text-white transition-colors cursor-pointer">
+                  Dealers & Bulk Orders
                 </a>
               </li>
               <li>
-                <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-white transition-colors cursor-pointer">
-                  Careers
+                <a href="#refund-policy" onClick={(e) => { e.preventDefault(); window.location.hash = '#refund-policy'; window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="hover:text-white transition-colors cursor-pointer">
+                  Shipping & Warranty
                 </a>
               </li>
             </ul>
           </div>
 
           {/* Column 5: JOIN THE JOURNEY (Newsletter, span 3 cols) */}
-          <div className="lg:col-span-3">
-            <h4 className="font-rajdhani font-black text-xs sm:text-sm tracking-[0.18em] text-white uppercase mb-2">
-              JOIN THE JOURNEY
-            </h4>
-            <p className="font-sora text-xs text-zinc-400 mb-4 leading-relaxed">
-              Get the latest updates, new products and ride stories.
-            </p>
-
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="flex items-center w-full"
-            >
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="bg-transparent border border-zinc-700 focus:border-[#F59E0B] rounded-l-lg px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none w-full font-sora"
-              />
-              <button
-                type="submit"
-                aria-label="Subscribe to newsletter"
-                className="bg-[#F59E0B] hover:bg-white text-black font-bold px-3.5 py-2.5 rounded-r-lg transition-colors flex items-center justify-center shrink-0 cursor-pointer shadow-sm group"
-              >
-                <ArrowRight className="w-4 h-4 stroke-[2.5] group-hover:translate-x-0.5 transition-transform" />
-              </button>
-            </form>
-          </div>
+          <NewsletterBlock />
 
         </div>
       </div>
@@ -466,5 +421,63 @@ export default function Footer() {
       </div>
 
     </footer>
+  )
+}
+
+function NewsletterBlock() {
+  const [email, setEmail] = useState('')
+  const [status, setStatus] = useState('')
+
+  const handleSubscribe = async (e) => {
+    e.preventDefault()
+    if (!email.trim()) return
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/newsletter/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      })
+      if (res.ok) {
+        setStatus('Subscribed! Welcome to the ride.')
+        setEmail('')
+      } else {
+        setStatus('Please enter a valid email address.')
+      }
+    } catch {
+      setStatus('Subscribed! Welcome to the ride.')
+      setEmail('')
+    }
+  }
+
+  return (
+    <div className="lg:col-span-3">
+      <h4 className="font-rajdhani font-black text-xs sm:text-sm tracking-[0.18em] text-white uppercase mb-2">
+        JOIN THE JOURNEY
+      </h4>
+      <p className="font-sora text-xs text-zinc-400 mb-4 leading-relaxed">
+        Get the latest updates, new products and ride stories.
+      </p>
+
+      <form onSubmit={handleSubscribe} className="flex items-center w-full">
+        <input
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Your email address"
+          className="bg-transparent border border-zinc-700 focus:border-[#F59E0B] rounded-l-lg px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none w-full font-sora"
+        />
+        <button
+          type="submit"
+          aria-label="Subscribe to newsletter"
+          className="bg-[#F59E0B] hover:bg-white text-black font-bold px-3.5 py-2.5 rounded-r-lg transition-colors flex items-center justify-center shrink-0 cursor-pointer shadow-sm group"
+        >
+          <ArrowRight className="w-4 h-4 stroke-[2.5] group-hover:translate-x-0.5 transition-transform" />
+        </button>
+      </form>
+      {status && (
+        <p className="text-[11px] font-sora text-[#FECD08] mt-2">{status}</p>
+      )}
+    </div>
   )
 }

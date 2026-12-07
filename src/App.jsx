@@ -24,6 +24,16 @@ function AppContent() {
     return "garmin-zumo-xt2";
   });
 
+  const [selectedCategorySlug, setSelectedCategorySlug] = useState(() => {
+    if (typeof window !== "undefined") {
+      const hash = window.location.hash;
+      if (hash.startsWith("#products/")) {
+        return hash.replace("#products/", "");
+      }
+    }
+    return "";
+  });
+
   const [currentPage, setCurrentPage] = useState(() => {
     if (typeof window !== "undefined") {
       const hash = window.location.hash;
@@ -86,6 +96,8 @@ function AppContent() {
         setCurrentPage("categories");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (hash.startsWith("#products")) {
+        const catSlug = hash.startsWith("#products/") ? hash.replace("#products/", "") : "";
+        setSelectedCategorySlug(catSlug);
         setCurrentPage("products");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (hash === "#cart") {
@@ -135,7 +147,9 @@ function AppContent() {
     if (page === "categories") {
       window.location.hash = "#categories";
     } else if (page === "products") {
-      window.location.hash = "#products";
+      const catSlug = param || "";
+      setSelectedCategorySlug(catSlug);
+      window.location.hash = catSlug ? `#products/${catSlug}` : "#products";
     } else if (page === "cart") {
       window.location.hash = "#cart";
     } else if (page === "checkout") {
@@ -177,11 +191,12 @@ function AppContent() {
       {currentPage === "categories" ? (
         <CategoriesPage
           onNavigateHome={() => handleNavigate("home")}
-          onNavigateCollection={() => handleNavigate("products")}
+          onNavigateCollection={(catSlug) => handleNavigate("products", catSlug)}
           onSelectProduct={handleSelectProduct}
         />
       ) : currentPage === "products" ? (
         <CollectionPage
+          categorySlug={selectedCategorySlug}
           onNavigateHome={() => handleNavigate("home")}
           onNavigateCategories={() => handleNavigate("categories")}
           onSelectProduct={handleSelectProduct}

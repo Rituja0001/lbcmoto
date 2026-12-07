@@ -1,4 +1,5 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
+import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
 import {
   Star,
   ShoppingCart,
@@ -110,9 +111,35 @@ const FEATURED_PRODUCTS = [
 ]
 
 export default function FeaturedProductsSection({ onSelectProduct, onNavigateCategories }) {
+  const [featuredProducts, setFeaturedProducts] = useState(FEATURED_PRODUCTS)
   const [viewMode, setViewMode] = useState('grid') // 'grid' (2 rows) or 'slider'
   const [addedItems, setAddedItems] = useState({})
   const sliderRef = useRef(null)
+
+  useEffect(() => {
+    let active = true
+    fetch(`${API_BASE_URL}/api/products/`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
+      .then((data) => {
+        if (!active || !Array.isArray(data) || data.length === 0) return
+        const mapped = data.map((p) => ({
+          id: p.slug || String(p.id),
+          dbId: p.id,
+          name: p.title,
+          category: p.category || 'Accessories',
+          price: Number(p.price || 0),
+          originalPrice: p.old_price ? Number(p.old_price) : Math.round(Number(p.price || 0) * 1.15),
+          rating: Number(p.rating || 5),
+          badge: p.is_sale ? 'BESTSELLER' : null,
+          badgeColor: p.is_sale ? 'bg-[#FECD08] text-[#212121]' : undefined,
+          image: resolveMediaUrl(p.image),
+        }))
+        const seen = new Set(mapped.map((m) => m.id))
+        setFeaturedProducts([...mapped, ...FEATURED_PRODUCTS.filter((f) => !seen.has(f.id))].slice(0, 10))
+      })
+      .catch(() => {})
+    return () => { active = false }
+  }, [])
 
   const { addToCart } = useCart()
 
@@ -233,7 +260,7 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
         {viewMode === 'grid' ? (
           /* 1. Mobile-Optimized 2-Column Grid (5 columns on desktop) */
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
-            {FEATURED_PRODUCTS.map((product) => (
+            {featuredProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
@@ -251,7 +278,7 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
               className="flex gap-3 sm:gap-6 overflow-x-auto scroll-smooth pb-4 no-scrollbar snap-x snap-mandatory"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
-              {FEATURED_PRODUCTS.map((product) => (
+              {featuredProducts.map((product) => (
                 <div
                   key={product.id}
                   className="w-[175px] sm:w-[280px] shrink-0 snap-start"

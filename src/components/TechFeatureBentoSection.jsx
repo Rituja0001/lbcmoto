@@ -50,8 +50,12 @@ export default function TechFeatureBentoSection() {
           {/* Button */}
           <div className="relative z-10 pt-4 sm:pt-6">
             <a
-              href="#"
-              onClick={(e) => e.preventDefault()}
+              href="#products/asmax-intercoms-chin-mounts"
+              onClick={(e) => {
+                e.preventDefault()
+                window.location.hash = '#products/asmax-intercoms-chin-mounts'
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
               className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#FECD08] hover:bg-[#e5b807] text-[#212121] font-rajdhani font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 shadow-xl shadow-[#FECD08]/20 cursor-pointer group/btn"
             >
               <span>SHOP INTERCOMS</span>
@@ -100,8 +104,12 @@ export default function TechFeatureBentoSection() {
           {/* Button */}
           <div className="relative z-10 pt-4 sm:pt-6">
             <a
-              href="#"
-              onClick={(e) => e.preventDefault()}
+              href="#products/auxiliary-lights-fog-lights"
+              onClick={(e) => {
+                e.preventDefault()
+                window.location.hash = '#products/auxiliary-lights-fog-lights'
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
               className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#FECD08] hover:bg-[#e5b807] text-[#212121] font-rajdhani font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 shadow-xl shadow-[#FECD08]/20 cursor-pointer group/btn"
             >
               <span>SHOP AUX LIGHTS</span>

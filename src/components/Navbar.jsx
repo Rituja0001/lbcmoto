@@ -10,6 +10,8 @@ import {
   Compass
 } from 'lucide-react'
 import { navigationData } from '../data/navigationData'
+import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
+import { COLLECTION_PRODUCTS } from '../data/collectionData'
 import logoImg from '../assets/images/lbcmoto-logo.png'
 import { useCart } from '../context/CartContext'
 
@@ -21,11 +23,57 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileExpandedCat, setMobileExpandedCat] = useState(null)
   const [searchQuery, setSearchQuery] = useState('')
+  const [searchResults, setSearchResults] = useState([])
+  const [searchLoading, setSearchLoading] = useState(false)
+  const [showSearchDropdown, setShowSearchDropdown] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const { cartCount } = useCart()
 
+  const searchRef = useRef(null)
   const dropdownRef = useRef(null)
   const timeoutRef = useRef(null)
+
+  useEffect(() => {
+    const trimmed = searchQuery.trim()
+    if (!trimmed) {
+      setSearchResults([])
+      setShowSearchDropdown(false)
+      return
+    }
+    const timer = setTimeout(async () => {
+      setSearchLoading(true)
+      setShowSearchDropdown(true)
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/products/?search=${encodeURIComponent(trimmed)}`)
+        if (res.ok) {
+          const data = await res.json()
+          if (Array.isArray(data) && data.length > 0) {
+            setSearchResults(data.slice(0, 6))
+            setSearchLoading(false)
+            return
+          }
+        }
+      } catch {
+        // fallback below
+      }
+      const q = trimmed.toLowerCase()
+      const localMatches = COLLECTION_PRODUCTS.filter(
+        (p) => p.name.toLowerCase().includes(q) || p.type.toLowerCase().includes(q)
+      ).map((p) => ({ id: p.id, slug: p.id, title: p.name, price: p.price, image: p.image }))
+      setSearchResults(localMatches.slice(0, 6))
+      setSearchLoading(false)
+    }, 280)
+    return () => clearTimeout(timer)
+  }, [searchQuery])
+
+  const handleSelectSearchResult = (item) => {
+    const slug = item.slug || item.id
+    setSearchQuery('')
+    setShowSearchDropdown(false)
+    setMobileMenuOpen(false)
+    if (onNavigate) onNavigate('product', slug)
+    else window.location.hash = `#product/${slug}`
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,6 +87,9 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setActiveDropdown(null)
+      }
+      if (searchRef.current && !searchRef.current.contains(e.target)) {
+        setShowSearchDropdown(false)
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
@@ -181,22 +232,70 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
             <div className="flex items-center gap-3 sm:gap-4 shrink-0">
               
               {/* Capsule Search Bar */}
-              <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-md transition-all">
-                <Search className="w-4 h-4 text-white/70 shrink-0" />
-                <input
-                  type="text"
-                  placeholder="Search products..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-transparent text-xs text-white placeholder-white/50 focus:outline-none w-28 lg:w-36 font-sora"
-                />
+              <div ref={searchRef} className="hidden sm:flex items-center relative">
+                <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-md transition-all">
+                  <Search className="w-4 h-4 text-white/70 shrink-0" />
+                  <input
+                    type="text"
+                    placeholder="Search products..."
+                    value={searchQuery}
+                    onFocus={() => { if (searchQuery.trim()) setShowSearchDropdown(true) }}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && searchResults.length > 0) {
+                        handleSelectSearchResult(searchResults[0])
+                      }
+                    }}
+                    className="bg-transparent text-xs text-white placeholder-white/50 focus:outline-none w-28 lg:w-36 font-sora"
+                  />
+                  {searchQuery && (
+                    <button type="button" onClick={() => { setSearchQuery(''); setShowSearchDropdown(false) }} className="text-white/50 hover:text-white cursor-pointer">
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                {showSearchDropdown && searchQuery.trim() && (
+                  <div className="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-[#10141D] border border-white/15 shadow-2xl overflow-hidden z-[60]">
+                    {searchLoading ? (
+                      <div className="p-4 text-xs text-zinc-400 font-sora">Searching products...</div>
+                    ) : searchResults.length > 0 ? (
+                      <div className="divide-y divide-white/10 max-h-80 overflow-y-auto">
+                        {searchResults.map((item) => (
+                          <button
+                            key={item.slug || item.id}
+                            type="button"
+                            onClick={() => handleSelectSearchResult(item)}
+                            className="w-full flex items-center gap-3 p-3 hover:bg-white/5 text-left transition-colors cursor-pointer"
+                          >
+                            <img
+                              src={resolveMediaUrl(item.image)}
+                              alt={item.title}
+                              className="w-11 h-11 rounded-lg object-cover bg-black/40 shrink-0"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <div className="text-xs font-semibold text-white truncate">{item.title}</div>
+                              <div className="text-xs font-rajdhani font-bold text-[#FECD08]">₹{Number(item.price || 0).toLocaleString()}</div>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="p-4 text-xs text-zinc-400 font-sora">No products found for "{searchQuery}"</div>
+                    )}
+                  </div>
+                )}
               </div>
 
-              {/* User / Account Icon */}
+              {/* User / Support Icon */}
               <button
                 type="button"
-                onClick={(e) => e.preventDefault()}
-                aria-label="Account"
+                onClick={() => {
+                  if (onNavigate) onNavigate('contact')
+                  else window.location.hash = '#contact'
+                }}
+                aria-label="Support & Account"
+                title="Rider Support"
                 className="w-9 h-9 rounded-full flex items-center justify-center text-white/90 hover:text-[#FECD08] transition-colors cursor-pointer"
               >
                 <User className="w-5 h-5 stroke-[2]" />
@@ -351,9 +450,26 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                 <input
                   type="text"
                   placeholder="Search products..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   className="bg-transparent text-xs text-white placeholder-white/40 focus:outline-none w-full font-sora"
                 />
               </div>
+              {searchQuery.trim() && searchResults.length > 0 && (
+                <div className="mt-2 rounded-xl bg-black/50 border border-white/10 divide-y divide-white/10 max-h-48 overflow-y-auto">
+                  {searchResults.map((item) => (
+                    <button
+                      key={item.slug || item.id}
+                      type="button"
+                      onClick={() => handleSelectSearchResult(item)}
+                      className="w-full flex items-center gap-2.5 p-2.5 text-left hover:bg-white/5 cursor-pointer"
+                    >
+                      <img src={resolveMediaUrl(item.image)} alt={item.title} className="w-8 h-8 rounded object-cover" />
+                      <span className="text-xs text-white truncate flex-1">{item.title}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {/* Direct Browse Categories Button */}
               <button

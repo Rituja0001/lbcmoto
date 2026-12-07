@@ -15,12 +15,14 @@ import {
   Eye
 } from 'lucide-react'
 import { COLLECTION_PRODUCTS, COLLECTION_FILTERS } from '../data/collectionData'
+import { CATEGORIES_DATA } from '../data/categoriesData'
 import { API_BASE_URL, mapBackendProductToCard } from '../utils/api'
 import { useCart } from '../context/CartContext'
 import Footer from '../components/Footer'
 import heroBg from '../assets/images/hero-banner.webp'
 
 export default function CollectionPage({
+  categorySlug = '',
   onNavigateHome,
   onNavigateCategories,
   onSelectProduct
@@ -88,6 +90,7 @@ export default function CollectionPage({
   }, [products])
 
   const [addedItems, setAddedItems] = useState({})
+  const [notifiedItems, setNotifiedItems] = useState({})
 
   const toggleWishlist = (id, e) => {
     e.stopPropagation()
@@ -107,12 +110,22 @@ export default function CollectionPage({
   }
 
   // Filter & Sort Logic
+  const activeCategoryObj = useMemo(
+    () => CATEGORIES_DATA.find((c) => c.id === categorySlug) || null,
+    [categorySlug]
+  )
+
   const filteredProducts = useMemo(() => {
     let result = products.filter((item) => {
+      const matchCat =
+        !categorySlug ||
+        (item.type || '').toLowerCase().includes((activeCategoryObj?.name || categorySlug).replace(/-/g, ' ').toLowerCase()) ||
+        (item.type || '').toLowerCase().includes((activeCategoryObj?.shortName || '').toLowerCase()) ||
+        (item.raw?.category || '').toLowerCase().includes((activeCategoryObj?.name || categorySlug).replace(/-/g, ' ').toLowerCase())
       const matchType = selectedType === 'All Types' || item.type === selectedType
       const matchModel = selectedModel === 'All Models' || item.model === selectedModel
       const matchStock = !inStockOnly || item.inStock
-      return matchType && matchModel && matchStock
+      return matchCat && matchType && matchModel && matchStock
     })
 
     if (sortBy === 'price-low') {
@@ -126,7 +139,7 @@ export default function CollectionPage({
     }
 
     return result
-  }, [products, selectedType, selectedModel, inStockOnly, sortBy])
+  }, [products, categorySlug, activeCategoryObj, selectedType, selectedModel, inStockOnly, sortBy])
 
   const hasActiveFilters =
     selectedType !== 'All Types' ||
@@ -181,7 +194,9 @@ export default function CollectionPage({
               CATEGORIES
             </button>
             <ChevronRight className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
-            <span className="text-[#FECD08] shrink-0">ALL PRODUCTS</span>
+            <span className="text-[#FECD08] shrink-0">
+              {activeCategoryObj ? activeCategoryObj.name.toUpperCase() : 'ALL PRODUCTS'}
+            </span>
           </nav>
 
           {/* Header Title & Tagline matching Categories Page */}
@@ -558,19 +573,21 @@ export default function CollectionPage({
                                 handleAddToCart(product, e)
                               } else {
                                 e.stopPropagation()
-                                alert(`We will notify you once ${product.name} is back in stock!`)
+                                setNotifiedItems((prev) => ({ ...prev, [product.id]: true }))
                               }
                             }}
                             className={`flex-1 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg sm:rounded-xl font-rajdhani font-black text-[10px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-1 sm:gap-1.5 transition-all duration-200 cursor-pointer shadow-md ${
                               !product.inStock
-                                ? 'bg-white/5 text-zinc-500 border border-white/10 hover:text-white'
+                                ? notifiedItems[product.id]
+                                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                                  : 'bg-white/5 text-zinc-500 border border-white/10 hover:text-white'
                                 : isAdded
                                 ? 'bg-white text-slate-950 font-black shadow-white/20'
                                 : 'bg-[#FECD08] hover:bg-white text-slate-950 shadow-[#FECD08]/15'
                             }`}
                           >
                             {!product.inStock ? (
-                              <span>NOTIFY</span>
+                              <span>{notifiedItems[product.id] ? 'NOTIFIED ✓' : 'NOTIFY'}</span>
                             ) : isAdded ? (
                               <>
                                 <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />

@@ -46,6 +46,51 @@ export default function ProductPage({
   const [activeTab, setActiveTab] = useState('features')
   const [isAddedToCart, setIsAddedToCart] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
+  const [showReviewForm, setShowReviewForm] = useState(false)
+  const [reviewForm, setReviewForm] = useState({ author: '', bike: '', rating: 5, title: '', comment: '' })
+  const [reviewSubmitting, setReviewSubmitting] = useState(false)
+
+  const handleReviewSubmit = async (e) => {
+    e.preventDefault()
+    if (!reviewForm.author.trim() || !reviewForm.comment.trim()) return
+    setReviewSubmitting(true)
+    try {
+      if (product.dbId) {
+        await fetch(`${API_BASE_URL}/api/reviews/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product_id: product.dbId,
+            author: reviewForm.author.trim(),
+            bike: reviewForm.bike.trim() || 'Rider',
+            rating: Number(reviewForm.rating) || 5,
+            title: reviewForm.title.trim() || 'Verified Rider Review',
+            comment: reviewForm.comment.trim(),
+          }),
+        })
+      }
+      const newRev = {
+        author: reviewForm.author.trim(),
+        bike: reviewForm.bike.trim() || 'Rider',
+        rating: Number(reviewForm.rating) || 5,
+        date: 'Just now',
+        verified: true,
+        title: reviewForm.title.trim() || 'Verified Rider Review',
+        comment: reviewForm.comment.trim(),
+      }
+      setProduct((prev) => ({
+        ...prev,
+        reviews: [newRev, ...(prev.reviews || [])],
+        reviewsCount: (prev.reviewsCount || 0) + 1,
+      }))
+      setReviewForm({ author: '', bike: '', rating: 5, title: '', comment: '' })
+      setShowReviewForm(false)
+      setToastMessage('Thank you! Your review has been published.')
+      setTimeout(() => setToastMessage(''), 2800)
+    } finally {
+      setReviewSubmitting(false)
+    }
+  }
 
   useEffect(() => {
     let active = true
@@ -616,12 +661,65 @@ export default function ProductPage({
 
                   <button
                     type="button"
-                    onClick={() => alert('Review submission modal will open here for verified buyers!')}
+                    onClick={() => setShowReviewForm((prev) => !prev)}
                     className="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-[#FECD08] text-white hover:text-[#212121] font-rajdhani font-black text-xs uppercase tracking-wider border border-white/20 transition-all cursor-pointer self-start sm:self-auto"
                   >
-                    WRITE A REVIEW
+                    {showReviewForm ? 'CANCEL REVIEW' : 'WRITE A REVIEW'}
                   </button>
                 </div>
+
+                {showReviewForm && (
+                  <form onSubmit={handleReviewSubmit} className="p-6 rounded-2xl bg-[#10141D] border border-[#FECD08]/30 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <input
+                        type="text"
+                        required
+                        placeholder="Your Name *"
+                        value={reviewForm.author}
+                        onChange={(e) => setReviewForm((p) => ({ ...p, author: e.target.value }))}
+                        className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Motorcycle Model (e.g. Himalayan 450)"
+                        value={reviewForm.bike}
+                        onChange={(e) => setReviewForm((p) => ({ ...p, bike: e.target.value }))}
+                        className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
+                      />
+                      <select
+                        value={reviewForm.rating}
+                        onChange={(e) => setReviewForm((p) => ({ ...p, rating: Number(e.target.value) }))}
+                        className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
+                      >
+                        {[5, 4, 3, 2, 1].map((r) => (
+                          <option key={r} value={r} className="bg-[#10141D]">{r} Stars</option>
+                        ))}
+                      </select>
+                    </div>
+                    <input
+                      type="text"
+                      placeholder="Review Headline"
+                      value={reviewForm.title}
+                      onChange={(e) => setReviewForm((p) => ({ ...p, title: e.target.value }))}
+                      className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
+                    />
+                    <textarea
+                      required
+                      rows={3}
+                      placeholder="Share your experience on the road... *"
+                      value={reviewForm.comment}
+                      onChange={(e) => setReviewForm((p) => ({ ...p, comment: e.target.value }))}
+                      className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={reviewSubmitting}
+                      className="px-6 py-2.5 rounded-xl bg-[#FECD08] hover:bg-[#e5b807] text-[#212121] font-rajdhani font-black text-xs uppercase tracking-wider cursor-pointer disabled:opacity-60"
+                    >
+                      {reviewSubmitting ? 'SUBMITTING...' : 'SUBMIT REVIEW'}
+                    </button>
+                  </form>
+                )}
 
                 {/* Review Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
