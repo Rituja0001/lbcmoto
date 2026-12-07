@@ -130,6 +130,9 @@ export default function ProductPage({
         if (active) {
           setProduct(mapped)
           setSelectedBundleId(mapped.bundles?.[0]?.id || 'standard')
+          const tv = mapped.tabVisibility || { features: true, specs: true, inTheBox: true, reviews: true }
+          const firstVisible = ['features', 'specs', 'inTheBox', 'reviews'].find((k) => tv[k] !== false)
+          if (firstVisible) setActiveTab(firstVisible)
         }
       })
       .catch(() => {})
@@ -288,12 +291,15 @@ export default function ProductPage({
               ))}
             </div>
 
-            {/* Key Tech Chips below Gallery (Dynamic from Specs/Features) */}
+            {/* Key Tech Chips below Gallery (Dynamic from Admin 4 Quick Badges or Specs) */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
-              {(product.specs || []).slice(0, 4).map((sp, idx) => (
+              {(product.techChips && product.techChips.length > 0
+                ? product.techChips
+                : (product.specs || []).slice(0, 4).map((s) => ({ title: s.label, subtitle: s.value }))
+              ).map((chip, idx) => (
                 <div key={idx} className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-center">
-                  <div className="text-[#FECD08] font-rajdhani font-black text-xs sm:text-sm truncate">{sp.label}</div>
-                  <div className="text-[10px] text-zinc-400 font-sora truncate">{sp.value}</div>
+                  <div className="text-[#FECD08] font-rajdhani font-black text-xs sm:text-sm truncate">{chip.title}</div>
+                  <div className="text-[10px] text-zinc-400 font-sora truncate">{chip.subtitle}</div>
                 </div>
               ))}
             </div>
@@ -525,6 +531,23 @@ export default function ProductPage({
               </div>
             </div>
 
+            {/* Warranty Disclaimer (Controlled by Admin Toggle) */}
+            {product.showWarrantyDisclaimer !== false && (
+              <div className="pt-3 border-t border-white/10 text-[#FECD08] font-sora text-[11px] leading-relaxed italic space-y-1.5">
+                <div className="font-bold uppercase tracking-wide">WARRANTY DISCLAIMER:</div>
+                <div>
+                  <u className="font-bold">What is Covered:</u>
+                  <div>The warranty applies strictly to manufacturing defects in materials and workmanship.</div>
+                </div>
+                <div>
+                  <u className="font-bold">What is NOT Covered:</u>
+                  <div>Power Wash Damage: Damage caused by high-pressure water jets, power washers, or direct high-pressure spraying is strictly excluded from warranty coverage.</div>
+                  <div>High pressure can force water past the IP67 seals.</div>
+                  <div>Physical Damage: Any damage resulting from drops, crashes, impacts, misuse, alterations, or improper installation will void the warranty.</div>
+                </div>
+              </div>
+            )}
+
           </div>
 
         </div>
@@ -541,7 +564,9 @@ export default function ProductPage({
               { id: 'specs', label: 'Tech Specifications', icon: Sliders },
               { id: 'inTheBox', label: "What's In The Box", icon: Box },
               { id: 'reviews', label: `Rider Reviews (${product.reviewsCount})`, icon: Star }
-            ].map((tab) => {
+            ]
+              .filter((tab) => product.tabVisibility?.[tab.id] !== false)
+              .map((tab) => {
               const Icon = tab.icon
               const isSelected = activeTab === tab.id
               return (

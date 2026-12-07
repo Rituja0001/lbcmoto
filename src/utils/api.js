@@ -154,6 +154,9 @@ export function mapBackendProductToDetail(p) {
     inStock: Number(p.stock_quantity ?? 10) > 0,
     dispatchTime: "Ready to Dispatch within 24 Hours",
     images: gallery,
+    techChips: Array.isArray(p.tech_chips) && p.tech_chips.length > 0 ? p.tech_chips : null,
+    showWarrantyDisclaimer: p.show_warranty_disclaimer !== false,
+    tabVisibility: p.tab_visibility || { features: true, specs: true, inTheBox: true, reviews: true },
     features: parsedFeatures,
     bundles,
     specs: p.specifications
