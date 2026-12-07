@@ -208,16 +208,24 @@ export default function CollectionPage({
             </span>
           </nav>
 
-          {/* Header Title & Tagline matching Categories Page */}
+          {/* Header Title & Tagline matching Selected Category */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div className="max-w-2xl">
               <h1 className="font-rajdhani font-black text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white leading-[0.95] drop-shadow-md">
-                LBC MOTO <br className="hidden sm:inline" />
-                <span className="text-[#FECD08]">NAVIGATION & RADAR</span>
+                {activeCategoryObj ? (
+                  <span className="text-[#FECD08]">{activeCategoryObj.name}</span>
+                ) : (
+                  <>
+                    LBC MOTO <br className="hidden sm:inline" />
+                    <span className="text-[#FECD08]">ALL PRODUCTS</span>
+                  </>
+                )}
               </h1>
 
               <p className="font-sora text-xs sm:text-sm text-zinc-200 mt-2.5 leading-relaxed drop-shadow">
-                Precision CarPlay / Android Auto motorcycle cockpit screens, dual 4K dashcams, TPMS tire telemetry and blind spot radar detection.
+                {activeCategoryObj
+                  ? activeCategoryObj.desc
+                  : 'Precision CarPlay / Android Auto motorcycle cockpit screens, intercoms, auxiliary lighting, and touring gear.'}
               </p>
             </div>
           </div>

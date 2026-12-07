@@ -188,13 +188,13 @@ export default function CategoriesPage({ onNavigateHome, onNavigateCollection, o
             {filteredCategories.map((cat) => (
               <a
                 key={cat.id}
-                href="#"
+                href={`#categories/${cat.id}`}
                 onClick={(e) => {
                   e.preventDefault()
                   if (onNavigateCollection) {
                     onNavigateCollection(cat.id)
                   } else {
-                    window.location.hash = `#products/${cat.id}`
+                    window.location.hash = `#categories/${cat.id}`
                   }
                 }}
                 className="group relative rounded-2xl overflow-hidden bg-[#10141D] border border-white/10 hover:border-[#FECD08] transition-all duration-300 hover:shadow-2xl hover:shadow-[#FECD08]/15 hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer"

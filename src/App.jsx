@@ -27,6 +27,9 @@ function AppContent() {
   const [selectedCategorySlug, setSelectedCategorySlug] = useState(() => {
     if (typeof window !== "undefined") {
       const hash = window.location.hash;
+      if (hash.startsWith("#categories/")) {
+        return hash.replace("#categories/", "");
+      }
       if (hash.startsWith("#products/")) {
         return hash.replace("#products/", "");
       }
@@ -38,9 +41,12 @@ function AppContent() {
     if (typeof window !== "undefined") {
       const hash = window.location.hash;
       const path = window.location.pathname;
+      if (hash.startsWith("#categories/") || path.startsWith("/categories/")) {
+        return "products";
+      }
       if (
         hash === "#categories" ||
-        path.startsWith("/categories") ||
+        path === "/categories" ||
         path.startsWith("/category")
       ) {
         return "categories";
@@ -92,7 +98,12 @@ function AppContent() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash;
-      if (hash === "#categories") {
+      if (hash.startsWith("#categories/")) {
+        const catSlug = hash.replace("#categories/", "");
+        setSelectedCategorySlug(catSlug);
+        setCurrentPage("products");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (hash === "#categories") {
         setCurrentPage("categories");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (hash.startsWith("#products")) {
@@ -149,7 +160,7 @@ function AppContent() {
     } else if (page === "products") {
       const catSlug = param || "";
       setSelectedCategorySlug(catSlug);
-      window.location.hash = catSlug ? `#products/${catSlug}` : "#products";
+      window.location.hash = catSlug ? `#categories/${catSlug}` : "#products";
     } else if (page === "cart") {
       window.location.hash = "#cart";
     } else if (page === "checkout") {
