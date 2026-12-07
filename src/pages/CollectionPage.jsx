@@ -27,7 +27,8 @@ export default function CollectionPage({
   onNavigateCategories,
   onSelectProduct
 }) {
-  const [products, setProducts] = useState(COLLECTION_PRODUCTS)
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
   const [sortBy, setSortBy] = useState('featured')
   const [selectedType, setSelectedType] = useState('All Types')
   const [selectedModel, setSelectedModel] = useState('All Models')
@@ -41,32 +42,20 @@ export default function CollectionPage({
   const [modelOpen, setModelOpen] = useState(true)
 
   // Track chosen variant per product
-  const [selectedVariants, setSelectedVariants] = useState(() => {
-    const initial = {}
-    COLLECTION_PRODUCTS.forEach((p) => {
-      if (p.variants && p.variants.length > 0) {
-        initial[p.id] = p.variants[0]
-      }
-    })
-    return initial
-  })
+  const [selectedVariants, setSelectedVariants] = useState({})
 
   useEffect(() => {
     let active = true
+    setLoading(true)
     fetch(`${API_BASE_URL}/api/products/`)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
       .then((data) => {
-        if (!active || !Array.isArray(data) || data.length === 0) return
+        if (!active || !Array.isArray(data)) return
         const mapped = data.map(mapBackendProductToCard)
-        const existingSlugs = new Set(mapped.map((p) => p.id))
-        const merged = [
-          ...mapped,
-          ...COLLECTION_PRODUCTS.filter((p) => !existingSlugs.has(p.id)),
-        ]
-        setProducts(merged)
+        setProducts(mapped)
         setSelectedVariants((prev) => {
           const next = { ...prev }
-          merged.forEach((p) => {
+          mapped.forEach((p) => {
             if (!next[p.id] && p.variants?.length > 0) {
               next[p.id] = p.variants[0]
             }
@@ -75,6 +64,9 @@ export default function CollectionPage({
         })
       })
       .catch(() => {})
+      .finally(() => {
+        if (active) setLoading(false)
+      })
     return () => {
       active = false
     }

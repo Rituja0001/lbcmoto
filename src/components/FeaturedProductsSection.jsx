@@ -111,7 +111,7 @@ const FEATURED_PRODUCTS = [
 ]
 
 export default function FeaturedProductsSection({ onSelectProduct, onNavigateCategories }) {
-  const [featuredProducts, setFeaturedProducts] = useState(FEATURED_PRODUCTS)
+  const [featuredProducts, setFeaturedProducts] = useState([])
   const [viewMode, setViewMode] = useState('grid') // 'grid' (2 rows) or 'slider'
   const [addedItems, setAddedItems] = useState({})
   const sliderRef = useRef(null)
@@ -121,7 +121,7 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
     fetch(`${API_BASE_URL}/api/products/`)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
       .then((data) => {
-        if (!active || !Array.isArray(data) || data.length === 0) return
+        if (!active || !Array.isArray(data)) return
         const mapped = data.map((p) => ({
           id: p.slug || String(p.id),
           dbId: p.id,
@@ -134,8 +134,7 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
           badgeColor: p.is_sale ? 'bg-[#FECD08] text-[#212121]' : undefined,
           image: resolveMediaUrl(p.image),
         }))
-        const seen = new Set(mapped.map((m) => m.id))
-        setFeaturedProducts([...mapped, ...FEATURED_PRODUCTS.filter((f) => !seen.has(f.id))].slice(0, 10))
+        setFeaturedProducts(mapped.slice(0, 10))
       })
       .catch(() => {})
     return () => { active = false }

@@ -47,20 +47,14 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
         const res = await fetch(`${API_BASE_URL}/api/products/?search=${encodeURIComponent(trimmed)}`)
         if (res.ok) {
           const data = await res.json()
-          if (Array.isArray(data) && data.length > 0) {
-            setSearchResults(data.slice(0, 6))
-            setSearchLoading(false)
-            return
-          }
+          setSearchResults(Array.isArray(data) ? data.slice(0, 6) : [])
+          setSearchLoading(false)
+          return
         }
       } catch {
-        // fallback below
+        // ignore network error
       }
-      const q = trimmed.toLowerCase()
-      const localMatches = COLLECTION_PRODUCTS.filter(
-        (p) => p.name.toLowerCase().includes(q) || p.type.toLowerCase().includes(q)
-      ).map((p) => ({ id: p.id, slug: p.id, title: p.name, price: p.price, image: p.image }))
-      setSearchResults(localMatches.slice(0, 6))
+      setSearchResults([])
       setSearchLoading(false)
     }, 280)
     return () => clearTimeout(timer)
