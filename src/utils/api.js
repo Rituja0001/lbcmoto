@@ -68,8 +68,27 @@ export function mapBackendProductToDetail(p) {
     });
   }
 
+  const adminBundles =
+    Array.isArray(p.bundles) && p.bundles.length > 0
+      ? [
+          {
+            id: "standard",
+            name: "Standard Kit",
+            priceOffset: 0,
+            desc: "Standard standalone product package",
+          },
+          ...p.bundles.map((b, idx) => ({
+            id: String(b.id || idx),
+            name: b.name || `Bundle ${idx + 1}`,
+            priceOffset: Number(b.priceOffset || 0),
+            desc: b.desc || "Bundled accessory kit",
+          })),
+        ]
+      : null;
+
   const bundles =
-    Array.isArray(p.variants) && p.variants.length > 0
+    adminBundles ||
+    (Array.isArray(p.variants) && p.variants.length > 0
       ? p.variants.map((v, idx) => ({
           id: String(v.id || idx),
           name: v.color || `Option ${idx + 1}`,
@@ -83,6 +102,36 @@ export function mapBackendProductToDetail(p) {
             priceOffset: 0,
             desc: "Complete mounting hardware & wiring harness included",
           },
+        ]);
+
+  const cleanTagline = (p.description || "Engineered for Extreme Adventure & Touring")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const parsedFeatures =
+    Array.isArray(p.features) && p.features.length > 0
+      ? p.features
+      : p.feature
+      ? p.feature.split("\n").filter(Boolean).map((line) => ({
+          title: line.split(":")[0]?.trim() || "Key Feature",
+          desc: line.split(":").slice(1).join(":").trim() || line,
+        }))
+      : [
+          {
+            title: "Precision Built",
+            desc: cleanTagline,
+          },
+        ];
+
+  const parsedInTheBox =
+    Array.isArray(p.in_the_box) && p.in_the_box.length > 0
+      ? p.in_the_box
+      : [
+          p.title,
+          "Mounting Hardware & Brackets",
+          "Power / Wiring Harness",
+          "1-Year Official LBC Moto Warranty",
         ];
 
   return {
@@ -90,7 +139,7 @@ export function mapBackendProductToDetail(p) {
     dbId: p.id,
     slug: p.slug,
     name: p.title,
-    tagline: p.description || "Engineered for Extreme Adventure & Touring",
+    tagline: cleanTagline,
     brand: p.vendor || "LBC MOTO",
     category: p.category || "Navigation & Radar",
     categorySlug: "lbc-moto-navigation",
@@ -105,17 +154,7 @@ export function mapBackendProductToDetail(p) {
     inStock: Number(p.stock_quantity ?? 10) > 0,
     dispatchTime: "Ready to Dispatch within 24 Hours",
     images: gallery,
-    features: p.feature
-      ? p.feature.split("\n").filter(Boolean).map((line) => ({
-          title: line.split(":")[0]?.trim() || "Key Feature",
-          desc: line.split(":").slice(1).join(":").trim() || line,
-        }))
-      : [
-          {
-            title: "Precision Built",
-            desc: p.description || "Designed for rugged Indian highway & trail conditions.",
-          },
-        ],
+    features: parsedFeatures,
     bundles,
     specs: p.specifications
       ? p.specifications.split("\n").filter(Boolean).map((line) => ({
@@ -127,12 +166,7 @@ export function mapBackendProductToDetail(p) {
           { label: "Category", value: p.category || "Accessories" },
           { label: "SKU", value: p.sku || `LBC-${p.id}` },
         ],
-    inTheBox: [
-      p.title,
-      "Mounting Hardware & Brackets",
-      "Power / Wiring Harness",
-      "1-Year Official LBC Moto Warranty",
-    ],
+    inTheBox: parsedInTheBox,
     reviews: [],
     longDescription: p.long_description || "",
   };

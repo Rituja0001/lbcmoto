@@ -288,24 +288,14 @@ export default function ProductPage({
               ))}
             </div>
 
-            {/* Key Tech Chips below Gallery */}
+            {/* Key Tech Chips below Gallery (Dynamic from Specs/Features) */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
-              <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-center">
-                <div className="text-[#FECD08] font-rajdhani font-black text-sm">6.0" HD</div>
-                <div className="text-[10px] text-zinc-400 font-sora">Sunlight Screen</div>
-              </div>
-              <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-center">
-                <div className="text-[#FECD08] font-rajdhani font-black text-sm">IPX7</div>
-                <div className="text-[10px] text-zinc-400 font-sora">100% Waterproof</div>
-              </div>
-              <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-center">
-                <div className="text-[#FECD08] font-rajdhani font-black text-sm">ROUTING™</div>
-                <div className="text-[10px] text-zinc-400 font-sora">Curvy Roads</div>
-              </div>
-              <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-center">
-                <div className="text-[#FECD08] font-rajdhani font-black text-sm">MIL-STD</div>
-                <div className="text-[10px] text-zinc-400 font-sora">Vibration Proof</div>
-              </div>
+              {(product.specs || []).slice(0, 4).map((sp, idx) => (
+                <div key={idx} className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-center">
+                  <div className="text-[#FECD08] font-rajdhani font-black text-xs sm:text-sm truncate">{sp.label}</div>
+                  <div className="text-[10px] text-zinc-400 font-sora truncate">{sp.value}</div>
+                </div>
+              ))}
             </div>
 
           </div>
@@ -490,7 +480,7 @@ export default function ProductPage({
 
               {/* Direct WhatsApp Specialist Contact */}
               <a
-                href="https://wa.me/918888888888?text=Hi%20LBC%20Moto,%20I%20have%20questions%20about%20Garmin%20zumo%20XT2%20Motorcycle%20GPS"
+                href={`https://wa.me/919113267548?text=${encodeURIComponent(`Hi LBC Moto, I have questions about ${product.name}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-2.5 px-4 rounded-xl bg-[#FECD08]/10 hover:bg-[#FECD08]/20 border border-[#FECD08]/30 text-[#FECD08] font-rajdhani font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
@@ -514,7 +504,7 @@ export default function ProductPage({
                 <ShieldCheck className="w-5 h-5 text-[#FECD08] shrink-0" />
                 <div>
                   <div className="font-rajdhani font-bold text-xs text-white uppercase">1-Year Brand Warranty</div>
-                  <div className="text-[10px] text-zinc-400">Garmin India Official Service</div>
+                  <div className="text-[10px] text-zinc-400">LBC Moto Official Support</div>
                 </div>
               </div>
 
@@ -575,9 +565,10 @@ export default function ProductPage({
           {/* Tab Body Content */}
           <div className="mt-8">
             
-            {/* Tab 1: Features */}
+            {/* Tab 1: Features & Big Description */}
             {activeTab === 'features' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              <div className="space-y-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {product.features?.map((feat, i) => (
                   <div
                     key={i}
@@ -594,6 +585,13 @@ export default function ProductPage({
                     </p>
                   </div>
                 ))}
+                </div>
+
+                {product.longDescription && (
+                  <div className="p-6 sm:p-8 rounded-2xl bg-[#10141D] border border-white/10 prose prose-invert max-w-none prose-img:rounded-xl prose-img:mx-auto prose-headings:font-rajdhani prose-headings:text-white prose-a:text-[#FECD08]">
+                    <div dangerouslySetInnerHTML={{ __html: product.longDescription }} />
+                  </div>
+                )}
               </div>
             )}
 
@@ -605,7 +603,7 @@ export default function ProductPage({
                     Full Technical Specifications
                   </h3>
                   <span className="text-xs font-rajdhani font-bold text-[#FECD08] uppercase">
-                    Official Garmin Data
+                    Official {product.brand} Specs
                   </span>
                 </div>
                 <div className="divide-y divide-white/5">
