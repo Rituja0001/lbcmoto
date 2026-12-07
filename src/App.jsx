@@ -35,8 +35,8 @@ function AppContent() {
       ) {
         return "categories";
       }
-      if (hash.startsWith("#collection") || path.startsWith("/collection")) {
-        return "collection";
+      if (hash.startsWith("#products") || path.startsWith("/products")) {
+        return "products";
       }
       if (hash.startsWith("#product") || path.startsWith("/product")) {
         return "product";
@@ -85,8 +85,8 @@ function AppContent() {
       if (hash === "#categories") {
         setCurrentPage("categories");
         window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash.startsWith("#collection")) {
-        setCurrentPage("collection");
+      } else if (hash.startsWith("#products")) {
+        setCurrentPage("products");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (hash === "#cart") {
         setCurrentPage("cart");
@@ -134,8 +134,8 @@ function AppContent() {
     setCurrentPage(page);
     if (page === "categories") {
       window.location.hash = "#categories";
-    } else if (page === "collection") {
-      window.location.hash = "#collection";
+    } else if (page === "products") {
+      window.location.hash = "#products";
     } else if (page === "cart") {
       window.location.hash = "#cart";
     } else if (page === "checkout") {
@@ -177,10 +177,10 @@ function AppContent() {
       {currentPage === "categories" ? (
         <CategoriesPage
           onNavigateHome={() => handleNavigate("home")}
-          onNavigateCollection={() => handleNavigate("collection")}
+          onNavigateCollection={() => handleNavigate("products")}
           onSelectProduct={handleSelectProduct}
         />
-      ) : currentPage === "collection" ? (
+      ) : currentPage === "products" ? (
         <CollectionPage
           onNavigateHome={() => handleNavigate("home")}
           onNavigateCategories={() => handleNavigate("categories")}

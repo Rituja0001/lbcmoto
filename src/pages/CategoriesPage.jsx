@@ -32,9 +32,9 @@ export default function CategoriesPage({ onNavigateHome, onNavigateCollection, o
             name: col.title,
             shortName: col.title,
             group: col.category || 'Accessories',
-            badge: 'COLLECTION',
+            badge: 'CATEGORY',
             itemCount: 'Explore',
-            desc: col.description || 'Explore LBC Moto collection',
+            desc: col.description || 'Explore LBC Moto category',
             image: resolveMediaUrl(col.image || '/images/LBC-MOTO.webp'),
             accent: '#FECD08',
           }))
@@ -191,7 +191,7 @@ export default function CategoriesPage({ onNavigateHome, onNavigateCollection, o
                 href="#"
                 onClick={(e) => {
                   e.preventDefault()
-                  if (cat.id === 'lbc-moto-navigation-radar' && onNavigateCollection) {
+                  if (onNavigateCollection) {
                     onNavigateCollection()
                   } else {
                     onNavigateHome()

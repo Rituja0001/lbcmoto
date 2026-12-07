@@ -88,7 +88,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
           isScrolled ||
           currentPage === 'categories' ||
           currentPage === 'product' ||
-          currentPage === 'collection' ||
+          currentPage === 'products' ||
           currentPage === 'cart' ||
           currentPage === 'checkout' ||
           currentPage === 'contact' ||
@@ -252,7 +252,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                     {activeCategoryData.title}
                   </h3>
                   <span className="text-xs font-sora text-white/50 hidden sm:inline">
-                    ({activeCategoryData.subcategories.length} Collections)
+                    ({activeCategoryData.subcategories.length} Categories)
                   </span>
                 </div>
 

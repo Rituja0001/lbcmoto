@@ -163,17 +163,17 @@ export default function Footer() {
             <ul className="space-y-2.5 font-sora text-xs text-zinc-400">
               <li>
                 <a
-                  href="#collection"
+                  href="#products"
                   onClick={(e) => {
                     e.preventDefault()
-                    window.location.hash = '#collection'
+                    window.location.hash = '#products'
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                   }}
                   className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center justify-between"
                 >
                   <span>Navigation & Radar</span>
                   <span className="text-[10px] font-rajdhani font-black px-1.5 py-0.2 rounded bg-[#FECD08] text-black">
-                    COLLECTION
+                    PRODUCTS
                   </span>
                 </a>
               </li>

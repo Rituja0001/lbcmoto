@@ -178,10 +178,10 @@ export default function CollectionPage({
               onClick={onNavigateCategories}
               className="hover:text-[#FECD08] transition-colors cursor-pointer shrink-0"
             >
-              COLLECTIONS
+              CATEGORIES
             </button>
             <ChevronRight className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
-            <span className="text-[#FECD08] shrink-0">LBC MOTO NAVIGATION & RADAR</span>
+            <span className="text-[#FECD08] shrink-0">ALL PRODUCTS</span>
           </nav>
 
           {/* Header Title & Tagline matching Categories Page */}
