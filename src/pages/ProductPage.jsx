@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   Star,
   ShieldCheck,
@@ -25,6 +25,7 @@ import {
   Check
 } from 'lucide-react'
 import { PRODUCTS_DATA, RELATED_PRODUCTS } from '../data/productsData'
+import { API_BASE_URL, mapBackendProductToDetail } from '../utils/api'
 import { useCart } from '../context/CartContext'
 import Footer from '../components/Footer'
 
@@ -36,14 +37,62 @@ export default function ProductPage({
   onSelectProduct
 }) {
   const { addToCart } = useCart()
-  const product = PRODUCTS_DATA[productId] || PRODUCTS_DATA['garmin-zumo-xt2']
+  const fallbackProduct = PRODUCTS_DATA[productId] || PRODUCTS_DATA['garmin-zumo-xt2']
+  const [product, setProduct] = useState(fallbackProduct)
 
   const [activeImageIdx, setActiveImageIdx] = useState(0)
-  const [selectedBundleId, setSelectedBundleId] = useState(product.bundles?.[0]?.id || 'standard')
+  const [selectedBundleId, setSelectedBundleId] = useState(fallbackProduct.bundles?.[0]?.id || 'standard')
   const [quantity, setQuantity] = useState(1)
   const [activeTab, setActiveTab] = useState('features')
   const [isAddedToCart, setIsAddedToCart] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
+
+  useEffect(() => {
+    let active = true
+    const localFallback = PRODUCTS_DATA[productId] || PRODUCTS_DATA['garmin-zumo-xt2']
+    setProduct(localFallback)
+    setActiveImageIdx(0)
+    setSelectedBundleId(localFallback.bundles?.[0]?.id || 'standard')
+
+    fetch(`${API_BASE_URL}/api/products/${encodeURIComponent(productId)}/`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Not found'))))
+      .then(async (data) => {
+        if (!active || !data || !data.id) return
+        const mapped = mapBackendProductToDetail(data)
+        try {
+          const revRes = await fetch(`${API_BASE_URL}/api/reviews/?product=${data.id}`)
+          if (revRes.ok) {
+            const revs = await revRes.json()
+            if (Array.isArray(revs) && revs.length > 0) {
+              mapped.reviews = revs.map((r) => ({
+                author: r.author,
+                bike: r.bike || 'Rider',
+                rating: r.rating || 5,
+                date: new Date(r.created_at).toLocaleDateString(),
+                verified: r.verified !== false,
+                title: r.title || 'Verified Review',
+                comment: r.comment || '',
+              }))
+              mapped.reviewsCount = revs.length
+            } else if (localFallback.reviews?.length > 0 && data.slug === localFallback.id) {
+              mapped.reviews = localFallback.reviews
+              mapped.reviewsCount = localFallback.reviewsCount
+            }
+          }
+        } catch {
+          // ignore review fetch errors
+        }
+        if (active) {
+          setProduct(mapped)
+          setSelectedBundleId(mapped.bundles?.[0]?.id || 'standard')
+        }
+      })
+      .catch(() => {})
+
+    return () => {
+      active = false
+    }
+  }, [productId])
 
   // Calculate pricing based on bundle
   const selectedBundle = product.bundles?.find((b) => b.id === selectedBundleId)

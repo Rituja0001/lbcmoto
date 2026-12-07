@@ -1,22 +1,59 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import {
   ArrowRight,
   Compass,
   ChevronRight
 } from 'lucide-react'
 import { CATEGORIES_DATA, CATEGORY_GROUPS } from '../data/categoriesData'
+import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
 import Footer from '../components/Footer'
 import heroBg from '../assets/images/hero-banner.webp'
 
 export default function CategoriesPage({ onNavigateHome, onNavigateCollection, onSelectProduct }) {
   const [selectedGroup, setSelectedGroup] = useState('All Categories')
+  const [categories, setCategories] = useState(CATEGORIES_DATA)
+
+  useEffect(() => {
+    let active = true
+    fetch(`${API_BASE_URL}/api/collections/`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
+      .then((data) => {
+        if (!active || !Array.isArray(data) || data.length === 0) return
+        const existingNames = new Set(CATEGORIES_DATA.map((c) => c.name.toLowerCase()))
+        const extra = data
+          .filter(
+            (col) =>
+              col.title &&
+              col.title.toLowerCase() !== 'top selling items' &&
+              !existingNames.has(col.title.toLowerCase())
+          )
+          .map((col) => ({
+            id: col.slug || String(col.id),
+            name: col.title,
+            shortName: col.title,
+            group: col.category || 'Accessories',
+            badge: 'COLLECTION',
+            itemCount: 'Explore',
+            desc: col.description || 'Explore LBC Moto collection',
+            image: resolveMediaUrl(col.image || '/images/LBC-MOTO.webp'),
+            accent: '#FECD08',
+          }))
+        if (extra.length > 0) {
+          setCategories([...CATEGORIES_DATA, ...extra])
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
 
   // Filtered categories based on group
   const filteredCategories = useMemo(() => {
-    return CATEGORIES_DATA.filter((cat) => {
+    return categories.filter((cat) => {
       return selectedGroup === 'All Categories' || cat.group === selectedGroup
     })
-  }, [selectedGroup])
+  }, [categories, selectedGroup])
 
   return (
     <div className="w-full min-h-screen bg-[#07090D] text-white flex flex-col font-sora selection:bg-[#FECD08] selection:text-[#212121] pt-16 sm:pt-20">
@@ -85,8 +122,8 @@ export default function CategoriesPage({ onNavigateHome, onNavigateCollection, o
               const isSelected = selectedGroup === group
               const count =
                 group === 'All Categories'
-                  ? CATEGORIES_DATA.length
-                  : CATEGORIES_DATA.filter((c) => c.group === group).length
+                  ? categories.length
+                  : categories.filter((c) => c.group === group).length
 
               return (
                 <button
@@ -125,7 +162,7 @@ export default function CategoriesPage({ onNavigateHome, onNavigateCollection, o
         <div className="flex items-center justify-between mb-6 text-xs font-sora text-zinc-400">
           <div>
             Showing <strong className="text-white font-semibold">{filteredCategories.length}</strong> of{' '}
-            <strong className="text-white font-semibold">{CATEGORIES_DATA.length}</strong> categories
+            <strong className="text-white font-semibold">{categories.length}</strong> categories
             {selectedGroup !== 'All Categories' && (
               <span> in <span className="text-[#FECD08] font-semibold">{selectedGroup}</span></span>
             )}

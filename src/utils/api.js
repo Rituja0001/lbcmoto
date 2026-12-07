@@ -1,0 +1,139 @@
+export const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:8000";
+
+export function resolveMediaUrl(path) {
+  if (!path) return "/images/products/bmw-bm6-navigation.webp";
+  const str = String(path).trim();
+  if (str.startsWith("http://") || str.startsWith("https://")) return str;
+  if (str.startsWith("/uploads/")) return `${API_BASE_URL}${str}`;
+  if (str.startsWith("uploads/")) return `${API_BASE_URL}/${str}`;
+  return str.startsWith("/") ? str : `/${str}`;
+}
+
+export function mapBackendProductToCard(p) {
+  const price = Number(p.price || 0);
+  const oldPrice = p.old_price ? Number(p.old_price) : Math.round(price * 1.15);
+  const stockQty = Number(p.stock_quantity ?? 10);
+  const variants = Array.isArray(p.variants) && p.variants.length > 0
+    ? p.variants.map((v) => v.color).filter(Boolean)
+    : ["Standard Kit"];
+
+  return {
+    id: p.slug || String(p.id),
+    dbId: p.id,
+    slug: p.slug,
+    name: p.title,
+    price,
+    originalPrice: oldPrice,
+    rating: Number(p.rating || 5),
+    reviewsCount: p.reviews_count || 12,
+    type: p.category || "Navigation & Radar",
+    model: p.model_number || p.vendor || "LBC MOTO",
+    inStock: stockQty > 0,
+    badge: p.is_sale ? "SALE" : stockQty <= 0 ? "OUT OF STOCK" : null,
+    badgeBg: p.is_sale
+      ? "bg-[#FECD08] text-slate-950 font-black"
+      : stockQty <= 0
+      ? "bg-zinc-800 text-zinc-400 font-bold"
+      : undefined,
+    image: resolveMediaUrl(p.image),
+    variants,
+    raw: p,
+  };
+}
+
+export function mapBackendProductToDetail(p) {
+  const price = Number(p.price || 0);
+  const originalPrice = p.old_price ? Number(p.old_price) : Math.round(price * 1.15);
+  const discountPercentage =
+    originalPrice > price
+      ? Math.round(((originalPrice - price) / originalPrice) * 100)
+      : 0;
+
+  const gallery = [];
+  if (p.image) {
+    gallery.push({ url: resolveMediaUrl(p.image), alt: p.title });
+  }
+  if (Array.isArray(p.images)) {
+    for (const img of p.images) {
+      if (img.image) {
+        gallery.push({ url: resolveMediaUrl(img.image), alt: p.title });
+      }
+    }
+  }
+  if (gallery.length === 0) {
+    gallery.push({
+      url: "/images/products/bmw-bm6-navigation.webp",
+      alt: p.title,
+    });
+  }
+
+  const bundles =
+    Array.isArray(p.variants) && p.variants.length > 0
+      ? p.variants.map((v, idx) => ({
+          id: String(v.id || idx),
+          name: v.color || `Option ${idx + 1}`,
+          priceOffset: v.price ? Math.max(0, Number(v.price) - price) : 0,
+          desc: v.sku ? `SKU: ${v.sku}` : "Standard LBC Moto Configuration",
+        }))
+      : [
+          {
+            id: "standard",
+            name: "Standard Kit",
+            priceOffset: 0,
+            desc: "Complete mounting hardware & wiring harness included",
+          },
+        ];
+
+  return {
+    id: p.slug || String(p.id),
+    dbId: p.id,
+    slug: p.slug,
+    name: p.title,
+    tagline: p.description || "Engineered for Extreme Adventure & Touring",
+    brand: p.vendor || "LBC MOTO",
+    category: p.category || "Navigation & Radar",
+    categorySlug: "lbc-moto-navigation",
+    sku: p.sku || `LBC-${p.id}`,
+    badge: p.is_sale ? "BESTSELLER" : "IN STOCK",
+    badgeColor: "bg-[#FECD08] text-slate-950 font-black",
+    price,
+    originalPrice,
+    discountPercentage,
+    rating: Number(p.rating || 5),
+    reviewsCount: p.reviews_count || 0,
+    inStock: Number(p.stock_quantity ?? 10) > 0,
+    dispatchTime: "Ready to Dispatch within 24 Hours",
+    images: gallery,
+    features: p.feature
+      ? p.feature.split("\n").filter(Boolean).map((line) => ({
+          title: line.split(":")[0]?.trim() || "Key Feature",
+          desc: line.split(":").slice(1).join(":").trim() || line,
+        }))
+      : [
+          {
+            title: "Precision Built",
+            desc: p.description || "Designed for rugged Indian highway & trail conditions.",
+          },
+        ],
+    bundles,
+    specs: p.specifications
+      ? p.specifications.split("\n").filter(Boolean).map((line) => ({
+          label: line.split(":")[0]?.trim() || "Spec",
+          value: line.split(":").slice(1).join(":").trim() || line,
+        }))
+      : [
+          { label: "Brand", value: p.vendor || "LBC MOTO" },
+          { label: "Category", value: p.category || "Accessories" },
+          { label: "SKU", value: p.sku || `LBC-${p.id}` },
+        ],
+    inTheBox: [
+      p.title,
+      "Mounting Hardware & Brackets",
+      "Power / Wiring Harness",
+      "1-Year Official LBC Moto Warranty",
+    ],
+    reviews: [],
+    longDescription: p.long_description || "",
+  };
+}

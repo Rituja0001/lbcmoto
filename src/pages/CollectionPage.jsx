@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import {
   ChevronRight,
   Compass,
@@ -15,6 +15,7 @@ import {
   Eye
 } from 'lucide-react'
 import { COLLECTION_PRODUCTS, COLLECTION_FILTERS } from '../data/collectionData'
+import { API_BASE_URL, mapBackendProductToCard } from '../utils/api'
 import { useCart } from '../context/CartContext'
 import Footer from '../components/Footer'
 import heroBg from '../assets/images/hero-banner.webp'
@@ -24,6 +25,7 @@ export default function CollectionPage({
   onNavigateCategories,
   onSelectProduct
 }) {
+  const [products, setProducts] = useState(COLLECTION_PRODUCTS)
   const [sortBy, setSortBy] = useState('featured')
   const [selectedType, setSelectedType] = useState('All Types')
   const [selectedModel, setSelectedModel] = useState('All Models')
@@ -47,6 +49,44 @@ export default function CollectionPage({
     return initial
   })
 
+  useEffect(() => {
+    let active = true
+    fetch(`${API_BASE_URL}/api/products/`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
+      .then((data) => {
+        if (!active || !Array.isArray(data) || data.length === 0) return
+        const mapped = data.map(mapBackendProductToCard)
+        const existingSlugs = new Set(mapped.map((p) => p.id))
+        const merged = [
+          ...mapped,
+          ...COLLECTION_PRODUCTS.filter((p) => !existingSlugs.has(p.id)),
+        ]
+        setProducts(merged)
+        setSelectedVariants((prev) => {
+          const next = { ...prev }
+          merged.forEach((p) => {
+            if (!next[p.id] && p.variants?.length > 0) {
+              next[p.id] = p.variants[0]
+            }
+          })
+          return next
+        })
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const dynamicFilters = useMemo(() => {
+    const types = ['All Types', ...new Set(products.map((p) => p.type).filter(Boolean))]
+    const models = ['All Models', ...new Set(products.map((p) => p.model).filter(Boolean))]
+    return {
+      types: types.length > 1 ? types : COLLECTION_FILTERS.types,
+      models: models.length > 1 ? models : COLLECTION_FILTERS.models,
+    }
+  }, [products])
+
   const [addedItems, setAddedItems] = useState({})
 
   const toggleWishlist = (id, e) => {
@@ -68,7 +108,7 @@ export default function CollectionPage({
 
   // Filter & Sort Logic
   const filteredProducts = useMemo(() => {
-    let result = COLLECTION_PRODUCTS.filter((item) => {
+    let result = products.filter((item) => {
       const matchType = selectedType === 'All Types' || item.type === selectedType
       const matchModel = selectedModel === 'All Models' || item.model === selectedModel
       const matchStock = !inStockOnly || item.inStock
@@ -86,7 +126,7 @@ export default function CollectionPage({
     }
 
     return result
-  }, [selectedType, selectedModel, inStockOnly, sortBy])
+  }, [products, selectedType, selectedModel, inStockOnly, sortBy])
 
   const hasActiveFilters =
     selectedType !== 'All Types' ||
@@ -249,7 +289,7 @@ export default function CollectionPage({
 
                 {typeOpen && (
                   <div className="mt-3 space-y-1.5 font-sora text-xs">
-                    {COLLECTION_FILTERS.types.map((type) => {
+                    {dynamicFilters.types.map((type) => {
                       const isSel = selectedType === type
                       return (
                         <button
@@ -284,7 +324,7 @@ export default function CollectionPage({
 
                 {modelOpen && (
                   <div className="mt-3 space-y-1.5 font-sora text-xs">
-                    {COLLECTION_FILTERS.models.map((mod) => {
+                    {dynamicFilters.models.map((mod) => {
                       const isSel = selectedModel === mod
                       return (
                         <button
@@ -351,7 +391,7 @@ export default function CollectionPage({
             {/* Top Stats & Active Filter Tags Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-sora text-zinc-400 pb-2 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <span>Showing <strong className="text-white">{filteredProducts.length}</strong> of <strong>{COLLECTION_PRODUCTS.length}</strong> items</span>
+                <span>Showing <strong className="text-white">{filteredProducts.length}</strong> of <strong>{products.length}</strong> items</span>
                 {hasActiveFilters && (
                   <span className="text-[#FECD08] font-semibold">• Filter Active</span>
                 )}
@@ -635,7 +675,7 @@ export default function CollectionPage({
                   Category / Series
                 </span>
                 <div className="flex flex-wrap gap-2 text-xs font-sora">
-                  {COLLECTION_FILTERS.types.map((type) => {
+                  {dynamicFilters.types.map((type) => {
                     const isSel = selectedType === type
                     return (
                       <button
@@ -661,7 +701,7 @@ export default function CollectionPage({
                   Hardware Model
                 </span>
                 <div className="flex flex-wrap gap-2 text-xs font-sora">
-                  {COLLECTION_FILTERS.models.map((mod) => {
+                  {dynamicFilters.models.map((mod) => {
                     const isSel = selectedModel === mod
                     return (
                       <button

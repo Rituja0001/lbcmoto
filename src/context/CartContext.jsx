@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
+import { API_BASE_URL } from '../utils/api'
 
 const CartContext = createContext(null)
 
@@ -58,6 +59,7 @@ export function CartProvider({ children }) {
         ...prev,
         {
           id: product.id,
+          dbId: product.dbId || null,
           name: product.name,
           price: product.price,
           originalPrice: product.originalPrice || Math.round(product.price * 1.15),
@@ -94,8 +96,34 @@ export function CartProvider({ children }) {
     setAppliedCoupon(null)
   }
 
-  const applyCoupon = (code) => {
+  const applyCoupon = async (code) => {
     const cleanCode = code.trim().toUpperCase()
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/coupons/`)
+      if (res.ok) {
+        const coupons = await res.json()
+        const match = Array.isArray(coupons)
+          ? coupons.find((c) => (c.code || '').toUpperCase() === cleanCode && c.is_active !== false)
+          : null
+        if (match) {
+          const minAmount = Number(match.minimum_purchase_amount || 0)
+          if (cartSubtotal < minAmount) {
+            setCouponError(`Minimum purchase of ₹${minAmount} required for ${cleanCode}`)
+            return false
+          }
+          const pct = Number(match.discount_percentage || 0)
+          setAppliedCoupon({
+            code: cleanCode,
+            discountPercent: pct,
+            label: `${pct}% Off (${cleanCode})`
+          })
+          setCouponError('')
+          return true
+        }
+      }
+    } catch {
+      // fallback to local codes if backend unreachable
+    }
     if (cleanCode === 'MOTO10') {
       setAppliedCoupon({ code: 'MOTO10', discountPercent: 10, label: '10% Off Rider Special' })
       setCouponError('')

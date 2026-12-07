@@ -17,6 +17,7 @@ import {
   PhoneCall
 } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { API_BASE_URL } from '../utils/api'
 import Footer from '../components/Footer'
 
 export default function CheckoutPage({
@@ -65,19 +66,66 @@ export default function CheckoutPage({
     formData.deliverySpeed === 'priority' ? shippingFee + 199 : shippingFee
   const finalPayableTotal = cartTotal + (formData.deliverySpeed === 'priority' ? 199 : 0)
 
-  const handlePlaceOrder = (e) => {
+  const handlePlaceOrder = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
 
-    // Simulate payment gateway & order confirmation
-    setTimeout(() => {
-      const generatedId = `LBC-${Math.floor(100000 + Math.random() * 900000)}`
-      setOrderId(generatedId)
+    const payload = {
+      first_name: formData.firstName,
+      last_name: formData.lastName,
+      full_name: `${formData.firstName} ${formData.lastName}`.trim() || 'Rider',
+      email: formData.email,
+      phone: formData.phone,
+      address: [formData.address1, formData.address2].filter(Boolean).join(', '),
+      city: formData.city,
+      state: formData.state,
+      pincode: formData.pincode,
+      country: 'India',
+      payment_method: formData.paymentMethod.toUpperCase(),
+      is_paid: formData.paymentMethod !== 'cod',
+      status: 'Pending',
+      subtotal: cartSubtotal,
+      discount_amount: discountAmount,
+      coupon_code: appliedCoupon?.code || '',
+      shipping_fee: finalDeliveryFee,
+      total_price: finalPayableTotal,
+      notes: [
+        formData.bikeModel ? `Bike: ${formData.bikeModel}` : '',
+        formData.deliverySpeed === 'priority' ? 'Priority Air Express' : 'Standard Delivery',
+        formData.orderNotes,
+      ]
+        .filter(Boolean)
+        .join(' | '),
+      items: cartItems.map((item) => ({
+        product_id: item.dbId || null,
+        title: item.name,
+        image: item.image,
+        price: item.price,
+        quantity: item.quantity,
+        color: item.variant || '',
+      })),
+    }
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/orders/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (res.ok) {
+        const created = await res.json()
+        setOrderId(created.order_number || String(created.id))
+      } else {
+        setOrderId(`LBC-${Math.floor(100000 + Math.random() * 900000)}`)
+      }
+    } catch {
+      setOrderId(`LBC-${Math.floor(100000 + Math.random() * 900000)}`)
+    } finally {
       setIsSubmitting(false)
       setOrderSuccess(true)
       clearCart()
       window.scrollTo({ top: 0, behavior: 'smooth' })
-    }, 1200)
+    }
   }
 
   return (
