@@ -25,6 +25,7 @@ import {
   Check
 } from 'lucide-react'
 import { PRODUCTS_DATA, RELATED_PRODUCTS } from '../data/productsData'
+import { CATEGORIES_DATA } from '../data/categoriesData'
 import { API_BASE_URL, handleImgError, mapBackendProductToDetail } from '../utils/api'
 import { useCart } from '../context/CartContext'
 import Footer from '../components/Footer'
@@ -213,7 +214,21 @@ export default function ProductPage({
               CATEGORIES
             </button>
             <ChevronRight className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
-            <span className="text-zinc-400 shrink-0">{product.category}</span>
+            <button
+              type="button"
+              onClick={() => {
+                const norm = (s = '') => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+                const target = norm(product.category)
+                const match = CATEGORIES_DATA.find(
+                  (c) => norm(c.name) === target || norm(c.shortName) === target || norm(c.id) === target
+                )
+                window.location.hash = match ? `#categories/${match.id}` : '#categories'
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
+              className="text-zinc-400 hover:text-[#FECD08] transition-colors cursor-pointer shrink-0 uppercase"
+            >
+              {product.category}
+            </button>
             <ChevronRight className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
             <span className="text-[#FECD08] truncate max-w-[180px] sm:max-w-xs">{product.name}</span>
           </nav>

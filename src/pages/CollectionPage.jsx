@@ -121,14 +121,24 @@ export default function CollectionPage({
     const targetShort = normalizeCat(activeCategoryObj?.shortName || '')
     const targetSlug = normalizeCat(categorySlug || '')
 
+    const matchesExactOrWord = (haystack, needle) => {
+      if (!haystack || !needle) return false
+      if (haystack === needle) return true
+      const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      return new RegExp(`(?:^|\\s)${escaped}(?:$|\\s)`).test(haystack)
+    }
+
     let result = products.filter((item) => {
       const itemType = normalizeCat(item.type || '')
       const itemRawCat = normalizeCat(item.raw?.category || '')
       const matchCat =
         !categorySlug ||
-        (targetName && (itemType.includes(targetName) || itemRawCat.includes(targetName))) ||
-        (targetShort && (itemType.includes(targetShort) || itemRawCat.includes(targetShort))) ||
-        (targetSlug && (itemType.includes(targetSlug) || itemRawCat.includes(targetSlug)))
+        matchesExactOrWord(itemType, targetName) ||
+        matchesExactOrWord(itemRawCat, targetName) ||
+        matchesExactOrWord(itemType, targetShort) ||
+        matchesExactOrWord(itemRawCat, targetShort) ||
+        matchesExactOrWord(itemType, targetSlug) ||
+        matchesExactOrWord(itemRawCat, targetSlug)
       const matchType = selectedType === 'All Types' || item.type === selectedType
       const matchModel = selectedModel === 'All Models' || item.model === selectedModel
       const matchStock = !inStockOnly || item.inStock

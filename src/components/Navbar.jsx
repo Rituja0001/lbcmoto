@@ -15,6 +15,16 @@ import { COLLECTION_PRODUCTS } from '../data/collectionData'
 import logoImg from '../assets/images/lbcmoto-logo.png'
 import { useCart } from '../context/CartContext'
 
+const NAV_TARGETS = {
+  shop: { page: 'products', param: '', href: '#products' },
+  navigation: { page: 'products', param: 'lbc-moto-navigation-radar', href: '#categories/lbc-moto-navigation-radar' },
+  communication: { page: 'products', param: 'asmax-intercoms-chin-mounts', href: '#categories/asmax-intercoms-chin-mounts' },
+  lighting: { page: 'products', param: 'auxiliary-lights-fog-lights', href: '#categories/auxiliary-lights-fog-lights' },
+  accessories: { page: 'products', param: 'navigation-accessories-spares', href: '#categories/navigation-accessories-spares' },
+  apparel: { page: 'products', param: 'men-tshirts', href: '#categories/men-tshirts' },
+  story: { page: 'about', param: undefined, href: '#about' },
+}
+
 // Toggle to show/hide sub navigation (mega menu & dropdowns)
 const SHOW_SUB_NAV = false
 
@@ -192,6 +202,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
               {navigationData.map((item) => {
                 const hasSubs = SHOW_SUB_NAV && item.subcategories && item.subcategories.length > 0
                 const isActive = activeDropdown === item.id
+                const target = NAV_TARGETS[item.id] || { page: 'categories', param: undefined, href: '#categories' }
 
                 return (
                   <div
@@ -200,8 +211,15 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                     onMouseEnter={() => (hasSubs ? handleMouseEnter(item.id) : handleMouseEnter(null))}
                   >
                     <a
-                      href="#"
-                      onClick={handleCategoriesClick}
+                      href={target.href}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        if (onNavigate) {
+                          onNavigate(target.page, target.param)
+                        } else {
+                          window.location.hash = target.href
+                        }
+                      }}
                       className={`flex items-center gap-1 font-rajdhani font-medium text-sm xl:text-[15px] tracking-wide transition-colors duration-150 cursor-pointer ${
                         isActive
                           ? 'text-[#FECD08]'
@@ -583,9 +601,11 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                       <button
                         onClick={() => {
                           setMobileMenuOpen(false)
-                          if (onNavigate) onNavigate('categories')
+                          const target = NAV_TARGETS[item.id] || { page: 'categories', param: undefined, href: '#categories' }
+                          if (onNavigate) onNavigate(target.page, target.param)
+                          else window.location.hash = target.href
                         }}
-                        className="w-full text-left block py-3 font-rajdhani font-bold text-lg uppercase tracking-wider text-white hover:text-[#FECD08] transition-colors"
+                        className="w-full text-left block py-3 font-rajdhani font-bold text-lg uppercase tracking-wider text-white hover:text-[#FECD08] transition-colors cursor-pointer"
                       >
                         {item.title}
                       </button>
