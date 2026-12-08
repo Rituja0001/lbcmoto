@@ -157,10 +157,7 @@ export function CartProvider({ children }) {
     }
   }
 
-  const isOnlyIceCream =
-    cartItems.length > 0 &&
-    cartItems.every((item) => item.id === 'ice-cream' || item.slug === 'ice-cream')
-  const shippingFee = isOnlyIceCream || cartSubtotal > 999 || cartItems.length === 0 ? 0 : 150
+  const shippingFee = 0
   const cartTotal = Math.max(0, cartSubtotal - discountAmount + shippingFee)
   const totalSavings = (cartOriginalTotal - cartSubtotal) + discountAmount
 
