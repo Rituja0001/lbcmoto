@@ -31,25 +31,6 @@ const NAV_TARGETS = {
 // Toggle to show/hide sub navigation (mega menu & dropdowns)
 const SHOW_SUB_NAV = true
 
-const SUB_CAT_MAP = {
-  'All Products & Gear': '',
-  'Best Sellers': '',
-  'Touring Bundles': '',
-  'LBC MOTO Navigation & Radar': 'lbc-moto-navigation-radar',
-  'Carpuride Navigation': 'carpuride-navigation',
-  'Aoocci Navigation': 'aoocci-navigation',
-  'ASMAX Mesh Intercoms': 'asmax-intercoms-chin-mounts',
-  'Chin Mounts & Action Cams': 'asmax-intercoms-chin-mounts',
-  'Auxiliary Lights / Fog Lights': 'auxiliary-lights-fog-lights',
-  'Wiring Harness & Smart Switches': 'auxiliary-lights-fog-lights',
-  'Charging Accessories': 'charging-accessories',
-  'Motorcycle Bags & Covers': 'motorcycle-bags-covers',
-  'Motorcycle Spares': 'motorcycle-spares',
-  'Riding Jerseys': 'riding-jersey-balaclavas',
-  'Balaclavas': 'riding-jersey-balaclavas',
-  'T-Shirts & Merchandise': 'men-tshirts',
-}
-
 export default function Navbar({ currentPage = 'home', onNavigate }) {
   const [activeDropdown, setActiveDropdown] = useState(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -406,46 +387,56 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                     {activeCategoryData.title}
                   </h3>
                   <span className="text-xs font-sora text-white/50 hidden sm:inline">
-                    ({activeCategoryData.subcategories.length} Categories)
+                    ({activeCategoryData.subcategories.length} {activeCategoryData.subcategories.length === 1 ? 'Category' : 'Categories'})
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    const target = NAV_TARGETS[activeCategoryData.id] || { page: 'categories', param: undefined, href: '#categories' }
-                    setActiveDropdown(null)
-                    if (onNavigate) onNavigate(target.page, target.param)
-                    else window.location.hash = target.href
-                  }}
-                  className="font-rajdhani font-bold text-sm tracking-wider uppercase text-[#FECD08] hover:text-white transition-colors flex items-center gap-1.5 group cursor-pointer"
-                >
-                  <span>VIEW ALL</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
+                {activeCategoryData.subcategories.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const target = NAV_TARGETS[activeCategoryData.id] || { page: 'categories', param: undefined, href: '#categories' }
+                      setActiveDropdown(null)
+                      if (onNavigate) onNavigate(target.page, target.param)
+                      else window.location.hash = target.href
+                    }}
+                    className={`font-rajdhani font-bold text-sm tracking-wider uppercase text-[#FECD08] hover:text-white transition-colors items-center gap-1.5 group cursor-pointer ${
+                      activeCategoryData.subcategories.length <= 3
+                        ? 'flex sm:hidden'
+                        : activeCategoryData.subcategories.length === 4
+                        ? 'flex lg:hidden'
+                        : 'flex'
+                    }`}
+                  >
+                    <span>VIEW ALL ({activeCategoryData.subcategories.length})</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </button>
+                )}
               </div>
 
               {/* Mega Menu Grid of Cards */}
               <div
                 className={`grid gap-5 ${
-                  activeCategoryData.subcategories.length === 2
+                  activeCategoryData.subcategories.length === 1
+                    ? 'grid-cols-1 max-w-sm'
+                    : activeCategoryData.subcategories.length === 2
                     ? 'grid-cols-1 sm:grid-cols-2 max-w-4xl'
                     : activeCategoryData.subcategories.length === 3
                     ? 'grid-cols-1 sm:grid-cols-3 max-w-6xl'
                     : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
                 }`}
               >
-                {activeCategoryData.subcategories.map((sub, idx) => {
-                  const subSlug = SUB_CAT_MAP[sub.title] ?? ''
+                {activeCategoryData.subcategories.slice(0, 4).map((sub, idx) => {
+                  const subSlug = sub.slug || ''
                   return (
                   <a
                     key={idx}
-                    href={subSlug ? `#categories/${subSlug}` : '#products'}
+                    href={subSlug ? `#categories/${subSlug}` : '#categories'}
                     onClick={(e) => {
                       e.preventDefault()
                       setActiveDropdown(null)
                       if (onNavigate) onNavigate('products', subSlug)
-                      else window.location.hash = subSlug ? `#categories/${subSlug}` : '#products'
+                      else window.location.hash = subSlug ? `#categories/${subSlug}` : '#categories'
                     }}
                     className="group block rounded-2xl p-3.5 bg-[#222222] hover:bg-[#282828] transition-all duration-300 hover:shadow-xl hover:shadow-[#FECD08]/10 hover:-translate-y-1"
                   >
@@ -632,16 +623,16 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                         {isExpanded && (
                           <div className="pl-4 pb-3 space-y-2 border-l-2 border-[#FECD08] my-1">
                             {item.subcategories.map((sub, sIdx) => {
-                              const subSlug = SUB_CAT_MAP[sub.title] ?? ''
+                              const subSlug = sub.slug || ''
                               return (
                               <a
                                 key={sIdx}
-                                href={subSlug ? `#categories/${subSlug}` : '#products'}
+                                href={subSlug ? `#categories/${subSlug}` : '#categories'}
                                 onClick={(e) => {
                                   e.preventDefault()
                                   setMobileMenuOpen(false)
                                   if (onNavigate) onNavigate('products', subSlug)
-                                  else window.location.hash = subSlug ? `#categories/${subSlug}` : '#products'
+                                  else window.location.hash = subSlug ? `#categories/${subSlug}` : '#categories'
                                 }}
                                 className="block py-1.5 text-sm font-sora text-white/70 hover:text-[#FECD08] transition-colors"
                               >
