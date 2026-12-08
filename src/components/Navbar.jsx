@@ -19,11 +19,11 @@ import { useWishlist } from '../context/WishlistContext'
 import { useAuth } from '../context/AuthContext'
 
 const NAV_TARGETS = {
-  shop: { page: 'products', param: '', href: '#products' },
+  shop: { page: 'categories', param: 'All Categories', href: '#categories' },
   navigation: { page: 'categories', param: 'Navigation & Cockpit', href: '#categories?group=Navigation%20%26%20Cockpit' },
   communication: { page: 'categories', param: 'Audio & Comms', href: '#categories?group=Audio%20%26%20Comms' },
   lighting: { page: 'categories', param: 'Lighting & Safety', href: '#categories?group=Lighting%20%26%20Safety' },
-  accessories: { page: 'categories', param: 'Touring & Luggage', href: '#categories?group=Touring%20%26%20Luggage' },
+  accessories: { page: 'categories', param: 'Accessories & Touring', href: '#categories?group=Accessories%20%26%20Touring' },
   apparel: { page: 'categories', param: 'Apparel & Gear', href: '#categories?group=Apparel%20%26%20Gear' },
   story: { page: 'about', param: undefined, href: '#about' },
 }
