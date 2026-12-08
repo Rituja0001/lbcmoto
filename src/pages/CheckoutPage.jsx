@@ -146,7 +146,7 @@ export default function CheckoutPage({
     setIsSubmitting(true)
 
     try {
-      if (formData.paymentMethod === 'cod') {
+      if (formData.paymentMethod === 'cod' || finalPayableTotal <= 0) {
         await submitFinalOrder()
         setIsSubmitting(false)
         return
