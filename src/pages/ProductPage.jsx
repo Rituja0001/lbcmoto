@@ -613,7 +613,7 @@ export default function ProductPage({
                 </div>
 
                 {product.longDescription && (
-                  <div className="p-6 sm:p-8 rounded-2xl bg-[#10141D] border border-white/10 prose prose-invert max-w-none prose-img:rounded-xl prose-img:mx-auto prose-headings:font-rajdhani prose-headings:text-white prose-a:text-[#FECD08]">
+                  <div className="p-6 sm:p-8 rounded-2xl bg-[#10141D] border border-white/10 overflow-x-auto text-zinc-300 font-sora text-sm leading-relaxed [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:mx-auto [&_img]:my-4 [&_table]:w-full [&_table]:border-collapse [&_td]:p-2 [&_td]:border [&_td]:border-white/10 [&_a]:text-[#FECD08]">
                     <div dangerouslySetInnerHTML={{ __html: product.longDescription }} />
                   </div>
                 )}
