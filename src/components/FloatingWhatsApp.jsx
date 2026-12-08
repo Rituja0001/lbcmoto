@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { X, MessageSquare, ChevronLeft } from 'lucide-react'
 
 export default function FloatingWhatsApp() {
-  const [isVisible, setIsVisible] = useState(true)
+  // Minimized to right-edge tab by default; expands on click
+  const [isVisible, setIsVisible] = useState(false)
 
   const whatsappUrl =
     'https://api.whatsapp.com/send?phone=919113267548&text=Hi+Sender%2C+Please+send+me+the+query'
