@@ -48,6 +48,7 @@ export default function CollectionPage({
     setSelectedType('All Types')
     setSelectedModel('All Models')
     setInStockOnly(false)
+    setSortBy('featured')
   }, [categorySlug])
 
   useEffect(() => {
@@ -78,15 +79,6 @@ export default function CollectionPage({
     }
   }, [])
 
-  const dynamicFilters = useMemo(() => {
-    const types = ['All Types', ...new Set(products.map((p) => p.type).filter(Boolean))]
-    const models = ['All Models', ...new Set(products.map((p) => p.model).filter(Boolean))]
-    return {
-      types: types.length > 1 ? types : COLLECTION_FILTERS.types,
-      models: models.length > 1 ? models : COLLECTION_FILTERS.models,
-    }
-  }, [products])
-
   const [addedItems, setAddedItems] = useState({})
   const [notifiedItems, setNotifiedItems] = useState({})
 
@@ -116,7 +108,8 @@ export default function CollectionPage({
   const normalizeCat = (s = '') =>
     String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 
-  const filteredProducts = useMemo(() => {
+  const categoryProducts = useMemo(() => {
+    if (!categorySlug) return products
     const targetName = normalizeCat(activeCategoryObj?.name || '')
     const targetShort = normalizeCat(activeCategoryObj?.shortName || '')
     const targetSlug = normalizeCat(categorySlug || '')
@@ -128,21 +121,33 @@ export default function CollectionPage({
       return new RegExp(`(?:^|\\s)${escaped}(?:$|\\s)`).test(haystack)
     }
 
-    let result = products.filter((item) => {
+    return products.filter((item) => {
       const itemType = normalizeCat(item.type || '')
       const itemRawCat = normalizeCat(item.raw?.category || '')
-      const matchCat =
-        !categorySlug ||
+      return (
         matchesExactOrWord(itemType, targetName) ||
         matchesExactOrWord(itemRawCat, targetName) ||
         matchesExactOrWord(itemType, targetShort) ||
         matchesExactOrWord(itemRawCat, targetShort) ||
         matchesExactOrWord(itemType, targetSlug) ||
         matchesExactOrWord(itemRawCat, targetSlug)
+      )
+    })
+  }, [products, categorySlug, activeCategoryObj])
+
+  const dynamicFilters = useMemo(() => {
+    const source = categoryProducts
+    const types = ['All Types', ...new Set(source.map((p) => p.type).filter(Boolean))]
+    const models = ['All Models', ...new Set(source.map((p) => p.model).filter(Boolean))]
+    return { types, models }
+  }, [categoryProducts])
+
+  const filteredProducts = useMemo(() => {
+    let result = categoryProducts.filter((item) => {
       const matchType = selectedType === 'All Types' || item.type === selectedType
       const matchModel = selectedModel === 'All Models' || item.model === selectedModel
       const matchStock = !inStockOnly || item.inStock
-      return matchCat && matchType && matchModel && matchStock
+      return matchType && matchModel && matchStock
     })
 
     if (sortBy === 'price-low') {
@@ -156,7 +161,7 @@ export default function CollectionPage({
     }
 
     return result
-  }, [products, categorySlug, activeCategoryObj, selectedType, selectedModel, inStockOnly, sortBy])
+  }, [categoryProducts, selectedType, selectedModel, inStockOnly, sortBy])
 
   const hasActiveFilters =
     selectedType !== 'All Types' ||
@@ -431,7 +436,7 @@ export default function CollectionPage({
             {/* Top Stats & Active Filter Tags Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-sora text-zinc-400 pb-2 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <span>Showing <strong className="text-white">{filteredProducts.length}</strong> of <strong>{products.length}</strong> items</span>
+                <span>Showing <strong className="text-white">{filteredProducts.length}</strong> of <strong>{categoryProducts.length}</strong> items</span>
                 {hasActiveFilters && (
                   <span className="text-[#FECD08] font-semibold">• Filter Active</span>
                 )}
@@ -470,10 +475,26 @@ export default function CollectionPage({
             </div>
 
             {/* Main Product Grid: 2-Cols on Mobile, 3-Cols on Desktop */}
-            {filteredProducts.length === 0 ? (
+            {loading ? (
+              <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-2xl overflow-hidden bg-[#10141D] border border-white/10 animate-pulse"
+                  >
+                    <div className="w-full aspect-[4/3] sm:aspect-[1/1] bg-white/5" />
+                    <div className="p-4 space-y-3">
+                      <div className="h-4 w-3/4 rounded bg-white/10" />
+                      <div className="h-3 w-1/2 rounded bg-white/5" />
+                      <div className="h-9 w-full rounded-xl bg-white/10 mt-4" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : filteredProducts.length === 0 ? (
               <div className="py-20 text-center rounded-2xl bg-white/5 border border-white/10 p-8">
                 <p className="font-rajdhani font-black text-2xl uppercase text-white">No products found</p>
-                <p className="font-sora text-xs sm:text-sm text-zinc-400 mt-2">Try clearing your filters or search query to see all navigation units.</p>
+                <p className="font-sora text-xs sm:text-sm text-zinc-400 mt-2">Try clearing your filters or browsing another category.</p>
                 <button
                   type="button"
                   onClick={resetFilters}
