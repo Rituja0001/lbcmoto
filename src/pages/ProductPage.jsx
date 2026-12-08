@@ -410,7 +410,13 @@ export default function ProductPage({
                       <button
                         key={bundle.id}
                         type="button"
-                        onClick={() => setSelectedBundleId(bundle.id)}
+                        onClick={() => {
+                          setSelectedBundleId(bundle.id)
+                          if (bundle.image && Array.isArray(product.images)) {
+                            const matchIdx = product.images.findIndex((im) => im.url === bundle.image)
+                            if (matchIdx >= 0) setActiveImageIdx(matchIdx)
+                          }
+                        }}
                         className={`p-3.5 rounded-xl text-left border transition-all cursor-pointer flex flex-col justify-between ${
                           isSelected
                             ? 'bg-[#FECD08]/10 border-[#FECD08] shadow-lg shadow-[#FECD08]/15 ring-1 ring-[#FECD08]'
@@ -418,8 +424,14 @@ export default function ProductPage({
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <span className={`font-rajdhani font-bold text-sm uppercase ${isSelected ? 'text-[#FECD08]' : 'text-white'}`}>
-                            {bundle.name}
+                          <span className={`font-rajdhani font-bold text-sm uppercase flex items-center gap-2 ${isSelected ? 'text-[#FECD08]' : 'text-white'}`}>
+                            {bundle.colorCode && (
+                              <span
+                                className="w-3 h-3 rounded-full border border-white/30 shrink-0"
+                                style={{ backgroundColor: bundle.colorCode }}
+                              />
+                            )}
+                            <span>{bundle.name}</span>
                           </span>
                           <span className={`text-xs font-rajdhani font-black ${isSelected ? 'text-[#FECD08]' : 'text-zinc-400'}`}>
                             {bundle.priceOffset === 0 ? 'INCLUDED' : `+ ₹ ${bundle.priceOffset.toLocaleString('en-IN')}`}

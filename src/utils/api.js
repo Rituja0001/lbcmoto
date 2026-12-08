@@ -100,6 +100,8 @@ export function mapBackendProductToDetail(p) {
       ? p.variants.map((v, idx) => ({
           id: String(v.id || idx),
           name: v.color || `Option ${idx + 1}`,
+          colorCode: v.color_code || null,
+          image: v.image ? resolveMediaUrl(v.image) : null,
           priceOffset: v.price ? Math.max(0, Number(v.price) - price) : 0,
           desc: v.sku ? `SKU: ${v.sku}` : "Standard LBC Moto Configuration",
         }))
