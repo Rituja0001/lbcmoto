@@ -412,7 +412,12 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
 
                 <button
                   type="button"
-                  onClick={handleCategoriesClick}
+                  onClick={() => {
+                    const target = NAV_TARGETS[activeCategoryData.id] || { page: 'categories', param: undefined, href: '#categories' }
+                    setActiveDropdown(null)
+                    if (onNavigate) onNavigate(target.page, target.param)
+                    else window.location.hash = target.href
+                  }}
                   className="font-rajdhani font-bold text-sm tracking-wider uppercase text-[#FECD08] hover:text-white transition-colors flex items-center gap-1.5 group cursor-pointer"
                 >
                   <span>VIEW ALL</span>

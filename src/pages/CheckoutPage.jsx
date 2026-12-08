@@ -51,7 +51,7 @@ export default function CheckoutPage({
     pincode: user?.pincode || '',
     bikeModel: '',
     deliverySpeed: 'standard', // 'standard' or 'priority'
-    paymentMethod: 'upi', // 'upi', 'card', 'emi', 'cod'
+    paymentMethod: 'razorpay', // 'razorpay' or 'cod'
     orderNotes: ''
   })
 
@@ -572,22 +572,10 @@ export default function CheckoutPage({
                   <div className="space-y-3">
                     {[
                       {
-                        id: 'upi',
-                        title: 'UPI / QR Code / NetBanking (Recommended)',
-                        desc: 'Instant 0% fee payment via Google Pay, PhonePe, Paytm, CRED & UPI Apps',
-                        icon: QrCode
-                      },
-                      {
-                        id: 'card',
-                        title: 'Credit / Debit Cards',
-                        desc: 'Visa, MasterCard, RuPay, American Express with 3D Secure OTP',
+                        id: 'razorpay',
+                        title: 'Proceed with Razorpay (UPI / Cards / NetBanking / EMI)',
+                        desc: 'Instant secure payment portal — supports Google Pay, PhonePe, Paytm, Visa, MasterCard, RuPay & NetBanking',
                         icon: CreditCard
-                      },
-                      {
-                        id: 'emi',
-                        title: 'No-Cost EMI / PayLater',
-                        desc: 'Split in 3, 6 or 9 monthly installments with select bank credit cards',
-                        icon: Sparkles
                       },
                       {
                         id: 'cod',
@@ -646,7 +634,11 @@ export default function CheckoutPage({
                 >
                   <Lock className="w-4 h-4" />
                   <span>
-                    {isSubmitting ? 'PROCESSING PAYMENT...' : `PLACE ORDER NOW • ₹ ${finalPayableTotal.toLocaleString('en-IN')}`}
+                    {isSubmitting
+                      ? 'OPENING RAZORPAY PORTAL...'
+                      : formData.paymentMethod === 'cod'
+                      ? `PLACE COD ORDER • ₹ ${finalPayableTotal.toLocaleString('en-IN')}`
+                      : `PROCEED FOR PAYMENT • ₹ ${finalPayableTotal.toLocaleString('en-IN')}`}
                   </span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
