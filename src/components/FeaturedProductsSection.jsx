@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
+import { API_BASE_URL, handleImgError, resolveMediaUrl } from '../utils/api'
 import {
   Star,
   ShoppingCart,
@@ -8,9 +8,11 @@ import {
   ChevronLeft,
   ChevronRight,
   LayoutGrid,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Heart
 } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { useWishlist } from '../context/WishlistContext'
 
 const FEATURED_PRODUCTS = [
   {
@@ -299,6 +301,9 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
 }
 
 function ProductCard({ product, isAdded, onAddToCart, onSelectProduct }) {
+  const { isWishlisted, toggleWishlist } = useWishlist()
+  const wishlisted = isWishlisted(product.id)
+
   return (
     <div
       onClick={() => {
@@ -311,9 +316,27 @@ function ProductCard({ product, isAdded, onAddToCart, onSelectProduct }) {
         <img
           src={product.image}
           alt={product.name}
+          onError={handleImgError}
           loading="lazy"
           className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-500"
         />
+
+        {/* Top-Right Wishlist Heart Button */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            toggleWishlist(product)
+          }}
+          aria-label="Toggle Wishlist"
+          className="absolute top-2 right-2 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/70 backdrop-blur-md border border-white/15 flex items-center justify-center hover:bg-black/90 transition-all cursor-pointer"
+        >
+          <Heart
+            className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors ${
+              wishlisted ? 'fill-[#FECD08] text-[#FECD08]' : 'text-zinc-300 hover:text-white'
+            }`}
+          />
+        </button>
 
         {/* Top Product Badge (Bestseller, New, Radar Tech) */}
         {product.badge && (

@@ -12,6 +12,8 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsConditionsPage from "./pages/TermsConditionsPage";
 import RefundPolicyPage from "./pages/RefundPolicyPage";
 import { CartProvider } from "./context/CartContext";
+import { WishlistProvider } from "./context/WishlistContext";
+import WishlistModal from "./components/WishlistModal";
 
 function AppContent() {
   const [selectedProductId, setSelectedProductId] = useState(() => {
@@ -204,6 +206,7 @@ function AppContent() {
     <div className="min-h-screen w-full bg-[#0A0C10] text-white flex flex-col font-sora selection:bg-[#FECD08] selection:text-[#212121] relative overflow-x-hidden">
       {/* Global Transparent Sticky Navbar */}
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
+      <WishlistModal onSelectProduct={handleSelectProduct} />
 
       {/* Dynamic View: HomePage, CategoriesPage, CollectionPage, ProductPage, CartPage, CheckoutPage */}
       {currentPage === "categories" ? (
@@ -284,7 +287,9 @@ function AppContent() {
 export default function App() {
   return (
     <CartProvider>
-      <AppContent />
+      <WishlistProvider>
+        <AppContent />
+      </WishlistProvider>
     </CartProvider>
   );
 }

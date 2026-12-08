@@ -7,13 +7,15 @@ import {
   Menu,
   X,
   ArrowRight,
-  Compass
+  Compass,
+  Heart
 } from 'lucide-react'
 import { navigationData } from '../data/navigationData'
 import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
 import { COLLECTION_PRODUCTS } from '../data/collectionData'
 import logoImg from '../assets/images/lbcmoto-logo.png'
 import { useCart } from '../context/CartContext'
+import { useWishlist } from '../context/WishlistContext'
 
 const NAV_TARGETS = {
   shop: { page: 'products', param: '', href: '#products' },
@@ -26,7 +28,26 @@ const NAV_TARGETS = {
 }
 
 // Toggle to show/hide sub navigation (mega menu & dropdowns)
-const SHOW_SUB_NAV = false
+const SHOW_SUB_NAV = true
+
+const SUB_CAT_MAP = {
+  'All Products & Gear': '',
+  'Best Sellers': '',
+  'Touring Bundles': '',
+  'LBC MOTO Navigation & Radar': 'lbc-moto-navigation-radar',
+  'Carpuride Navigation': 'carpuride-navigation',
+  'Aoocci Navigation': 'aoocci-navigation',
+  'ASMAX Mesh Intercoms': 'asmax-intercoms-chin-mounts',
+  'Chin Mounts & Action Cams': 'asmax-intercoms-chin-mounts',
+  'Auxiliary Lights / Fog Lights': 'auxiliary-lights-fog-lights',
+  'Wiring Harness & Smart Switches': 'auxiliary-lights-fog-lights',
+  'Charging Accessories': 'charging-accessories',
+  'Motorcycle Bags & Covers': 'motorcycle-bags-covers',
+  'Motorcycle Spares': 'motorcycle-spares',
+  'Riding Jerseys': 'riding-jersey-balaclavas',
+  'Balaclavas': 'riding-jersey-balaclavas',
+  'T-Shirts & Merchandise': 'men-tshirts',
+}
 
 export default function Navbar({ currentPage = 'home', onNavigate }) {
   const [activeDropdown, setActiveDropdown] = useState(null)
@@ -38,6 +59,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
   const [showSearchDropdown, setShowSearchDropdown] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const { cartCount } = useCart()
+  const { wishlistCount, setIsWishlistOpen } = useWishlist()
 
   const searchRef = useRef(null)
   const dropdownRef = useRef(null)
@@ -313,6 +335,22 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                 <User className="w-5 h-5 stroke-[2]" />
               </button>
 
+              {/* Wishlist Modal Trigger with Badge */}
+              <button
+                type="button"
+                onClick={() => setIsWishlistOpen(true)}
+                aria-label="Wishlist"
+                title="Saved Wishlist"
+                className="relative w-9 h-9 rounded-full flex items-center justify-center text-white/90 hover:text-[#FECD08] transition-colors cursor-pointer"
+              >
+                <Heart className="w-5 h-5 stroke-[2]" />
+                {wishlistCount > 0 && (
+                  <span className="absolute top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#FECD08] text-[#212121] text-[10px] font-bold font-rajdhani flex items-center justify-center shadow">
+                    {wishlistCount}
+                  </span>
+                )}
+              </button>
+
               {/* Shopping Cart with Badge */}
               <button
                 type="button"
@@ -387,11 +425,18 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                     : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
                 }`}
               >
-                {activeCategoryData.subcategories.map((sub, idx) => (
+                {activeCategoryData.subcategories.map((sub, idx) => {
+                  const subSlug = SUB_CAT_MAP[sub.title] ?? ''
+                  return (
                   <a
                     key={idx}
-                    href="#"
-                    onClick={handleCategoriesClick}
+                    href={subSlug ? `#categories/${subSlug}` : '#products'}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      setActiveDropdown(null)
+                      if (onNavigate) onNavigate('products', subSlug)
+                      else window.location.hash = subSlug ? `#categories/${subSlug}` : '#products'
+                    }}
                     className="group block rounded-2xl p-3.5 bg-[#222222] hover:bg-[#282828] transition-all duration-300 hover:shadow-xl hover:shadow-[#FECD08]/10 hover:-translate-y-1"
                   >
                     {/* Image Thumbnail Container */}
@@ -421,7 +466,8 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                       </p>
                     </div>
                   </a>
-                ))}
+                  )
+                })}
               </div>
 
             </div>
@@ -575,14 +621,17 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
 
                         {isExpanded && (
                           <div className="pl-4 pb-3 space-y-2 border-l-2 border-[#FECD08] my-1">
-                            {item.subcategories.map((sub, sIdx) => (
+                            {item.subcategories.map((sub, sIdx) => {
+                              const subSlug = SUB_CAT_MAP[sub.title] ?? ''
+                              return (
                               <a
                                 key={sIdx}
-                                href="#"
+                                href={subSlug ? `#categories/${subSlug}` : '#products'}
                                 onClick={(e) => {
                                   e.preventDefault()
                                   setMobileMenuOpen(false)
-                                  if (onNavigate) onNavigate('categories')
+                                  if (onNavigate) onNavigate('products', subSlug)
+                                  else window.location.hash = subSlug ? `#categories/${subSlug}` : '#products'
                                 }}
                                 className="block py-1.5 text-sm font-sora text-white/70 hover:text-[#FECD08] transition-colors"
                               >
@@ -593,7 +642,8 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                                   {sub.subtitle}
                                 </span>
                               </a>
-                            ))}
+                              )
+                            })}
                           </div>
                         )}
                       </div>

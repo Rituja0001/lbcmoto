@@ -18,6 +18,7 @@ import { COLLECTION_PRODUCTS, COLLECTION_FILTERS } from '../data/collectionData'
 import { CATEGORIES_DATA } from '../data/categoriesData'
 import { API_BASE_URL, handleImgError, mapBackendProductToCard } from '../utils/api'
 import { useCart } from '../context/CartContext'
+import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
 import heroBg from '../assets/images/hero-banner.webp'
 
@@ -33,7 +34,6 @@ export default function CollectionPage({
   const [selectedType, setSelectedType] = useState('All Types')
   const [selectedModel, setSelectedModel] = useState('All Models')
   const [inStockOnly, setInStockOnly] = useState(false)
-  const [wishlist, setWishlist] = useState({})
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   
   // Accordion toggle states
@@ -82,12 +82,13 @@ export default function CollectionPage({
   const [addedItems, setAddedItems] = useState({})
   const [notifiedItems, setNotifiedItems] = useState({})
 
-  const toggleWishlist = (id, e) => {
-    e.stopPropagation()
-    setWishlist((prev) => ({ ...prev, [id]: !prev[id] }))
-  }
-
   const { addToCart } = useCart()
+  const { isWishlisted: checkWishlisted, toggleWishlist: toggleGlobalWishlist } = useWishlist()
+
+  const toggleWishlist = (product, e) => {
+    e.stopPropagation()
+    toggleGlobalWishlist(product)
+  }
 
   const handleAddToCart = (product, e) => {
     e.stopPropagation()
@@ -506,7 +507,7 @@ export default function CollectionPage({
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
                 {filteredProducts.map((product) => {
-                  const isWishlisted = !!wishlist[product.id]
+                  const isWishlisted = checkWishlisted(product.id)
                   const isAdded = !!addedItems[product.id]
                   const currentVariant = selectedVariants[product.id] || product.variants?.[0]
 
@@ -532,7 +533,7 @@ export default function CollectionPage({
                         {/* Top-Right Wishlist Heart Button */}
                         <button
                           type="button"
-                          onClick={(e) => toggleWishlist(product.id, e)}
+                          onClick={(e) => toggleWishlist(product, e)}
                           aria-label="Add to Wishlist"
                           className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center hover:bg-black/90 transition-all cursor-pointer"
                         >
