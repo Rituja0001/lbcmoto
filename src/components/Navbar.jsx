@@ -16,6 +16,7 @@ import { COLLECTION_PRODUCTS } from '../data/collectionData'
 import logoImg from '../assets/images/lbcmoto-logo.png'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
+import { useAuth } from '../context/AuthContext'
 
 const NAV_TARGETS = {
   shop: { page: 'products', param: '', href: '#products' },
@@ -60,6 +61,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
   const [isScrolled, setIsScrolled] = useState(false)
   const { cartCount } = useCart()
   const { wishlistCount, setIsWishlistOpen } = useWishlist()
+  const { user } = useAuth()
 
   const searchRef = useRef(null)
   const dropdownRef = useRef(null)
@@ -321,18 +323,21 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                 )}
               </div>
 
-              {/* User / Support Icon */}
+              {/* User Account Icon */}
               <button
                 type="button"
                 onClick={() => {
-                  if (onNavigate) onNavigate('contact')
-                  else window.location.hash = '#contact'
+                  if (onNavigate) onNavigate('account')
+                  else window.location.hash = '#account'
                 }}
-                aria-label="Support & Account"
-                title="Rider Support"
-                className="w-9 h-9 rounded-full flex items-center justify-center text-white/90 hover:text-[#FECD08] transition-colors cursor-pointer"
+                aria-label="Account Profile"
+                title={user ? `Account (${user.first_name || user.email})` : "Sign In / Account"}
+                className="relative w-9 h-9 rounded-full flex items-center justify-center text-white/90 hover:text-[#FECD08] transition-colors cursor-pointer"
               >
                 <User className="w-5 h-5 stroke-[2]" />
+                {user && (
+                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-400" />
+                )}
               </button>
 
               {/* Wishlist Modal Trigger with Badge */}

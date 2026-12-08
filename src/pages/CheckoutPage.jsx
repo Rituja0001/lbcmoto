@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   ShieldCheck,
   Truck,
@@ -17,6 +17,7 @@ import {
   PhoneCall
 } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { useAuth } from '../context/AuthContext'
 import { API_BASE_URL } from '../utils/api'
 import Footer from '../components/Footer'
 
@@ -35,27 +36,44 @@ export default function CheckoutPage({
     clearCart,
     cartCount
   } = useCart()
+  const { user, refreshProfile } = useAuth()
 
   // Form States
   const [formData, setFormData] = useState({
-    email: '',
-    phone: '',
-    firstName: '',
-    lastName: '',
-    address1: '',
+    email: user?.email || '',
+    phone: user?.phone || '',
+    firstName: user?.first_name || '',
+    lastName: user?.last_name || '',
+    address1: user?.address || '',
     address2: '',
-    city: '',
-    state: 'Maharashtra',
-    pincode: '',
+    city: user?.city || '',
+    state: user?.state || 'Maharashtra',
+    pincode: user?.pincode || '',
     bikeModel: '',
     deliverySpeed: 'standard', // 'standard' or 'priority'
     paymentMethod: 'upi', // 'upi', 'card', 'emi', 'cod'
     orderNotes: ''
   })
 
+  useEffect(() => {
+    if (!user) return
+    setFormData((prev) => ({
+      ...prev,
+      email: prev.email || user.email || '',
+      phone: prev.phone || user.phone || '',
+      firstName: prev.firstName || user.first_name || '',
+      lastName: prev.lastName || user.last_name || '',
+      address1: prev.address1 || user.address || '',
+      city: prev.city || user.city || '',
+      state: prev.state === 'Maharashtra' && user.state ? user.state : prev.state,
+      pincode: prev.pincode || user.pincode || '',
+    }))
+  }, [user])
+
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [orderSuccess, setOrderSuccess] = useState(false)
   const [orderId, setOrderId] = useState('')
+  const [paymentError, setPaymentError] = useState('')
 
   const handleInputChange = (e) => {
     const { name, value } = e.target
@@ -66,10 +84,7 @@ export default function CheckoutPage({
     formData.deliverySpeed === 'priority' ? shippingFee + 199 : shippingFee
   const finalPayableTotal = cartTotal + (formData.deliverySpeed === 'priority' ? 199 : 0)
 
-  const handlePlaceOrder = async (e) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-
+  const submitFinalOrder = async (rpMeta = {}) => {
     const payload = {
       first_name: formData.firstName,
       last_name: formData.lastName,
@@ -81,8 +96,10 @@ export default function CheckoutPage({
       state: formData.state,
       pincode: formData.pincode,
       country: 'India',
-      payment_method: formData.paymentMethod.toUpperCase(),
+      payment_method: formData.paymentMethod === 'cod' ? 'COD' : `RAZORPAY (${formData.paymentMethod.toUpperCase()})`,
       is_paid: formData.paymentMethod !== 'cod',
+      razorpay_order_id: rpMeta.razorpay_order_id || '',
+      razorpay_payment_id: rpMeta.razorpay_payment_id || '',
       status: 'Pending',
       subtotal: cartSubtotal,
       discount_amount: discountAmount,
@@ -106,25 +123,101 @@ export default function CheckoutPage({
       })),
     }
 
+    const res = await fetch(`${API_BASE_URL}/api/orders/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+    if (!res.ok) {
+      throw new Error('Failed to save order')
+    }
+    const created = await res.json()
+    setOrderId(created.order_number || String(created.id))
+    setOrderSuccess(true)
+    clearCart()
+    refreshProfile()
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handlePlaceOrder = async (e) => {
+    e.preventDefault()
+    if (!cartItems.length) return
+    setPaymentError('')
+    setIsSubmitting(true)
+
     try {
-      const res = await fetch(`${API_BASE_URL}/api/orders/`, {
+      if (formData.paymentMethod === 'cod') {
+        await submitFinalOrder()
+        setIsSubmitting(false)
+        return
+      }
+
+      if (typeof window.Razorpay === 'undefined') {
+        throw new Error('Razorpay SDK failed to load. Please refresh and try again.')
+      }
+
+      const rpOrderRes = await fetch(`${API_BASE_URL}/api/payments/razorpay/create-order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          amount: finalPayableTotal,
+          currency: 'INR',
+          receipt: `lbc_${Date.now()}`,
+        }),
       })
-      if (res.ok) {
-        const created = await res.json()
-        setOrderId(created.order_number || String(created.id))
-      } else {
-        setOrderId(`LBC-${Math.floor(100000 + Math.random() * 900000)}`)
+      const rpOrder = await rpOrderRes.json()
+      if (!rpOrderRes.ok || !rpOrder.order_id) {
+        throw new Error(rpOrder.error || 'Could not initiate Razorpay order')
       }
-    } catch {
-      setOrderId(`LBC-${Math.floor(100000 + Math.random() * 900000)}`)
-    } finally {
+
+      const options = {
+        key: rpOrder.key_id,
+        amount: rpOrder.amount,
+        currency: rpOrder.currency || 'INR',
+        name: 'LBC MOTO',
+        description: `Order Payment (${cartCount} items)`,
+        order_id: rpOrder.order_id,
+        prefill: {
+          name: `${formData.firstName} ${formData.lastName}`.trim(),
+          email: formData.email,
+          contact: formData.phone,
+        },
+        theme: { color: '#FECD08' },
+        handler: async (response) => {
+          try {
+            const verifyRes = await fetch(`${API_BASE_URL}/api/payments/razorpay/verify`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(response),
+            })
+            const verifyData = await verifyRes.json()
+            if (!verifyRes.ok || !verifyData.verified) {
+              throw new Error(verifyData.error || 'Payment verification failed')
+            }
+            await submitFinalOrder(response)
+          } catch (err) {
+            setPaymentError(err.message || 'Payment verification failed')
+          } finally {
+            setIsSubmitting(false)
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            setIsSubmitting(false)
+            setPaymentError('Payment window was closed before completing payment.')
+          },
+        },
+      }
+
+      const rzp = new window.Razorpay(options)
+      rzp.on('payment.failed', (resp) => {
+        setPaymentError(resp?.error?.description || 'Payment failed. Please try again.')
+        setIsSubmitting(false)
+      })
+      rzp.open()
+    } catch (err) {
+      setPaymentError(err.message || 'Unable to process checkout')
       setIsSubmitting(false)
-      setOrderSuccess(true)
-      clearCart()
-      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
 
@@ -538,6 +631,12 @@ export default function CheckoutPage({
                     })}
                   </div>
                 </div>
+
+                {paymentError && (
+                  <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-300 font-sora">
+                    {paymentError}
+                  </div>
+                )}
 
                 {/* Submit Action Button on Mobile/Tablet */}
                 <button

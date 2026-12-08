@@ -11,8 +11,10 @@ import AboutUsPage from "./pages/AboutUsPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsConditionsPage from "./pages/TermsConditionsPage";
 import RefundPolicyPage from "./pages/RefundPolicyPage";
+import AccountPage from "./pages/AccountPage";
 import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext";
+import { AuthProvider } from "./context/AuthContext";
 import WishlistModal from "./components/WishlistModal";
 
 function AppContent() {
@@ -75,6 +77,9 @@ function AppContent() {
       if (hash === "#contact" || path.startsWith("/contact")) {
         return "contact";
       }
+      if (hash === "#account" || hash === "#profile" || path.startsWith("/account") || path.startsWith("/profile")) {
+        return "account";
+      }
       if (hash === "#about" || path.startsWith("/about")) {
         return "about";
       }
@@ -129,6 +134,9 @@ function AppContent() {
       } else if (hash === "#contact") {
         setCurrentPage("contact");
         window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (hash === "#account" || hash === "#profile") {
+        setCurrentPage("account");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (hash === "#about") {
         setCurrentPage("about");
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -176,6 +184,8 @@ function AppContent() {
       window.location.hash = "#checkout";
     } else if (page === "contact") {
       window.location.hash = "#contact";
+    } else if (page === "account") {
+      window.location.hash = "#account";
     } else if (page === "about") {
       window.location.hash = "#about";
     } else if (page === "privacy") {
@@ -248,6 +258,11 @@ function AppContent() {
           onNavigateHome={() => handleNavigate("home")}
           onNavigateCategories={() => handleNavigate("categories")}
         />
+      ) : currentPage === "account" ? (
+        <AccountPage
+          onNavigateHome={() => handleNavigate("home")}
+          onSelectProduct={handleSelectProduct}
+        />
       ) : currentPage === "about" ? (
         <AboutUsPage
           onNavigateHome={() => handleNavigate("home")}
@@ -286,10 +301,12 @@ function AppContent() {
 
 export default function App() {
   return (
-    <CartProvider>
-      <WishlistProvider>
-        <AppContent />
-      </WishlistProvider>
-    </CartProvider>
+    <AuthProvider>
+      <CartProvider>
+        <WishlistProvider>
+          <AppContent />
+        </WishlistProvider>
+      </CartProvider>
+    </AuthProvider>
   );
 }

@@ -234,6 +234,19 @@ export default function Footer() {
             <ul className="space-y-2.5 font-sora text-xs text-zinc-400">
               <li>
                 <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    window.location.hash = '#contact'
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                  }}
+                  className="hover:text-[#FECD08] transition-colors cursor-pointer"
+                >
+                  Contact Us
+                </a>
+              </li>
+              <li>
+                <a
                   href="#track-order"
                   onClick={(e) => {
                     e.preventDefault()
