@@ -20,11 +20,11 @@ import { useAuth } from '../context/AuthContext'
 
 const NAV_TARGETS = {
   shop: { page: 'products', param: '', href: '#products' },
-  navigation: { page: 'products', param: 'lbc-moto-navigation-radar', href: '#categories/lbc-moto-navigation-radar' },
-  communication: { page: 'products', param: 'asmax-intercoms-chin-mounts', href: '#categories/asmax-intercoms-chin-mounts' },
-  lighting: { page: 'products', param: 'auxiliary-lights-fog-lights', href: '#categories/auxiliary-lights-fog-lights' },
-  accessories: { page: 'products', param: 'navigation-accessories-spares', href: '#categories/navigation-accessories-spares' },
-  apparel: { page: 'products', param: 'men-tshirts', href: '#categories/men-tshirts' },
+  navigation: { page: 'categories', param: 'Navigation & Cockpit', href: '#categories?group=Navigation%20%26%20Cockpit' },
+  communication: { page: 'categories', param: 'Audio & Comms', href: '#categories?group=Audio%20%26%20Comms' },
+  lighting: { page: 'categories', param: 'Lighting & Safety', href: '#categories?group=Lighting%20%26%20Safety' },
+  accessories: { page: 'categories', param: 'Touring & Luggage', href: '#categories?group=Touring%20%26%20Luggage' },
+  apparel: { page: 'categories', param: 'Apparel & Gear', href: '#categories?group=Apparel%20%26%20Gear' },
   story: { page: 'about', param: undefined, href: '#about' },
 }
 

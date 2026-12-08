@@ -28,6 +28,17 @@ function AppContent() {
     return "garmin-zumo-xt2";
   });
 
+  const [selectedCategoryGroup, setSelectedCategoryGroup] = useState(() => {
+    if (typeof window !== "undefined") {
+      const hash = window.location.hash;
+      const qIdx = hash.indexOf("?group=");
+      if (hash.startsWith("#categories") && qIdx >= 0) {
+        return decodeURIComponent(hash.slice(qIdx + 7));
+      }
+    }
+    return "All Categories";
+  });
+
   const [selectedCategorySlug, setSelectedCategorySlug] = useState(() => {
     if (typeof window !== "undefined") {
       const hash = window.location.hash;
@@ -57,6 +68,7 @@ function AppContent() {
       }
       if (
         hash === "#categories" ||
+        hash.startsWith("#categories?group=") ||
         path === "/categories" ||
         path.startsWith("/category")
       ) {
@@ -117,7 +129,9 @@ function AppContent() {
         setSelectedCategorySlug(catSlug);
         setCurrentPage("products");
         window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash === "#categories") {
+      } else if (hash === "#categories" || hash.startsWith("#categories?group=")) {
+        const qIdx = hash.indexOf("?group=");
+        setSelectedCategoryGroup(qIdx >= 0 ? decodeURIComponent(hash.slice(qIdx + 7)) : "All Categories");
         setCurrentPage("categories");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (hash.startsWith("#products")) {
@@ -173,7 +187,12 @@ function AppContent() {
   const handleNavigate = (page, param) => {
     setCurrentPage(page);
     if (page === "categories") {
-      window.location.hash = "#categories";
+      const grp = param || "All Categories";
+      setSelectedCategoryGroup(grp);
+      window.location.hash =
+        grp && grp !== "All Categories"
+          ? `#categories?group=${encodeURIComponent(grp)}`
+          : "#categories";
     } else if (page === "products") {
       const catSlug = param || "";
       setSelectedCategorySlug(catSlug);
@@ -221,6 +240,7 @@ function AppContent() {
       {/* Dynamic View: HomePage, CategoriesPage, CollectionPage, ProductPage, CartPage, CheckoutPage */}
       {currentPage === "categories" ? (
         <CategoriesPage
+          initialGroup={selectedCategoryGroup}
           onNavigateHome={() => handleNavigate("home")}
           onNavigateCollection={(catSlug) => handleNavigate("products", catSlug)}
           onSelectProduct={handleSelectProduct}

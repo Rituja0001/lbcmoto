@@ -9,9 +9,13 @@ import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
 import Footer from '../components/Footer'
 import heroBg from '../assets/images/hero-banner.webp'
 
-export default function CategoriesPage({ onNavigateHome, onNavigateCollection, onSelectProduct }) {
-  const [selectedGroup, setSelectedGroup] = useState('All Categories')
+export default function CategoriesPage({ initialGroup = 'All Categories', onNavigateHome, onNavigateCollection, onSelectProduct }) {
+  const [selectedGroup, setSelectedGroup] = useState(initialGroup || 'All Categories')
   const [categories, setCategories] = useState(CATEGORIES_DATA)
+
+  useEffect(() => {
+    setSelectedGroup(initialGroup || 'All Categories')
+  }, [initialGroup])
 
   useEffect(() => {
     let active = true
@@ -89,7 +93,23 @@ export default function CategoriesPage({ onNavigateHome, onNavigateCollection, o
               <span>HOME</span>
             </button>
             <ChevronRight className="w-3.5 h-3.5 text-zinc-500" />
-            <span className="text-[#FECD08]">ALL CATEGORIES</span>
+            <button
+              type="button"
+              onClick={() => setSelectedGroup('All Categories')}
+              className={`transition-colors cursor-pointer ${
+                selectedGroup === 'All Categories'
+                  ? 'text-[#FECD08]'
+                  : 'text-zinc-300 hover:text-[#FECD08]'
+              }`}
+            >
+              CATEGORIES
+            </button>
+            {selectedGroup !== 'All Categories' && (
+              <>
+                <ChevronRight className="w-3.5 h-3.5 text-zinc-500" />
+                <span className="text-[#FECD08]">{selectedGroup}</span>
+              </>
+            )}
           </nav>
 
           {/* Header Title & Tagline */}
