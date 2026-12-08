@@ -25,7 +25,7 @@ import {
   Check
 } from 'lucide-react'
 import { PRODUCTS_DATA, RELATED_PRODUCTS } from '../data/productsData'
-import { API_BASE_URL, mapBackendProductToDetail } from '../utils/api'
+import { API_BASE_URL, handleImgError, mapBackendProductToDetail } from '../utils/api'
 import { useCart } from '../context/CartContext'
 import Footer from '../components/Footer'
 
@@ -234,6 +234,7 @@ export default function ProductPage({
               <img
                 src={product.images[activeImageIdx]?.url || product.images[0]?.url}
                 alt={product.images[activeImageIdx]?.alt || product.name}
+                onError={handleImgError}
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
 
@@ -282,6 +283,7 @@ export default function ProductPage({
                   <img
                     src={img.url}
                     alt={img.alt}
+                    onError={handleImgError}
                     className="w-full h-full object-cover object-center"
                   />
                   {activeImageIdx === idx && (

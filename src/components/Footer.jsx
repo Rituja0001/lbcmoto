@@ -143,10 +143,10 @@ export default function Footer() {
             <ul className="space-y-2.5 font-sora text-xs text-zinc-400">
               <li>
                 <a
-                  href="#products"
+                  href="#categories/lbc-moto-navigation-radar"
                   onClick={(e) => {
                     e.preventDefault()
-                    window.location.hash = '#products'
+                    window.location.hash = '#categories/lbc-moto-navigation-radar'
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                   }}
                   className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center justify-between"
@@ -159,10 +159,10 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#categories"
+                  href="#categories/asmax-intercoms-chin-mounts"
                   onClick={(e) => {
                     e.preventDefault()
-                    window.location.hash = '#categories'
+                    window.location.hash = '#categories/asmax-intercoms-chin-mounts'
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                   }}
                   className="hover:text-[#FECD08] transition-colors cursor-pointer"
@@ -172,10 +172,10 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#categories"
+                  href="#categories/auxiliary-lights-fog-lights"
                   onClick={(e) => {
                     e.preventDefault()
-                    window.location.hash = '#categories'
+                    window.location.hash = '#categories/auxiliary-lights-fog-lights'
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                   }}
                   className="hover:text-[#FECD08] transition-colors cursor-pointer"
@@ -185,10 +185,10 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#categories"
+                  href="#categories/navigation-accessories-spares"
                   onClick={(e) => {
                     e.preventDefault()
-                    window.location.hash = '#categories'
+                    window.location.hash = '#categories/navigation-accessories-spares'
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                   }}
                   className="hover:text-[#FECD08] transition-colors cursor-pointer"
@@ -198,10 +198,10 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#categories"
+                  href="#categories/men-tshirts"
                   onClick={(e) => {
                     e.preventDefault()
-                    window.location.hash = '#categories'
+                    window.location.hash = '#categories/men-tshirts'
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                   }}
                   className="hover:text-[#FECD08] transition-colors cursor-pointer"
@@ -211,10 +211,10 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#categories"
+                  href="#products"
                   onClick={(e) => {
                     e.preventDefault()
-                    window.location.hash = '#categories'
+                    window.location.hash = '#products'
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                   }}
                   className="text-white hover:text-[#FECD08] font-bold transition-colors cursor-pointer flex items-center gap-1.5"

@@ -27,11 +27,18 @@ function AppContent() {
   const [selectedCategorySlug, setSelectedCategorySlug] = useState(() => {
     if (typeof window !== "undefined") {
       const hash = window.location.hash;
+      const path = window.location.pathname;
       if (hash.startsWith("#categories/")) {
         return hash.replace("#categories/", "");
       }
       if (hash.startsWith("#products/")) {
         return hash.replace("#products/", "");
+      }
+      if (path.startsWith("/categories/")) {
+        return path.replace("/categories/", "").replace(/\/+$/, "");
+      }
+      if (path.startsWith("/products/")) {
+        return path.replace("/products/", "").replace(/\/+$/, "");
       }
     }
     return "";
@@ -266,7 +273,7 @@ function AppContent() {
       ) : (
         <HomePage
           onNavigateCategories={() => handleNavigate("categories")}
-          onNavigateCollection={() => handleNavigate("collection")}
+          onNavigateCollection={(catSlug) => handleNavigate("products", catSlug)}
           onSelectProduct={handleSelectProduct}
         />
       )}

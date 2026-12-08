@@ -16,7 +16,7 @@ import {
 } from 'lucide-react'
 import { COLLECTION_PRODUCTS, COLLECTION_FILTERS } from '../data/collectionData'
 import { CATEGORIES_DATA } from '../data/categoriesData'
-import { API_BASE_URL, mapBackendProductToCard } from '../utils/api'
+import { API_BASE_URL, handleImgError, mapBackendProductToCard } from '../utils/api'
 import { useCart } from '../context/CartContext'
 import Footer from '../components/Footer'
 import heroBg from '../assets/images/hero-banner.webp'
@@ -43,6 +43,12 @@ export default function CollectionPage({
 
   // Track chosen variant per product
   const [selectedVariants, setSelectedVariants] = useState({})
+
+  useEffect(() => {
+    setSelectedType('All Types')
+    setSelectedModel('All Models')
+    setInStockOnly(false)
+  }, [categorySlug])
 
   useEffect(() => {
     let active = true
@@ -487,6 +493,7 @@ export default function CollectionPage({
                         <img
                           src={product.image}
                           alt={product.name}
+                          onError={handleImgError}
                           className="w-full h-full object-contain group-hover:scale-108 transition-transform duration-500"
                           loading="lazy"
                         />

@@ -10,7 +10,7 @@ import Footer from '../components/Footer'
 import FloatingSocialReviews from '../components/FloatingSocialReviews'
 import FloatingWhatsApp from '../components/FloatingWhatsApp'
 
-export default function HomePage({ onNavigateCategories, onSelectProduct }) {
+export default function HomePage({ onNavigateCategories, onNavigateCollection, onSelectProduct }) {
   return (
     <div className="w-full flex flex-col min-h-screen relative">
       {/* 1. Cinematic Fullscreen Hero */}
@@ -20,7 +20,10 @@ export default function HomePage({ onNavigateCategories, onSelectProduct }) {
       <NavigationBannerSection />
 
       {/* 3. 01 / CHOOSE YOUR RIDE: 4 Categories Story Section (Navigation, Intercoms, Aux Lights, Accessories) */}
-      <CategoryStorySection onNavigateCategories={onNavigateCategories} />
+      <CategoryStorySection
+        onNavigateCategories={onNavigateCategories}
+        onNavigateCollection={onNavigateCollection}
+      />
 
       {/* 4. Official & Authorised Brands Infinite Marquee Scroller */}
       <BrandScrollerSection />

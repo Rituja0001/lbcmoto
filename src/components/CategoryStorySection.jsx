@@ -1,42 +1,42 @@
 import { ArrowRight, Navigation, Radio, Zap, Compass } from 'lucide-react'
 import duskBg from '../assets/images/cinematic-mountain-road-dusk.webp'
 
-export default function CategoryStorySection({ onNavigateCategories }) {
+export default function CategoryStorySection({ onNavigateCategories, onNavigateCollection }) {
   // Ordered strictly by client priority: 1. Navigation, 2. Intercoms, 3. Aux Lights, 4. Accessories
   const categories = [
     {
-      id: 'navigation',
+      id: 'lbc-moto-navigation-radar',
       title: 'Smart Navigation & HUDs',
       desc: 'GPS navigators, wireless CarPlay, Android Auto & blind-spot radar systems.',
       icon: Navigation,
-      href: '/category/navigation',
+      href: '#categories/lbc-moto-navigation-radar',
       image: '/images/CARPURIDE-Navigation.webp',
       badge: 'PRIORITY 01'
     },
     {
-      id: 'intercoms',
+      id: 'asmax-intercoms-chin-mounts',
       title: 'Mesh Intercoms & Audio',
       desc: 'Ultra-wideband rider group chat, ENC noise cancellation & high-velocity voice link.',
       icon: Radio,
-      href: '/category/intercoms',
+      href: '#categories/asmax-intercoms-chin-mounts',
       image: '/images/INTERCOMS.webp',
       badge: 'PRIORITY 02'
     },
     {
-      id: 'fog-lights',
+      id: 'auxiliary-lights-fog-lights',
       title: 'Auxiliary & Fog Lights',
       desc: 'Cut through mist, fog, and night trails with extreme-lumens LED illumination.',
       icon: Zap,
-      href: '/category/auxiliary-lights',
+      href: '#categories/auxiliary-lights-fog-lights',
       image: '/images/Auxiliary-Lights.webp',
       badge: 'PRIORITY 03'
     },
     {
-      id: 'bags-accessories',
+      id: 'motorcycle-bags-covers',
       title: 'Touring Bags & Accessories',
       desc: 'All-weather ballistic panniers, vibration-damped docks & touring essentials.',
       icon: Compass,
-      href: '/category/bags-accessories',
+      href: '#categories/motorcycle-bags-covers',
       image: '/images/Motorcycle-Bags.webp',
       badge: 'PRIORITY 04'
     },
@@ -117,8 +117,15 @@ export default function CategoryStorySection({ onNavigateCategories }) {
             return (
               <a
                 key={cat.id}
-                href="#categories"
-                onClick={handleCategoriesClick}
+                href={cat.href}
+                onClick={(e) => {
+                  e.preventDefault()
+                  if (onNavigateCollection) {
+                    onNavigateCollection(cat.id)
+                  } else {
+                    window.location.hash = `#categories/${cat.id}`
+                  }
+                }}
                 className="group relative rounded-xl sm:rounded-2xl overflow-hidden aspect-[3/4] lg:aspect-[9/13] border border-white/15 hover:border-[#FECD08] transition-all duration-500 shadow-2xl hover:shadow-[#FECD08]/20 hover:-translate-y-1.5 flex flex-col justify-end bg-black"
               >
                 {/* Full Card Background Image */}

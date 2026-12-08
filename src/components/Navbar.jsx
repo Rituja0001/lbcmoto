@@ -495,23 +495,20 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                   Home
                 </button>
                 {[
-                  { label: 'Navigation', href: '#navigation-flyer' },
-                  { label: 'Intercoms', href: '#categories-section' },
-                  { label: 'Aux Lights', href: '#categories-section' },
-                  { label: 'Brands', href: '#featured-products' }
+                  { label: 'Navigation', slug: 'lbc-moto-navigation-radar' },
+                  { label: 'Intercoms', slug: 'asmax-intercoms-chin-mounts' },
+                  { label: 'Aux Lights', slug: 'auxiliary-lights-fog-lights' },
+                  { label: 'Apparel', slug: 'men-tshirts' }
                 ].map((chip, cIdx) => (
                   <button
                     key={cIdx}
                     type="button"
                     onClick={() => {
                       setMobileMenuOpen(false)
-                      if (currentPage !== 'home' && onNavigate) onNavigate('home')
-                      setTimeout(() => {
-                        const el = document.querySelector(chip.href)
-                        if (el) el.scrollIntoView({ behavior: 'smooth' })
-                      }, 100)
+                      if (onNavigate) onNavigate('products', chip.slug)
+                      else window.location.hash = `#categories/${chip.slug}`
                     }}
-                    className="shrink-0 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-[#FECD08] text-[10px] font-rajdhani font-bold uppercase text-white/90 hover:text-black border border-white/10 transition-colors"
+                    className="shrink-0 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-[#FECD08] text-[10px] font-rajdhani font-bold uppercase text-white/90 hover:text-black border border-white/10 transition-colors cursor-pointer"
                   >
                     {chip.label}
                   </button>

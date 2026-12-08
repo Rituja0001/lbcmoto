@@ -1,10 +1,18 @@
 export const API_BASE_URL =
   import.meta.env.VITE_API_URL || "http://localhost:8000";
 
+export const FALLBACK_PRODUCT_IMAGE = "/images/products/bmw-bm6-navigation.webp";
+
+export function handleImgError(e) {
+  if (!e?.currentTarget) return;
+  e.currentTarget.onerror = null;
+  e.currentTarget.src = FALLBACK_PRODUCT_IMAGE;
+}
+
 export function resolveMediaUrl(path) {
-  if (!path) return "/images/products/bmw-bm6-navigation.webp";
+  if (!path) return FALLBACK_PRODUCT_IMAGE;
   const str = String(path).trim();
-  if (str.startsWith("http://") || str.startsWith("https://")) return str;
+  if (str.startsWith("data:") || str.startsWith("http://") || str.startsWith("https://")) return str;
   if (str.startsWith("/uploads/")) return `${API_BASE_URL}${str}`;
   if (str.startsWith("uploads/")) return `${API_BASE_URL}/${str}`;
   return str.startsWith("/") ? str : `/${str}`;
