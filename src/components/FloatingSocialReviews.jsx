@@ -48,7 +48,7 @@ export default function FloatingSocialReviews({ followerCount = '10.6K' }) {
 
         {/* 1. Google Reviews Card */}
         <a
-          href={googleReviewsLink}
+          href={googleReviewLink}
           target="_blank"
           rel="noopener noreferrer"
           className="p-3 flex flex-col items-center justify-center text-center hover:bg-slate-50 transition-colors group/card border-b border-slate-100 cursor-pointer"

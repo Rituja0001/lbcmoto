@@ -49,8 +49,8 @@ export default function HomePage({ onNavigateCategories, onNavigateCollection, o
       {/* 10. Fixed Floating Google Review & Instagram Widget (Left Edge Docked, Closed by Default) */}
       <FloatingSocialReviews />
 
-      {/* 11. Floating WhatsApp Specialist Widget */}
-      <FloatingWhatsApp />
+      {/* Floating WhatsApp widget hidden as requested */}
+      {/* <FloatingWhatsApp /> */}
     </div>
   )
 }
