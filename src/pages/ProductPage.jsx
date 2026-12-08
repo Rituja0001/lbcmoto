@@ -39,10 +39,11 @@ export default function ProductPage({
 }) {
   const { addToCart } = useCart()
   const fallbackProduct = PRODUCTS_DATA[productId] || PRODUCTS_DATA['garmin-zumo-xt2']
-  const [product, setProduct] = useState(fallbackProduct)
+  const [product, setProduct] = useState(null)
+  const [loading, setLoading] = useState(true)
 
   const [activeImageIdx, setActiveImageIdx] = useState(0)
-  const [selectedBundleId, setSelectedBundleId] = useState(fallbackProduct.bundles?.[0]?.id || 'standard')
+  const [selectedBundleId, setSelectedBundleId] = useState('standard')
   const [quantity, setQuantity] = useState(1)
   const [activeTab, setActiveTab] = useState('features')
   const [isAddedToCart, setIsAddedToCart] = useState(false)
@@ -96,9 +97,8 @@ export default function ProductPage({
   useEffect(() => {
     let active = true
     const localFallback = PRODUCTS_DATA[productId] || PRODUCTS_DATA['garmin-zumo-xt2']
-    setProduct(localFallback)
+    setLoading(true)
     setActiveImageIdx(0)
-    setSelectedBundleId(localFallback.bundles?.[0]?.id || 'standard')
 
     fetch(`${API_BASE_URL}/api/products/${encodeURIComponent(productId)}/`)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Not found'))))
@@ -134,14 +134,44 @@ export default function ProductPage({
           const tv = mapped.tabVisibility || { features: true, specs: true, inTheBox: true, reviews: true }
           const firstVisible = ['features', 'specs', 'inTheBox', 'reviews'].find((k) => tv[k] !== false)
           if (firstVisible) setActiveTab(firstVisible)
+          setLoading(false)
         }
       })
-      .catch(() => {})
+      .catch(() => {
+        if (active) {
+          setProduct(localFallback)
+          setSelectedBundleId(localFallback.bundles?.[0]?.id || 'standard')
+          setLoading(false)
+        }
+      })
 
     return () => {
       active = false
     }
   }, [productId])
+
+  if (loading || !product) {
+    return (
+      <div className="w-full min-h-screen bg-[#07090D] text-white flex flex-col font-sora pt-16 sm:pt-20">
+        <div className="max-w-[1536px] mx-auto w-full px-4 sm:px-8 xl:px-12 2xl:px-16 py-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 animate-pulse">
+            <div className="lg:col-span-6 aspect-[4/3] sm:aspect-square rounded-2xl bg-[#10141D] border border-white/10" />
+            <div className="lg:col-span-6 space-y-5 py-2">
+              <div className="h-5 w-36 rounded-lg bg-white/10" />
+              <div className="h-10 w-3/4 rounded-xl bg-white/10" />
+              <div className="h-4 w-full rounded bg-white/5" />
+              <div className="h-12 w-48 rounded-xl bg-white/10" />
+              <div className="grid grid-cols-2 gap-3 pt-4">
+                <div className="h-20 rounded-xl bg-white/5 border border-white/10" />
+                <div className="h-20 rounded-xl bg-white/5 border border-white/10" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    )
+  }
 
   // Calculate pricing based on bundle
   const selectedBundle = product.bundles?.find((b) => b.id === selectedBundleId)
