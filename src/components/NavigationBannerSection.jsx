@@ -45,6 +45,7 @@ export default function NavigationBannerSection() {
 
   const handleShopClick = (categorySlug) => {
     navigateToPath(categorySlug ? `/categories/${categorySlug}` : '/categories')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
