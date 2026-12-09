@@ -26,7 +26,7 @@ export default function HomePage({ onNavigateCategories, onNavigateCollection, o
       />
 
       {/* 4. Official & Authorised Brands Infinite Marquee Scroller */}
-      <BrandScrollerSection disableFilter />
+      <BrandScrollerSection />
 
       {/* 5. Communication (Mesh Intercoms) & Auxiliary Lighting Feature Blocks */}
       <TechFeatureBentoSection />

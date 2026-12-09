@@ -1,6 +1,3 @@
-import { useState } from 'react'
-import { Sparkles, CheckCircle2 } from 'lucide-react'
-
 // Exactly the 10 brands specified by client:
 // 1. LBC MOTO, 2. CARPURIDE, 3. AOOCCI, 4. ASMAX, 5. KEYWIG, 
 // 6. XPLORER PRO, 7. POWER X3, 8. HyperKool, 9. LDNIO, 10. TUYU
@@ -154,17 +151,7 @@ const BRANDS = [
   }
 ]
 
-export default function BrandScrollerSection({ showHeader = true, py, disableFilter = false }) {
-  const [selectedBrand, setSelectedBrand] = useState(null)
-
-  const handleBrandClick = (brand) => {
-    setSelectedBrand(brand)
-    const el = document.getElementById('featured-products')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
+export default function BrandScrollerSection({ showHeader = true, py }) {
   // Double the array for seamless infinite marquee loop (50% translation)
   const marqueeBrands = [...BRANDS, ...BRANDS]
 
@@ -191,12 +178,6 @@ export default function BrandScrollerSection({ showHeader = true, py, disableFil
             </h2>
           </div>
 
-          {!disableFilter && (
-            <div className="flex items-center gap-2 text-xs font-sora text-zinc-400">
-              <Sparkles className="w-3.5 h-3.5 text-[#FECD08]" />
-              <span>Tap any brand to view gear</span>
-            </div>
-          )}
         </div>
       )}
 
@@ -211,52 +192,20 @@ export default function BrandScrollerSection({ showHeader = true, py, disableFil
 
         {/* Marquee Track */}
         <div className="flex w-max animate-marquee hover:[animation-play-state:paused] gap-3 sm:gap-5 py-2">
-          {marqueeBrands.map((brand, idx) =>
-            disableFilter ? (
-              <div
-                key={`${brand.id}-${idx}`}
-                className="group/card relative flex items-center justify-center w-[170px] sm:w-[200px] lg:w-[220px] h-[72px] sm:h-[84px] px-4 sm:px-6 rounded-2xl bg-white/95 backdrop-blur-xl border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.25)] transition-all duration-300 shrink-0"
-                title={brand.name}
-              >
-                <div className="transition-transform duration-300 group-hover/card:scale-105">
-                  {brand.logo}
-                </div>
+          {marqueeBrands.map((brand, idx) => (
+            <div
+              key={`${brand.id}-${idx}`}
+              className="group/card relative flex items-center justify-center w-[170px] sm:w-[200px] lg:w-[220px] h-[72px] sm:h-[84px] px-4 sm:px-6 rounded-2xl bg-white/95 backdrop-blur-xl border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.25)] transition-all duration-300 shrink-0"
+              title={brand.name}
+            >
+              <div className="transition-transform duration-300 group-hover/card:scale-105">
+                {brand.logo}
               </div>
-            ) : (
-              <button
-                key={`${brand.id}-${idx}`}
-                type="button"
-                onClick={() => handleBrandClick(brand)}
-                className="group/card relative flex items-center justify-center w-[170px] sm:w-[200px] lg:w-[220px] h-[72px] sm:h-[84px] px-4 sm:px-6 rounded-2xl bg-white/95 hover:bg-white backdrop-blur-xl border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.25)] hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.45),0_0_0_1.5px_rgba(255,255,255,1)] hover:-translate-y-1 transition-all duration-300 shrink-0 cursor-pointer"
-                title={brand.name}
-              >
-                <div className="transition-transform duration-300 group-hover/card:scale-105">
-                  {brand.logo}
-                </div>
-              </button>
-            )
-          )}
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Selected Brand Notification (when tapped) */}
-      {!disableFilter && selectedBrand && (
-        <div className="max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 mt-4 flex items-center justify-between animate-in fade-in slide-in-from-bottom-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#1B202A] border border-[#FECD08]/40 text-xs font-sora text-white">
-            <CheckCircle2 className="w-4 h-4 text-[#FECD08] shrink-0" />
-            <span>
-              Showing curated gear from <strong>{selectedBrand.name}</strong>
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setSelectedBrand(null)}
-            className="text-xs font-rajdhani font-bold uppercase text-zinc-400 hover:text-white"
-          >
-            Clear Filter
-          </button>
-        </div>
-      )}
     </section>
   )
 }

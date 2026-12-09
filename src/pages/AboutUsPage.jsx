@@ -212,7 +212,7 @@ export default function AboutUsPage({
       {/* =========================================================================
           2. OFFICIAL & AUTHORISED MOVING BRANDS MARQUEE (NO HEADER)
          ========================================================================= */}
-      <BrandScrollerSection showHeader={false} py="py-6 sm:py-8" disableFilter />
+      <BrandScrollerSection showHeader={false} py="py-6 sm:py-8" />
 
       {/* =========================================================================
           3. OUR STORY & 3-PHOTO SIGNATURE SKEW MONTAGE (MOTOEARTH ZR SECTION)
