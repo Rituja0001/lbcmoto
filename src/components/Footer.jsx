@@ -9,6 +9,7 @@ import {
   Globe
 } from 'lucide-react'
 import { API_BASE_URL } from '../utils/api'
+import { useWishlist } from '../context/WishlistContext'
 import logoImg from '../assets/images/lbcmoto-logo.png'
 
 const TRUST_BADGES = [
@@ -39,11 +40,48 @@ const TRUST_BADGES = [
   }
 ]
 
+const SHOP_LINKS = [
+  { label: 'Navigation & Cockpit', hash: '#categories?group=Navigation%20%26%20Cockpit', badge: 'CATEGORIES' },
+  { label: 'Audio & Comms', hash: '#categories?group=Audio%20%26%20Comms' },
+  { label: 'Lighting & Safety', hash: '#categories?group=Lighting%20%26%20Safety' },
+  { label: 'Accessories & Touring', hash: '#categories?group=Accessories%20%26%20Touring' },
+  { label: 'Apparel & Gear', hash: '#categories?group=Apparel%20%26%20Gear' },
+  { label: 'Browse All Categories', hash: '#categories', dot: true }
+]
+
+const ACCOUNT_SUPPORT_LINKS = [
+  { label: 'My Account', hash: '#account' },
+  { label: 'Track Orders', hash: '#account' },
+  { label: 'Shopping Cart', hash: '#cart' },
+  { label: 'Saved Wishlist', action: 'wishlist' },
+  { label: 'Contact Us & FAQs', hash: '#contact', dot: true }
+]
+
+const COMPANY_LINKS = [
+  { label: 'About LBC Moto', hash: '#about', dot: true },
+  { label: 'All Products', hash: '#products' },
+  { label: 'Dealers & Bulk Orders', hash: '#contact' },
+  { label: 'Shipping & Warranty', hash: '#refund-policy' }
+]
+
+const LEGAL_LINKS = [
+  { label: 'Privacy Policy', hash: '#privacy-policy' },
+  { label: 'Terms & Conditions', hash: '#terms-and-conditions' },
+  { label: 'Refund & Shipping Policy', hash: '#refund-policy' }
+]
+
 export default function Footer() {
+  const { setIsWishlistOpen } = useWishlist()
+
+  const navigateHash = (hash) => {
+    window.location.hash = hash
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <footer className="w-full bg-[#0D0F12] border-t border-white/10 text-white select-none">
-      
-      {/* 1. Top Trust Badges Bar (Exact match to reference) */}
+
+      {/* 1. Top Trust Badges Bar */}
       <div className="w-full border-b border-white/10">
         <div className="max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 py-7">
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-8">
@@ -69,25 +107,31 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* 2. Main Footer Navigation Grid (5 Columns exact match) */}
+      {/* 2. Main Footer Navigation Grid */}
       <div className="max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-          
-          {/* Column 1: Brand Info & Socials (span 3 cols) */}
+
+          {/* Column 1: Brand Info & Direct Contact */}
           <div className="lg:col-span-3 flex flex-col items-start pr-0 lg:pr-6">
-            <a href="#" onClick={(e) => e.preventDefault()} className="inline-block mb-5">
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault()
+                navigateHash('#home')
+              }}
+              className="inline-block mb-5 cursor-pointer"
+            >
               <img
                 src={logoImg}
                 alt="LBC MOTO"
                 className="h-9 w-auto object-contain"
               />
             </a>
-            
+
             <p className="font-sora text-xs sm:text-[13px] text-zinc-400 leading-relaxed max-w-xs mb-4 font-normal">
               Premium motorcycle gear, navigation systems and accessories for those who live by compass, not by time.
             </p>
 
-            {/* Direct Official Contact Quick Access */}
             <div className="space-y-1.5 mb-5 text-xs text-zinc-400 font-sora">
               <a
                 href="mailto:support@lbcmoto.com"
@@ -107,9 +151,7 @@ export default function Footer() {
               </a>
             </div>
 
-            {/* Social Icons Row (Instagram, Google Reviews, WhatsApp, Web) */}
             <div className="flex items-center gap-3">
-              {/* Instagram */}
               <a
                 href="https://www.instagram.com/lbc.moto"
                 target="_blank"
@@ -122,7 +164,6 @@ export default function Footer() {
                 </svg>
               </a>
 
-              {/* Globe / Website */}
               <a
                 href="https://lbcmoto.vercel.app/"
                 target="_blank"
@@ -135,247 +176,96 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: SHOP (span 2 cols) */}
+          {/* Column 2: SHOP */}
           <div className="lg:col-span-2">
             <h4 className="font-rajdhani font-black text-xs sm:text-sm tracking-[0.18em] text-white uppercase mb-4">
               SHOP
             </h4>
             <ul className="space-y-2.5 font-sora text-xs text-zinc-400">
-              <li>
-                <a
-                  href="#categories/lbc-moto-navigation-radar"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#categories/lbc-moto-navigation-radar'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center justify-between"
-                >
-                  <span>Navigation & Radar</span>
-                  <span className="text-[10px] font-rajdhani font-black px-1.5 py-0.2 rounded bg-[#FECD08] text-black">
-                    PRODUCTS
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#categories/asmax-intercoms-chin-mounts"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#categories/asmax-intercoms-chin-mounts'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer"
-                >
-                  Communication
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#categories/auxiliary-lights-fog-lights"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#categories/auxiliary-lights-fog-lights'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer"
-                >
-                  Lighting
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#categories/navigation-accessories-spares"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#categories/navigation-accessories-spares'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer"
-                >
-                  Accessories
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#categories/men-tshirts"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#categories/men-tshirts'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer"
-                >
-                  Apparel
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#products"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#products'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="text-white hover:text-[#FECD08] font-bold transition-colors cursor-pointer flex items-center gap-1.5"
-                >
-                  <span>All Products</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FECD08]" />
-                </a>
-              </li>
+              {SHOP_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.hash}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateHash(item.hash)
+                    }}
+                    className={`hover:text-[#FECD08] transition-colors cursor-pointer flex items-center ${
+                      item.badge ? 'justify-between' : 'gap-1.5'
+                    } ${item.dot ? 'text-white font-bold' : ''}`}
+                  >
+                    <span>{item.label}</span>
+                    {item.badge && (
+                      <span className="text-[10px] font-rajdhani font-black px-1.5 py-0.2 rounded bg-[#FECD08] text-black">
+                        {item.badge}
+                      </span>
+                    )}
+                    {item.dot && <span className="w-1.5 h-1.5 rounded-full bg-[#FECD08]" />}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Column 3: SUPPORT (span 2 cols) */}
+          {/* Column 3: ACCOUNT & SUPPORT */}
           <div className="lg:col-span-2">
             <h4 className="font-rajdhani font-black text-xs sm:text-sm tracking-[0.18em] text-white uppercase mb-4">
-              SUPPORT
+              ACCOUNT & SUPPORT
             </h4>
             <ul className="space-y-2.5 font-sora text-xs text-zinc-400">
-              <li>
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#contact'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer"
-                >
-                  Contact Us
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#track-order"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#contact'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer"
-                >
-                  Track Order
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#privacy-policy"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#privacy-policy'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer"
-                >
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#terms-and-conditions"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#terms-and-conditions'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer"
-                >
-                  Terms & Conditions
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#refund-policy"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#refund-policy'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer"
-                >
-                  Refund & Shipping Policy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#faq"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#contact'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer"
-                >
-                  FAQs
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#contact'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center gap-1.5"
-                >
-                  <span>Contact Us</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FECD08]" />
-                </a>
-              </li>
+              {ACCOUNT_SUPPORT_LINKS.map((item) => (
+                <li key={item.label}>
+                  {item.action === 'wishlist' ? (
+                    <button
+                      type="button"
+                      onClick={() => setIsWishlistOpen(true)}
+                      className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center gap-1.5"
+                    >
+                      <span>{item.label}</span>
+                    </button>
+                  ) : (
+                    <a
+                      href={item.hash}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        navigateHash(item.hash)
+                      }}
+                      className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center gap-1.5"
+                    >
+                      <span>{item.label}</span>
+                      {item.dot && <span className="w-1.5 h-1.5 rounded-full bg-[#FECD08]" />}
+                    </a>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Column 4: OUR STORY (span 2 cols) */}
+          {/* Column 4: COMPANY */}
           <div className="lg:col-span-2">
             <h4 className="font-rajdhani font-black text-xs sm:text-sm tracking-[0.18em] text-white uppercase mb-4">
-              OUR STORY
+              COMPANY
             </h4>
             <ul className="space-y-2.5 font-sora text-xs text-zinc-400">
-              <li>
-                <a
-                  href="#about"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    window.location.hash = '#about'
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center gap-1.5"
-                >
-                  <span>About LBC Moto</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FECD08]" />
-                </a>
-              </li>
-              <li>
-                <a href="#about" onClick={(e) => { e.preventDefault(); window.location.hash = '#about'; window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="hover:text-white transition-colors cursor-pointer">
-                  Rider Stories
-                </a>
-              </li>
-              <li>
-                <a href="#categories" onClick={(e) => { e.preventDefault(); window.location.hash = '#categories'; window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="hover:text-white transition-colors cursor-pointer">
-                  Categories
-                </a>
-              </li>
-              <li>
-                <a href="#products" onClick={(e) => { e.preventDefault(); window.location.hash = '#products'; window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="hover:text-white transition-colors cursor-pointer">
-                  All Products
-                </a>
-              </li>
-              <li>
-                <a href="#contact" onClick={(e) => { e.preventDefault(); window.location.hash = '#contact'; window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="hover:text-white transition-colors cursor-pointer">
-                  Dealers & Bulk Orders
-                </a>
-              </li>
-              <li>
-                <a href="#refund-policy" onClick={(e) => { e.preventDefault(); window.location.hash = '#refund-policy'; window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="hover:text-white transition-colors cursor-pointer">
-                  Shipping & Warranty
-                </a>
-              </li>
+              {COMPANY_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.hash}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateHash(item.hash)
+                    }}
+                    className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center gap-1.5"
+                  >
+                    <span>{item.label}</span>
+                    {item.dot && <span className="w-1.5 h-1.5 rounded-full bg-[#FECD08]" />}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Column 5: JOIN THE JOURNEY (Newsletter, span 3 cols) */}
+          {/* Column 5: JOIN THE JOURNEY (Newsletter) */}
           <NewsletterBlock />
 
         </div>
@@ -388,43 +278,22 @@ export default function Footer() {
             &copy; 2026 LBC Moto. All rights reserved.
           </div>
 
-          {/* Quick Legal Links */}
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400">
-            <a
-              href="#privacy-policy"
-              onClick={(e) => {
-                e.preventDefault()
-                window.location.hash = '#privacy-policy'
-                window.scrollTo({ top: 0, behavior: 'smooth' })
-              }}
-              className="hover:text-[#FECD08] transition-colors cursor-pointer"
-            >
-              Privacy Policy
-            </a>
-            <span className="text-zinc-700">•</span>
-            <a
-              href="#terms-and-conditions"
-              onClick={(e) => {
-                e.preventDefault()
-                window.location.hash = '#terms-and-conditions'
-                window.scrollTo({ top: 0, behavior: 'smooth' })
-              }}
-              className="hover:text-[#FECD08] transition-colors cursor-pointer"
-            >
-              Terms & Conditions
-            </a>
-            <span className="text-zinc-700">•</span>
-            <a
-              href="#refund-policy"
-              onClick={(e) => {
-                e.preventDefault()
-                window.location.hash = '#refund-policy'
-                window.scrollTo({ top: 0, behavior: 'smooth' })
-              }}
-              className="hover:text-[#FECD08] transition-colors cursor-pointer"
-            >
-              Refund & Shipping Policy
-            </a>
+            {LEGAL_LINKS.map((item, idx) => (
+              <span key={item.label} className="flex items-center gap-4">
+                {idx > 0 && <span className="text-zinc-700">•</span>}
+                <a
+                  href={item.hash}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    navigateHash(item.hash)
+                  }}
+                  className="hover:text-[#FECD08] transition-colors cursor-pointer"
+                >
+                  {item.label}
+                </a>
+              </span>
+            ))}
           </div>
 
           <div className="text-zinc-400 font-medium">
