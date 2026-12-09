@@ -79,7 +79,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
   const faqs = [
     {
       q: 'How do I check if an LBC Moto navigation screen fits my motorcycle handlebar?',
-      a: 'All our smart screens (BMW Series, Carpuride, Aoocci, Garmin) include standard 1-inch RAM ball mounts and AMPS bracket hardware compatible with 22mm (7/8"), 28mm (1-1/8"), and 32mm (1-1/4") handlebars. For BMW GS/RT models with existing nav cradles, our BMW-specific plug-and-play kits latch directly without extra wiring.'
+      a: 'All our smart screens (BMW Series, Carpuride, Aoocci) include standard 1-inch RAM ball mounts and AMPS bracket hardware compatible with 22mm (7/8"), 28mm (1-1/8"), and 32mm (1-1/4") handlebars. For BMW GS/RT models with existing nav cradles, our BMW-specific plug-and-play kits latch directly without extra wiring.'
     },
     {
       q: 'Do you offer installation guidance or mechanic support?',
@@ -402,7 +402,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                       className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white focus:border-[#FECD08] outline-none font-sora cursor-pointer"
                     >
                       <option value="GPS Navigation & Cockpit Fitment" className="bg-[#10141D] text-white">
-                        GPS Navigation & Cockpit Fitment (BMW, Garmin, Carpuride)
+                        GPS Navigation & Cockpit Fitment (BMW, Carpuride, Aoocci)
                       </option>
                       <option value="Audio & Mesh Intercoms" className="bg-[#10141D] text-white">
                         Audio & Helmet Mesh Intercoms (Cardo, ASMAX)

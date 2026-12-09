@@ -32,7 +32,7 @@ import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
 
 export default function ProductPage({
-  productId = 'garmin-zumo-xt2',
+  productId = 'carpuride-w702pro-bs',
   onNavigateHome,
   onNavigateCategories,
   onNavigateCheckout,
@@ -40,7 +40,7 @@ export default function ProductPage({
 }) {
   const { addToCart } = useCart()
   const { isWishlisted, toggleWishlist, setIsWishlistOpen } = useWishlist()
-  const fallbackProduct = PRODUCTS_DATA[productId] || PRODUCTS_DATA['garmin-zumo-xt2']
+  const fallbackProduct = PRODUCTS_DATA[productId] || Object.values(PRODUCTS_DATA)[0]
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
 
@@ -89,7 +89,7 @@ export default function ProductPage({
 
   useEffect(() => {
     let active = true
-    const localFallback = PRODUCTS_DATA[productId] || PRODUCTS_DATA['garmin-zumo-xt2']
+    const localFallback = PRODUCTS_DATA[productId] || Object.values(PRODUCTS_DATA)[0]
     setLoading(true)
     setActiveImageIdx(0)
 

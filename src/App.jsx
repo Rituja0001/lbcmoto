@@ -25,7 +25,7 @@ function AppContent() {
         return hash.replace("#product/", "");
       }
     }
-    return "garmin-zumo-xt2";
+    return "carpuride-w702pro-bs";
   });
 
   const [selectedCategoryGroup, setSelectedCategoryGroup] = useState(() => {
@@ -214,7 +214,7 @@ function AppContent() {
     } else if (page === "refund") {
       window.location.hash = "#refund-policy";
     } else if (page === "product") {
-      const pId = param || selectedProductId || "garmin-zumo-xt2";
+      const pId = param || selectedProductId || "carpuride-w702pro-bs";
       setSelectedProductId(pId);
       window.location.hash = `#product/${pId}`;
     } else {
@@ -224,7 +224,7 @@ function AppContent() {
   };
 
   const handleSelectProduct = (productId) => {
-    const pId = productId || "garmin-zumo-xt2";
+    const pId = productId || "carpuride-w702pro-bs";
     setSelectedProductId(pId);
     setCurrentPage("product");
     window.location.hash = `#product/${pId}`;
