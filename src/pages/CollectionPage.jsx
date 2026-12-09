@@ -33,6 +33,8 @@ export default function CollectionPage({
   const [sortBy, setSortBy] = useState('featured')
   const [selectedType, setSelectedType] = useState('All Types')
   const [selectedModel, setSelectedModel] = useState('All Models')
+  const [priceRange, setPriceRange] = useState('all')
+  const [priceOpen, setPriceOpen] = useState(true)
   const [inStockOnly, setInStockOnly] = useState(false)
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   
@@ -148,7 +150,14 @@ export default function CollectionPage({
       const matchType = selectedType === 'All Types' || item.type === selectedType
       const matchModel = selectedModel === 'All Models' || item.model === selectedModel
       const matchStock = !inStockOnly || item.inStock
-      return matchType && matchModel && matchStock
+      const price = Number(item.price || 0)
+      const matchPrice =
+        priceRange === 'all' ||
+        (priceRange === '0-2000' && price <= 2000) ||
+        (priceRange === '2000-10000' && price > 2000 && price <= 10000) ||
+        (priceRange === '10000-25000' && price > 10000 && price <= 25000) ||
+        (priceRange === '25000+' && price > 25000)
+      return matchType && matchModel && matchStock && matchPrice
     })
 
     if (sortBy === 'price-low') {
@@ -162,16 +171,18 @@ export default function CollectionPage({
     }
 
     return result
-  }, [categoryProducts, selectedType, selectedModel, inStockOnly, sortBy])
+  }, [categoryProducts, selectedType, selectedModel, priceRange, inStockOnly, sortBy])
 
   const hasActiveFilters =
     selectedType !== 'All Types' ||
     selectedModel !== 'All Models' ||
+    priceRange !== 'all' ||
     inStockOnly
 
   const resetFilters = () => {
     setSelectedType('All Types')
     setSelectedModel('All Models')
+    setPriceRange('all')
     setInStockOnly(false)
     setSortBy('featured')
   }
@@ -388,6 +399,43 @@ export default function CollectionPage({
                         </button>
                       )
                     })}
+                  </div>
+                )}
+              </div>
+
+              {/* Sub-Filter: Price Range */}
+              <div className="pt-3 border-t border-white/5">
+                <button
+                  type="button"
+                  onClick={() => setPriceOpen(!priceOpen)}
+                  className="w-full flex items-center justify-between text-xs font-rajdhani font-bold uppercase tracking-wider text-zinc-300 hover:text-white cursor-pointer"
+                >
+                  <span>PRICE RANGE</span>
+                  <span className="text-[#FECD08] text-lg leading-none">{priceOpen ? '−' : '+'}</span>
+                </button>
+                {priceOpen && (
+                  <div className="mt-3 space-y-1.5 font-sora text-xs">
+                    {[
+                      { id: 'all', label: 'All Prices' },
+                      { id: '0-2000', label: 'Under ₹2,000' },
+                      { id: '2000-10000', label: '₹2,000 – ₹10,000' },
+                      { id: '10000-25000', label: '₹10,000 – ₹25,000' },
+                      { id: '25000+', label: 'Above ₹25,000' },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setPriceRange(opt.id)}
+                        className={`w-full text-left px-2.5 py-1.5 rounded-lg transition-colors flex items-center justify-between cursor-pointer ${
+                          priceRange === opt.id
+                            ? 'text-[#FECD08] font-semibold bg-white/5'
+                            : 'text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        <span>{opt.label}</span>
+                        {priceRange === opt.id && <div className="w-2 h-2 rounded-full bg-[#FECD08]" />}
+                      </button>
+                    ))}
                   </div>
                 )}
               </div>

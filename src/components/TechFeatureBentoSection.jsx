@@ -1,6 +1,7 @@
 import { ArrowRight, Radio, Zap } from 'lucide-react'
 import intercomsBg from '../assets/images/INTERCOMS.webp'
 import auxLightsBg from '../assets/images/Auxiliary-Lights.webp'
+import { navigateToPath } from '../utils/navigate'
 
 export default function TechFeatureBentoSection() {
   return (
@@ -53,7 +54,7 @@ export default function TechFeatureBentoSection() {
               href="#categories/asmax-intercoms-chin-mounts"
               onClick={(e) => {
                 e.preventDefault()
-                window.location.hash = '#categories/asmax-intercoms-chin-mounts'
+                navigateToPath('/categories/asmax-intercoms-chin-mounts')
                 window.scrollTo({ top: 0, behavior: 'smooth' })
               }}
               className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#FECD08] hover:bg-[#e5b807] text-[#212121] font-rajdhani font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 shadow-xl shadow-[#FECD08]/20 cursor-pointer group/btn"
@@ -107,7 +108,7 @@ export default function TechFeatureBentoSection() {
               href="#categories/auxiliary-lights-fog-lights"
               onClick={(e) => {
                 e.preventDefault()
-                window.location.hash = '#categories/auxiliary-lights-fog-lights'
+                navigateToPath('/categories/auxiliary-lights-fog-lights')
                 window.scrollTo({ top: 0, behavior: 'smooth' })
               }}
               className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#FECD08] hover:bg-[#e5b807] text-[#212121] font-rajdhani font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 shadow-xl shadow-[#FECD08]/20 cursor-pointer group/btn"

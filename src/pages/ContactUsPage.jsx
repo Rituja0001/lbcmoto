@@ -416,8 +416,8 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                       <option value="Warranty, Repair & Arrival Defects" className="bg-[#10141D] text-white">
                         Warranty, Repair & Arrival Defects
                       </option>
-                      <option value="Dealership & Bulk Tour Orders" className="bg-[#10141D] text-white">
-                        Dealership, Workshop & Bulk Tour Orders
+                      <option value="Technical Support" className="bg-[#10141D] text-white">
+                        Technical Support &amp; Warranty
                       </option>
                     </select>
                   </div>
@@ -458,71 +458,6 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
           </div>
 
         </div>
-
-        {/* =========================================================================
-            FREQUENTLY ASKED QUESTIONS (FAQ GRID - 6 ITEMS)
-           ========================================================================= */}
-        <section className="mt-16 sm:mt-24 border-t border-white/10 pt-10 sm:pt-14">
-          <div className="max-w-3xl mx-auto text-center mb-10">
-            <span className="text-xs font-rajdhani font-black text-[#FECD08] tracking-widest uppercase">
-              QUICK ANSWERS
-            </span>
-            <h2 className="font-rajdhani font-black text-2xl sm:text-4xl uppercase tracking-tight text-white mt-1">
-              FREQUENTLY ASKED QUESTIONS
-            </h2>
-            <p className="font-sora text-xs sm:text-sm text-zinc-400 mt-2">
-              Common questions about fitment, shipping, wiring, warranties and device connectivity.
-            </p>
-          </div>
-
-          {/* 2-Column Responsive Grid (Total 6 FAQs) */}
-          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 items-start">
-            {(liveFaqs.length > 0 ? liveFaqs : faqs).map((faq, idx) => {
-              const isOpen = !!openFaqs[idx]
-              return (
-                <div
-                  key={idx}
-                  className={`rounded-2xl bg-[#10141D] border transition-all duration-300 overflow-hidden shadow-lg ${
-                    isOpen
-                      ? 'border-[#FECD08]/60 shadow-[#FECD08]/5 bg-[#121622]'
-                      : 'border-white/10 hover:border-white/25 hover:bg-[#121722]'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-4 cursor-pointer"
-                  >
-                    <div className="flex items-start gap-3 flex-1">
-                      <span className="text-xs font-rajdhani font-black text-[#FECD08] mt-0.5 px-2 py-0.5 rounded bg-[#FECD08]/10 border border-[#FECD08]/30 shrink-0">
-                        0{idx + 1}
-                      </span>
-                      <span className="font-rajdhani font-bold text-sm sm:text-base uppercase text-white hover:text-[#FECD08] transition-colors leading-snug">
-                        {faq.q}
-                      </span>
-                    </div>
-                    <span
-                      className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
-                        isOpen
-                          ? 'bg-[#FECD08] text-slate-950 rotate-180'
-                          : 'bg-white/5 border border-white/10 text-[#FECD08] hover:bg-white/10'
-                      }`}
-                    >
-                      <ChevronDown className="w-4 h-4" />
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm font-sora text-zinc-300 leading-relaxed border-t border-white/5 mt-1">
-                      <p className="pt-2">{faq.a}</p>
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
       </main>
 
       {/* Global Brand Footer */}

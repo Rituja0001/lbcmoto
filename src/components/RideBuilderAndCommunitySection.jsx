@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { navigateToPath } from '../utils/navigate'
 import {
   Building2,
   Milestone,
@@ -85,8 +86,9 @@ export default function RideBuilderAndCommunitySection() {
           {/* Left Column: Headlines & CTA (Compact width ~320-360px on far left) */}
           <div className="w-full lg:w-[330px] xl:w-[360px] shrink-0 flex flex-col items-start z-10">
             <div className="inline-flex items-center gap-2 mb-2 sm:mb-2.5">
+              <Sparkles className="w-4 h-4 text-[#F59E0B]" />
               <span className="font-rajdhani font-black text-xs sm:text-sm tracking-[0.22em] text-[#F59E0B] uppercase">
-                06 / BUILD YOUR RIDE
+                BUILD YOUR RIDE
               </span>
             </div>
 
@@ -270,6 +272,7 @@ export default function RideBuilderAndCommunitySection() {
             <div className="pt-5 lg:pt-0">
               <button
                 type="button"
+                onClick={() => navigateToPath('/about')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/40 hover:border-[#F59E0B] bg-black/50 hover:bg-[#F59E0B] text-white hover:text-black font-rajdhani font-black text-xs uppercase tracking-widest transition-all duration-200 cursor-pointer shadow-md group"
               >
                 <span>EXPLORE STORIES</span>

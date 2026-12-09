@@ -10,12 +10,14 @@ import heroBg from '../assets/images/hero-banner.webp'
 import lbcNavImg from '../assets/images/LBC-MOTO.webp'
 import carpurideNavImg from '../assets/images/Carpuride.webp'
 import aoocciNavImg from '../assets/images/Aoocci.webp'
+import { navigateToPath } from '../utils/navigate'
 
 // The 3 Flagship Navigation Brands (Full Cover Images with Tailored Focus)
 const NAV_BRANDS = [
   {
     id: 'lbc-moto',
     name: 'LBC MOTO',
+    categorySlug: 'lbc-moto-navigation-radar',
     image: lbcNavImg,
     imgObjectPos: 'object-center',
     accentColor: '#FECD08'
@@ -23,6 +25,7 @@ const NAV_BRANDS = [
   {
     id: 'carpuride',
     name: 'CARPURIDE',
+    categorySlug: 'carpuride-navigation',
     image: carpurideNavImg,
     imgObjectPos: 'object-[52%_42%]',
     accentColor: '#00E5FF'
@@ -30,6 +33,7 @@ const NAV_BRANDS = [
   {
     id: 'aoocci',
     name: 'AOOCCI',
+    categorySlug: 'aoocci-navigation',
     image: aoocciNavImg,
     imgObjectPos: 'object-[62%_35%]',
     accentColor: '#FECD08'
@@ -39,11 +43,8 @@ const NAV_BRANDS = [
 export default function NavigationBannerSection() {
   const [hoveredBrand, setHoveredBrand] = useState(null)
 
-  const handleShopClick = () => {
-    const el = document.getElementById('featured-products')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
-    }
+  const handleShopClick = (categorySlug) => {
+    navigateToPath(categorySlug ? `/categories/${categorySlug}` : '/categories')
   }
 
   return (
@@ -99,7 +100,7 @@ export default function NavigationBannerSection() {
                 key={brand.id}
                 onMouseEnter={() => setHoveredBrand(brand.id)}
                 onMouseLeave={() => setHoveredBrand(null)}
-                onClick={handleShopClick}
+                onClick={() => handleShopClick(brand.categorySlug)}
                 style={{
                   clipPath: clipPathStyle,
                   marginLeft: index === 0 ? '0px' : '-100px',
@@ -144,7 +145,7 @@ export default function NavigationBannerSection() {
                   {/* Standard Website Yellow CTA Button */}
                   <button
                     type="button"
-                    onClick={handleShopClick}
+                    onClick={() => handleShopClick(brand.categorySlug)}
                     className="px-6 py-2.5 rounded-xl bg-[#FECD08] hover:bg-[#e5b807] text-[#212121] font-rajdhani font-black text-xs xl:text-sm tracking-wider uppercase flex items-center gap-2 shadow-xl shadow-[#FECD08]/25 transition-all duration-200 group-hover:scale-105 cursor-pointer"
                   >
                     <span>EXPLORE</span>
@@ -190,7 +191,7 @@ export default function NavigationBannerSection() {
             {NAV_BRANDS.map((brand) => (
               <div
                 key={brand.id}
-                onClick={handleShopClick}
+                onClick={() => handleShopClick(brand.categorySlug)}
                 className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl cursor-pointer group active:scale-[0.98] transition-transform bg-black flex flex-col"
               >
                 {/* Upper Product Image */}
@@ -211,7 +212,7 @@ export default function NavigationBannerSection() {
 
                   <button
                     type="button"
-                    onClick={handleShopClick}
+                    onClick={() => handleShopClick(brand.categorySlug)}
                     className="px-5 py-2.5 rounded-xl bg-[#FECD08] hover:bg-[#e5b807] text-[#212121] font-rajdhani font-black text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-xl shadow-[#FECD08]/20 transition-all"
                   >
                     <span>EXPLORE</span>

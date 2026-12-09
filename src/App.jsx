@@ -12,213 +12,152 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsConditionsPage from "./pages/TermsConditionsPage";
 import RefundPolicyPage from "./pages/RefundPolicyPage";
 import AccountPage from "./pages/AccountPage";
+import TrackOrderPage from "./pages/TrackOrderPage";
 import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import { AuthProvider } from "./context/AuthContext";
 import WishlistModal from "./components/WishlistModal";
+import { slugifyGroup } from "./utils/navigate";
+
+function parseLocation() {
+  if (typeof window === "undefined") {
+    return { page: "home", categoryGroup: "All Categories", categorySlug: "", productId: "carpuride-w702pro-bs" };
+  }
+
+  const hash = window.location.hash || "";
+  let pathname = window.location.pathname || "/";
+  let search = window.location.search || "";
+
+  // Normalize legacy #hash URLs to clean URLs without #
+  if (hash) {
+    const cleanHash = hash.replace(/^#/, "");
+    const cleanPath = cleanHash.startsWith("/") ? cleanHash : `/${cleanHash}`;
+    if (cleanPath && cleanPath !== "/home") {
+      window.history.replaceState({}, "", cleanPath);
+      const u = new URL(window.location.href);
+      pathname = u.pathname;
+      search = u.search;
+    } else {
+      window.history.replaceState({}, "", "/");
+      pathname = "/";
+      search = "";
+    }
+  }
+
+  const p = pathname.replace(/\/+$/, "") || "/";
+  const params = new URLSearchParams(search);
+  const groupParam = params.get("group") || "";
+
+  let categoryGroup = "All Categories";
+  if (groupParam) {
+    const cleanG = groupParam.replace(/-/g, " ").toLowerCase();
+    if (cleanG.includes("nav")) categoryGroup = "Navigation";
+    else if (cleanG.includes("comm")) categoryGroup = "Communication";
+    else if (cleanG.includes("light")) categoryGroup = "Lighting";
+    else if (cleanG.includes("access")) categoryGroup = "Accessories";
+    else if (cleanG.includes("apparel")) categoryGroup = "Apparel";
+    else categoryGroup = groupParam;
+  }
+
+  if (p.startsWith("/categories/")) {
+    const slug = p.slice("/categories/".length);
+    return { page: "products", categoryGroup, categorySlug: slug, productId: "carpuride-w702pro-bs" };
+  }
+  if (p === "/categories" || p.startsWith("/category")) {
+    return { page: "categories", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  }
+  if (p.startsWith("/products/")) {
+    const slug = p.slice("/products/".length);
+    return { page: "products", categoryGroup, categorySlug: slug, productId: "carpuride-w702pro-bs" };
+  }
+  if (p === "/products") {
+    return { page: "products", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  }
+  if (p.startsWith("/product/")) {
+    const id = p.slice("/product/".length) || "carpuride-w702pro-bs";
+    return { page: "product", categoryGroup, categorySlug: "", productId: id };
+  }
+  if (p === "/product") {
+    return { page: "product", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  }
+  if (p.startsWith("/cart")) return { page: "cart", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  if (p.startsWith("/checkout")) return { page: "checkout", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  if (p.startsWith("/contact")) return { page: "contact", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  if (p.startsWith("/track-order")) return { page: "track-order", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  if (p.startsWith("/account") || p.startsWith("/profile")) return { page: "account", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  if (p.startsWith("/about")) return { page: "about", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  if (p.startsWith("/privacy-policy") || p === "/privacy") return { page: "privacy", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  if (p.startsWith("/terms-and-conditions") || p === "/terms") return { page: "terms", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  if (p.startsWith("/refund-policy") || p.startsWith("/shipping-policy") || p.startsWith("/warranty")) {
+    return { page: "refund", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  }
+
+  return { page: "home", categoryGroup: "All Categories", categorySlug: "", productId: "carpuride-w702pro-bs" };
+}
 
 function AppContent() {
-  const [selectedProductId, setSelectedProductId] = useState(() => {
-    if (typeof window !== "undefined") {
-      const hash = window.location.hash;
-      if (hash.startsWith("#product/")) {
-        return hash.replace("#product/", "");
-      }
-    }
-    return "carpuride-w702pro-bs";
-  });
-
-  const [selectedCategoryGroup, setSelectedCategoryGroup] = useState(() => {
-    if (typeof window !== "undefined") {
-      const hash = window.location.hash;
-      const qIdx = hash.indexOf("?group=");
-      if (hash.startsWith("#categories") && qIdx >= 0) {
-        return decodeURIComponent(hash.slice(qIdx + 7));
-      }
-    }
-    return "All Categories";
-  });
-
-  const [selectedCategorySlug, setSelectedCategorySlug] = useState(() => {
-    if (typeof window !== "undefined") {
-      const hash = window.location.hash;
-      const path = window.location.pathname;
-      if (hash.startsWith("#categories/")) {
-        return hash.replace("#categories/", "");
-      }
-      if (hash.startsWith("#products/")) {
-        return hash.replace("#products/", "");
-      }
-      if (path.startsWith("/categories/")) {
-        return path.replace("/categories/", "").replace(/\/+$/, "");
-      }
-      if (path.startsWith("/products/")) {
-        return path.replace("/products/", "").replace(/\/+$/, "");
-      }
-    }
-    return "";
-  });
-
-  const [currentPage, setCurrentPage] = useState(() => {
-    if (typeof window !== "undefined") {
-      const hash = window.location.hash;
-      const path = window.location.pathname;
-      if (hash.startsWith("#categories/") || path.startsWith("/categories/")) {
-        return "products";
-      }
-      if (
-        hash === "#categories" ||
-        hash.startsWith("#categories?group=") ||
-        path === "/categories" ||
-        path.startsWith("/category")
-      ) {
-        return "categories";
-      }
-      if (hash.startsWith("#products") || path.startsWith("/products")) {
-        return "products";
-      }
-      if (hash.startsWith("#product") || path.startsWith("/product")) {
-        return "product";
-      }
-      if (hash === "#cart" || path.startsWith("/cart")) {
-        return "cart";
-      }
-      if (hash === "#checkout" || path.startsWith("/checkout")) {
-        return "checkout";
-      }
-      if (hash === "#contact" || path.startsWith("/contact")) {
-        return "contact";
-      }
-      if (hash === "#account" || hash === "#profile" || path.startsWith("/account") || path.startsWith("/profile")) {
-        return "account";
-      }
-      if (hash === "#about" || path.startsWith("/about")) {
-        return "about";
-      }
-      if (
-        hash === "#privacy-policy" ||
-        hash === "#privacy" ||
-        path.startsWith("/privacy-policy")
-      ) {
-        return "privacy";
-      }
-      if (
-        hash === "#terms-and-conditions" ||
-        hash === "#terms" ||
-        path.startsWith("/terms-and-conditions")
-      ) {
-        return "terms";
-      }
-      if (
-        hash === "#refund-policy" ||
-        hash === "#shipping-policy" ||
-        hash === "#warranty" ||
-        path.startsWith("/refund-policy")
-      ) {
-        return "refund";
-      }
-    }
-    return "home";
-  });
+  const initial = parseLocation();
+  const [selectedProductId, setSelectedProductId] = useState(initial.productId);
+  const [selectedCategoryGroup, setSelectedCategoryGroup] = useState(initial.categoryGroup);
+  const [selectedCategorySlug, setSelectedCategorySlug] = useState(initial.categorySlug);
+  const [currentPage, setCurrentPage] = useState(initial.page);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash;
-      if (hash.startsWith("#categories/")) {
-        const catSlug = hash.replace("#categories/", "");
-        setSelectedCategorySlug(catSlug);
-        setCurrentPage("products");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash === "#categories" || hash.startsWith("#categories?group=")) {
-        const qIdx = hash.indexOf("?group=");
-        setSelectedCategoryGroup(qIdx >= 0 ? decodeURIComponent(hash.slice(qIdx + 7)) : "All Categories");
-        setCurrentPage("categories");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash.startsWith("#products")) {
-        const catSlug = hash.startsWith("#products/") ? hash.replace("#products/", "") : "";
-        setSelectedCategorySlug(catSlug);
-        setCurrentPage("products");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash === "#cart") {
-        setCurrentPage("cart");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash === "#checkout") {
-        setCurrentPage("checkout");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash === "#contact") {
-        setCurrentPage("contact");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash === "#account" || hash === "#profile") {
-        setCurrentPage("account");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash === "#about") {
-        setCurrentPage("about");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash === "#privacy-policy" || hash === "#privacy") {
-        setCurrentPage("privacy");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash === "#terms-and-conditions" || hash === "#terms") {
-        setCurrentPage("terms");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (
-        hash === "#refund-policy" ||
-        hash === "#shipping-policy" ||
-        hash === "#warranty"
-      ) {
-        setCurrentPage("refund");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash.startsWith("#product")) {
-        if (hash.startsWith("#product/")) {
-          const id = hash.replace("#product/", "");
-          if (id) setSelectedProductId(id);
-        }
-        setCurrentPage("product");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash === "#home" || !hash) {
-        setCurrentPage("home");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+    const syncRoute = () => {
+      const next = parseLocation();
+      setCurrentPage(next.page);
+      setSelectedCategoryGroup(next.categoryGroup);
+      setSelectedCategorySlug(next.categorySlug);
+      if (next.productId) setSelectedProductId(next.productId);
     };
 
-    window.addEventListener("hashchange", handleHashChange);
-    return () => window.removeEventListener("hashchange", handleHashChange);
+    window.addEventListener("popstate", syncRoute);
+    window.addEventListener("hashchange", syncRoute);
+    return () => {
+      window.removeEventListener("popstate", syncRoute);
+      window.removeEventListener("hashchange", syncRoute);
+    };
   }, []);
 
   const handleNavigate = (page, param) => {
     setCurrentPage(page);
+    let targetPath = "/";
+
     if (page === "categories") {
       const grp = param || "All Categories";
       setSelectedCategoryGroup(grp);
-      window.location.hash =
-        grp && grp !== "All Categories"
-          ? `#categories?group=${encodeURIComponent(grp)}`
-          : "#categories";
-    } else if (page === "products") {
+      targetPath = grp && grp !== "All Categories" ? `/categories?group=${slugifyGroup(grp)}` : "/categories";
+    } else if (page === "products" || page === "collection") {
       const catSlug = param || "";
       setSelectedCategorySlug(catSlug);
-      window.location.hash = catSlug ? `#categories/${catSlug}` : "#products";
+      setCurrentPage("products");
+      targetPath = catSlug ? `/categories/${slugifyGroup(catSlug)}` : "/products";
     } else if (page === "cart") {
-      window.location.hash = "#cart";
+      targetPath = "/cart";
     } else if (page === "checkout") {
-      window.location.hash = "#checkout";
+      targetPath = "/checkout";
     } else if (page === "contact") {
-      window.location.hash = "#contact";
+      targetPath = "/contact";
+    } else if (page === "track-order") {
+      targetPath = "/track-order";
     } else if (page === "account") {
-      window.location.hash = "#account";
+      targetPath = "/account";
     } else if (page === "about") {
-      window.location.hash = "#about";
+      targetPath = param === "faq" ? "/about/faq" : "/about";
     } else if (page === "privacy") {
-      window.location.hash = "#privacy-policy";
+      targetPath = "/privacy-policy";
     } else if (page === "terms") {
-      window.location.hash = "#terms-and-conditions";
+      targetPath = "/terms-and-conditions";
     } else if (page === "refund") {
-      window.location.hash = "#refund-policy";
+      targetPath = "/refund-policy";
     } else if (page === "product") {
       const pId = param || selectedProductId || "carpuride-w702pro-bs";
       setSelectedProductId(pId);
-      window.location.hash = `#product/${pId}`;
-    } else {
-      window.location.hash = "";
+      targetPath = `/product/${pId}`;
+    }
+
+    if (window.location.pathname + window.location.search !== targetPath || window.location.hash) {
+      window.history.pushState({}, "", targetPath);
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -227,7 +166,7 @@ function AppContent() {
     const pId = productId || "carpuride-w702pro-bs";
     setSelectedProductId(pId);
     setCurrentPage("product");
-    window.location.hash = `#product/${pId}`;
+    window.history.pushState({}, "", `/product/${pId}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -237,7 +176,6 @@ function AppContent() {
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
       <WishlistModal onSelectProduct={handleSelectProduct} />
 
-      {/* Dynamic View: HomePage, CategoriesPage, CollectionPage, ProductPage, CartPage, CheckoutPage */}
       {currentPage === "categories" ? (
         <CategoriesPage
           initialGroup={selectedCategoryGroup}
@@ -278,6 +216,11 @@ function AppContent() {
           onNavigateHome={() => handleNavigate("home")}
           onNavigateCategories={() => handleNavigate("categories")}
         />
+      ) : currentPage === "track-order" ? (
+        <TrackOrderPage
+          onNavigateHome={() => handleNavigate("home")}
+          onNavigateContact={() => handleNavigate("contact")}
+        />
       ) : currentPage === "account" ? (
         <AccountPage
           onNavigateHome={() => handleNavigate("home")}
@@ -286,8 +229,8 @@ function AppContent() {
       ) : currentPage === "about" ? (
         <AboutUsPage
           onNavigateHome={() => handleNavigate("home")}
-          onNavigateCollection={() => handleNavigate("collection")}
-          onNavigateCategories={() => handleNavigate("categories")}
+          onNavigateCollection={(catSlug) => handleNavigate("products", catSlug || "lbc-moto-navigation-radar")}
+          onNavigateCategories={(grp) => handleNavigate("categories", grp)}
           onNavigateContact={() => handleNavigate("contact")}
         />
       ) : currentPage === "privacy" ? (

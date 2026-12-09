@@ -11,7 +11,9 @@ import {
   Heart
 } from 'lucide-react'
 import { navigationData } from '../data/navigationData'
+import { CATEGORIES_DATA } from '../data/categoriesData'
 import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
+import { navigateToPath } from '../utils/navigate'
 import { COLLECTION_PRODUCTS } from '../data/collectionData'
 import logoImg from '../assets/images/lbcmoto-logo.png'
 import { useCart } from '../context/CartContext'
@@ -19,13 +21,13 @@ import { useWishlist } from '../context/WishlistContext'
 import { useAuth } from '../context/AuthContext'
 
 const NAV_TARGETS = {
-  shop: { page: 'categories', param: 'All Categories', href: '#categories' },
-  navigation: { page: 'categories', param: 'Navigation & Cockpit', href: '#categories?group=Navigation%20%26%20Cockpit' },
-  communication: { page: 'categories', param: 'Audio & Comms', href: '#categories?group=Audio%20%26%20Comms' },
-  lighting: { page: 'categories', param: 'Lighting & Safety', href: '#categories?group=Lighting%20%26%20Safety' },
-  accessories: { page: 'categories', param: 'Accessories & Touring', href: '#categories?group=Accessories%20%26%20Touring' },
-  apparel: { page: 'categories', param: 'Apparel & Gear', href: '#categories?group=Apparel%20%26%20Gear' },
-  story: { page: 'about', param: undefined, href: '#about' },
+  shop: { page: 'categories', param: 'All Categories', href: '/categories' },
+  navigation: { page: 'categories', param: 'Navigation', href: '/categories?group=navigation' },
+  communication: { page: 'categories', param: 'Communication', href: '/categories?group=communication' },
+  lighting: { page: 'categories', param: 'Lighting', href: '/categories?group=lighting' },
+  accessories: { page: 'categories', param: 'Accessories', href: '/categories?group=accessories' },
+  apparel: { page: 'categories', param: 'Apparel', href: '/categories?group=apparel' },
+  story: { page: 'about', param: undefined, href: '/about' },
 }
 
 // Toggle to show/hide sub navigation (mega menu & dropdowns)
@@ -37,6 +39,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
   const [mobileExpandedCat, setMobileExpandedCat] = useState(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [searchResults, setSearchResults] = useState([])
+  const [categoryResults, setCategoryResults] = useState([])
   const [searchLoading, setSearchLoading] = useState(false)
   const [showSearchDropdown, setShowSearchDropdown] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
@@ -52,9 +55,18 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
     const trimmed = searchQuery.trim()
     if (!trimmed) {
       setSearchResults([])
+      setCategoryResults([])
       setShowSearchDropdown(false)
       return
     }
+    const qLower = trimmed.toLowerCase()
+    const matchedCats = CATEGORIES_DATA.filter(
+      (c) =>
+        (c.name || '').toLowerCase().includes(qLower) ||
+        (c.shortName || '').toLowerCase().includes(qLower)
+    ).slice(0, 4)
+    setCategoryResults(matchedCats)
+
     const timer = setTimeout(async () => {
       setSearchLoading(true)
       setShowSearchDropdown(true)
@@ -75,13 +87,21 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
     return () => clearTimeout(timer)
   }, [searchQuery])
 
+  const handleSelectCategorySearch = (cat) => {
+    setSearchQuery('')
+    setShowSearchDropdown(false)
+    setMobileMenuOpen(false)
+    if (onNavigate) onNavigate('products', cat.id)
+    else navigateToPath(`/categories/${cat.id}`)
+  }
+
   const handleSelectSearchResult = (item) => {
     const slug = item.slug || item.id
     setSearchQuery('')
     setShowSearchDropdown(false)
     setMobileMenuOpen(false)
     if (onNavigate) onNavigate('product', slug)
-    else window.location.hash = `#product/${slug}`
+    else navigateToPath(`/product/${slug}`)
   }
 
   useEffect(() => {
@@ -123,7 +143,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
     if (onNavigate) {
       onNavigate('home')
     } else {
-      window.location.hash = ''
+      navigateToPath('/')
     }
   }
 
@@ -132,7 +152,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
     if (onNavigate) {
       onNavigate('categories')
     } else {
-      window.location.hash = '#categories'
+      navigateToPath('/categories')
     }
   }
 
@@ -222,7 +242,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                         if (onNavigate) {
                           onNavigate(target.page, target.param)
                         } else {
-                          window.location.hash = target.href
+                          navigateToPath(target.href)
                         }
                       }}
                       className={`flex items-center gap-1 font-rajdhani font-medium text-sm xl:text-[15px] tracking-wide transition-colors duration-150 cursor-pointer ${
@@ -275,9 +295,27 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                 {showSearchDropdown && searchQuery.trim() && (
                   <div className="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-[#10141D] border border-white/15 shadow-2xl overflow-hidden z-[60]">
                     {searchLoading ? (
-                      <div className="p-4 text-xs text-zinc-400 font-sora">Searching products...</div>
-                    ) : searchResults.length > 0 ? (
-                      <div className="divide-y divide-white/10 max-h-80 overflow-y-auto">
+                      <div className="p-4 text-xs text-zinc-400 font-sora">Searching products & categories...</div>
+                    ) : categoryResults.length > 0 || searchResults.length > 0 ? (
+                      <div className="divide-y divide-white/10 max-h-96 overflow-y-auto">
+                        {categoryResults.length > 0 && (
+                          <div className="p-2 bg-black/30">
+                            <div className="px-2 py-1 text-[10px] font-rajdhani font-black uppercase tracking-widest text-[#FECD08]">
+                              Categories
+                            </div>
+                            {categoryResults.map((cat) => (
+                              <button
+                                key={cat.id}
+                                type="button"
+                                onClick={() => handleSelectCategorySearch(cat)}
+                                className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-white/5 text-left transition-colors cursor-pointer"
+                              >
+                                <span className="text-xs font-semibold text-white truncate">{cat.name}</span>
+                                <ArrowRight className="w-3.5 h-3.5 text-[#FECD08] shrink-0" />
+                              </button>
+                            ))}
+                          </div>
+                        )}
                         {searchResults.map((item) => (
                           <button
                             key={item.slug || item.id}
@@ -298,7 +336,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                         ))}
                       </div>
                     ) : (
-                      <div className="p-4 text-xs text-zinc-400 font-sora">No products found for "{searchQuery}"</div>
+                      <div className="p-4 text-xs text-zinc-400 font-sora">No products or categories found for &quot;{searchQuery}&quot;</div>
                     )}
                   </div>
                 )}
@@ -309,7 +347,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                 type="button"
                 onClick={() => {
                   if (onNavigate) onNavigate('account')
-                  else window.location.hash = '#account'
+                  else navigateToPath('/account')
                 }}
                 aria-label="Account Profile"
                 title={user ? `Account (${user.first_name || user.email})` : "Sign In / Account"}
@@ -342,7 +380,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                 type="button"
                 onClick={() => {
                   if (onNavigate) onNavigate('cart')
-                  else window.location.hash = '#cart'
+                  else navigateToPath('/cart')
                 }}
                 aria-label="Cart"
                 className="relative w-9 h-9 rounded-full flex items-center justify-center text-white/90 hover:text-[#FECD08] transition-colors cursor-pointer"
@@ -398,7 +436,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                       const target = NAV_TARGETS[activeCategoryData.id] || { page: 'categories', param: undefined, href: '#categories' }
                       setActiveDropdown(null)
                       if (onNavigate) onNavigate(target.page, target.param)
-                      else window.location.hash = target.href
+                      else navigateToPath(target.href)
                     }}
                     className={`font-rajdhani font-bold text-sm tracking-wider uppercase text-[#FECD08] hover:text-white transition-colors items-center gap-1.5 group cursor-pointer ${
                       activeCategoryData.subcategories.length <= 3
@@ -436,7 +474,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                       e.preventDefault()
                       setActiveDropdown(null)
                       if (onNavigate) onNavigate('products', subSlug)
-                      else window.location.hash = subSlug ? `#categories/${subSlug}` : '#categories'
+                      else navigateToPath(subSlug ? `/categories/${subSlug}` : '/categories')
                     }}
                     className="group block rounded-2xl p-3.5 bg-[#222222] hover:bg-[#282828] transition-all duration-300 hover:shadow-xl hover:shadow-[#FECD08]/10 hover:-translate-y-1"
                   >
@@ -535,7 +573,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                 onClick={() => {
                   setMobileMenuOpen(false)
                   if (onNavigate) onNavigate('categories')
-                  else window.location.hash = '#categories'
+                  else navigateToPath('/categories')
                 }}
                 className="w-full mt-3 py-2.5 px-3 rounded-xl bg-[#FECD08] text-[#212121] font-rajdhani font-black text-xs uppercase tracking-wider flex items-center justify-between shadow-lg cursor-pointer"
               >
@@ -553,7 +591,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                   onClick={() => {
                     setMobileMenuOpen(false)
                     if (onNavigate) onNavigate('home')
-                    else window.location.hash = ''
+                    else navigateToPath('/')
                   }}
                   className="shrink-0 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-[#FECD08] text-[10px] font-rajdhani font-bold uppercase text-white/90 hover:text-black border border-white/10 transition-colors"
                 >
@@ -571,7 +609,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                     onClick={() => {
                       setMobileMenuOpen(false)
                       if (onNavigate) onNavigate('products', chip.slug)
-                      else window.location.hash = `#categories/${chip.slug}`
+                      else navigateToPath(`/categories/${chip.slug}`)
                     }}
                     className="shrink-0 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-[#FECD08] text-[10px] font-rajdhani font-bold uppercase text-white/90 hover:text-black border border-white/10 transition-colors cursor-pointer"
                   >
@@ -587,7 +625,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                 onClick={() => {
                   setMobileMenuOpen(false)
                   if (onNavigate) onNavigate('cart')
-                  else window.location.hash = '#cart'
+                  else navigateToPath('/cart')
                 }}
                 className="w-full text-left py-2.5 px-3 rounded-xl bg-white/5 hover:bg-[#FECD08] hover:text-black font-rajdhani font-black text-sm uppercase tracking-wider text-white border border-white/10 flex items-center justify-between mb-2 transition-colors cursor-pointer"
               >
@@ -632,7 +670,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                                   e.preventDefault()
                                   setMobileMenuOpen(false)
                                   if (onNavigate) onNavigate('products', subSlug)
-                                  else window.location.hash = subSlug ? `#categories/${subSlug}` : '#categories'
+                                  else navigateToPath(subSlug ? `/categories/${subSlug}` : '/categories')
                                 }}
                                 className="block py-1.5 text-sm font-sora text-white/70 hover:text-[#FECD08] transition-colors"
                               >
@@ -654,7 +692,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                           setMobileMenuOpen(false)
                           const target = NAV_TARGETS[item.id] || { page: 'categories', param: undefined, href: '#categories' }
                           if (onNavigate) onNavigate(target.page, target.param)
-                          else window.location.hash = target.href
+                          else navigateToPath(target.href)
                         }}
                         className="w-full text-left block py-3 font-rajdhani font-bold text-lg uppercase tracking-wider text-white hover:text-[#FECD08] transition-colors cursor-pointer"
                       >

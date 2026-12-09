@@ -30,6 +30,7 @@ import { API_BASE_URL, handleImgError, mapBackendProductToDetail } from '../util
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
+import { navigateToPath } from '../utils/navigate'
 
 export default function ProductPage({
   productId = 'carpuride-w702pro-bs',
@@ -210,7 +211,7 @@ export default function ProductPage({
     if (onNavigateCheckout) {
       onNavigateCheckout()
     } else {
-      window.location.hash = '#checkout'
+      navigateToPath('/checkout')
     }
   }
 
@@ -252,7 +253,7 @@ export default function ProductPage({
                 const match = CATEGORIES_DATA.find(
                   (c) => norm(c.name) === target || norm(c.shortName) === target || norm(c.id) === target
                 )
-                window.location.hash = match ? `#categories/${match.id}` : '#categories'
+                navigateToPath(match ? `/categories/${match.id}` : '/categories')
                 window.scrollTo({ top: 0, behavior: 'smooth' })
               }}
               className="text-zinc-400 hover:text-[#FECD08] transition-colors cursor-pointer shrink-0 uppercase"

@@ -8,6 +8,7 @@ import { CATEGORIES_DATA, CATEGORY_GROUPS } from '../data/categoriesData'
 import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
 import Footer from '../components/Footer'
 import heroBg from '../assets/images/hero-banner.webp'
+import { navigateToPath } from '../utils/navigate'
 
 export default function CategoriesPage({ initialGroup = 'All Categories', onNavigateHome, onNavigateCollection, onSelectProduct }) {
   const [selectedGroup, setSelectedGroup] = useState(initialGroup || 'All Categories')
@@ -208,13 +209,13 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
             {filteredCategories.map((cat) => (
               <a
                 key={cat.id}
-                href={`#categories/${cat.id}`}
+                href={`/categories/${cat.id}`}
                 onClick={(e) => {
                   e.preventDefault()
                   if (onNavigateCollection) {
                     onNavigateCollection(cat.id)
                   } else {
-                    window.location.hash = `#categories/${cat.id}`
+                    navigateToPath(`/categories/${cat.id}`)
                   }
                 }}
                 className="group relative rounded-2xl overflow-hidden bg-[#10141D] border border-white/10 hover:border-[#FECD08] transition-all duration-300 hover:shadow-2xl hover:shadow-[#FECD08]/15 hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer"

@@ -1,5 +1,6 @@
 import { ArrowRight, Navigation, Radio, Zap, Compass } from 'lucide-react'
 import duskBg from '../assets/images/cinematic-mountain-road-dusk.webp'
+import { navigateToPath } from '../utils/navigate'
 
 export default function CategoryStorySection({ onNavigateCategories, onNavigateCollection }) {
   // Ordered strictly by client priority: 1. Navigation, 2. Intercoms, 3. Aux Lights, 4. Accessories
@@ -47,7 +48,7 @@ export default function CategoryStorySection({ onNavigateCategories, onNavigateC
     if (onNavigateCategories) {
       onNavigateCategories()
     } else {
-      window.location.hash = '#categories'
+      navigateToPath('/categories')
     }
   }
 
@@ -81,8 +82,9 @@ export default function CategoryStorySection({ onNavigateCategories, onNavigateC
           {/* Left Title Area */}
           <div className="space-y-2">
             <div className="flex items-center gap-2">
+              <Compass className="w-4 h-4 text-[#FECD08]" />
               <span className="font-rajdhani font-black text-sm tracking-widest text-[#FECD08] uppercase">
-                01 / CHOOSE YOUR RIDE
+                CHOOSE YOUR RIDE
               </span>
             </div>
             <h2 className="font-rajdhani font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white leading-none drop-shadow-md">
@@ -117,13 +119,13 @@ export default function CategoryStorySection({ onNavigateCategories, onNavigateC
             return (
               <a
                 key={cat.id}
-                href={cat.href}
+                href={`/categories/${cat.id}`}
                 onClick={(e) => {
                   e.preventDefault()
                   if (onNavigateCollection) {
                     onNavigateCollection(cat.id)
                   } else {
-                    window.location.hash = `#categories/${cat.id}`
+                    navigateToPath(`/categories/${cat.id}`)
                   }
                 }}
                 className="group relative rounded-xl sm:rounded-2xl overflow-hidden aspect-[3/4] lg:aspect-[9/13] border border-white/15 hover:border-[#FECD08] transition-all duration-500 shadow-2xl hover:shadow-[#FECD08]/20 hover:-translate-y-1.5 flex flex-col justify-end bg-black"

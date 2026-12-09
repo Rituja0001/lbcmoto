@@ -169,12 +169,13 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
       <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[500px] bg-[#FECD08]/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-[1440px] mx-auto relative z-10">
-        {/* Section Header: 05 / FEATURED PRODUCTS */}
+        {/* Section Header: FEATURED PRODUCTS */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
             <div className="inline-flex items-center gap-2 mb-3">
+              <Star className="w-4 h-4 text-[#FECD08] fill-[#FECD08]" />
               <span className="font-rajdhani font-black text-sm sm:text-base tracking-[0.25em] text-[#FECD08] uppercase">
-                05 / FEATURED PRODUCTS
+                FEATURED PRODUCTS
               </span>
             </div>
 

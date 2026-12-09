@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   Compass,
   ChevronRight,
@@ -30,6 +30,15 @@ export default function AboutUsPage({
   onNavigateContact
 }) {
   const [openFaqs, setOpenFaqs] = useState({})
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.pathname.includes('/faq')) {
+      setTimeout(() => {
+        const el = document.getElementById('faq-section')
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }, 150)
+    }
+  }, [])
 
   const toggleFaq = (idx) => {
     setOpenFaqs((prev) => ({
@@ -173,7 +182,7 @@ export default function AboutUsPage({
             {/* Quick CTAs */}
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <button
-                onClick={onNavigateCollection}
+                onClick={() => onNavigateCollection && onNavigateCollection('lbc-moto-navigation-radar')}
                 className="py-2.5 sm:py-3 px-5 sm:px-6 rounded-xl bg-[#FECD08] hover:bg-white text-slate-950 font-rajdhani font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 transition-all duration-200 cursor-pointer shadow-lg shadow-[#FECD08]/20 hover:scale-[1.02]"
               >
                 <span>EXPLORE COCKPIT SCREENS</span>
@@ -198,7 +207,7 @@ export default function AboutUsPage({
       {/* =========================================================================
           2. OFFICIAL & AUTHORISED MOVING BRANDS MARQUEE (NO HEADER)
          ========================================================================= */}
-      <BrandScrollerSection showHeader={false} py="py-6 sm:py-8" />
+      <BrandScrollerSection showHeader={false} py="py-6 sm:py-8" disableFilter />
 
       {/* =========================================================================
           3. OUR STORY & 3-PHOTO SIGNATURE SKEW MONTAGE (MOTOEARTH ZR SECTION)
@@ -206,11 +215,11 @@ export default function AboutUsPage({
       <section className="w-full py-16 sm:py-24 bg-[#07090D] overflow-hidden">
         <div className="max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
             
             {/* Visual Skew 3-Column Photography Montage (MotoEarth Signature Design) */}
-            <div className="lg:col-span-6 order-2 lg:order-1">
-              <div className="grid grid-cols-3 gap-3 sm:gap-4 h-[380px] sm:h-[480px] -skew-y-3 sm:-skew-y-6 origin-left transition-transform duration-500 hover:skew-y-0">
+            <div className="lg:col-span-6 order-2 lg:order-1 pt-8 sm:pt-12 lg:pt-6">
+              <div className="grid grid-cols-3 gap-3 sm:gap-4 h-[340px] sm:h-[430px] -skew-y-3 origin-center transition-transform duration-500 hover:skew-y-0">
                 
                 {/* Photo 1: Spiti Mountain Trail */}
                 <div className="group relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-[#10141D]">
@@ -423,7 +432,7 @@ export default function AboutUsPage({
       {/* =========================================================================
           6. FREQUENTLY ASKED QUESTIONS GRID (MOTOEARTH eM SUPPORT CENTER)
          ========================================================================= */}
-      <section className="w-full py-16 sm:py-24 bg-[#050505] border-t border-white/10">
+      <section id="faq-section" className="w-full py-16 sm:py-24 bg-[#050505] border-t border-white/10">
         <div className="max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16">
           
           <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
@@ -439,49 +448,56 @@ export default function AboutUsPage({
           </div>
 
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 items-start">
-            {faqs.map((faq, idx) => {
-              const isOpen = !!openFaqs[idx]
-              return (
-                <div
-                  key={idx}
-                  className={`rounded-2xl bg-[#10141D] border transition-all duration-300 overflow-hidden shadow-lg ${
-                    isOpen
-                      ? 'border-[#FECD08]/60 bg-[#121622] shadow-[#FECD08]/5'
-                      : 'border-white/10 hover:border-white/25 hover:bg-[#121722]'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full p-5 text-left flex items-start justify-between gap-4 cursor-pointer"
-                  >
-                    <div className="flex items-start gap-3 flex-1">
-                      <span className="text-xs font-rajdhani font-black text-[#FECD08] mt-0.5 px-2 py-0.5 rounded bg-[#FECD08]/10 border border-[#FECD08]/30 shrink-0">
-                        0{idx + 1}
-                      </span>
-                      <span className="font-rajdhani font-bold text-sm sm:text-base uppercase text-white hover:text-[#FECD08] transition-colors leading-snug">
-                        {faq.q}
-                      </span>
-                    </div>
-                    <span
-                      className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
-                        isOpen
-                          ? 'bg-[#FECD08] text-slate-950 rotate-180'
-                          : 'bg-white/5 border border-white/10 text-[#FECD08]'
-                      }`}
-                    >
-                      <ChevronDown className="w-4 h-4" />
-                    </span>
-                  </button>
+            {[0, 1].map((colIdx) => (
+              <div key={colIdx} className="flex flex-col gap-4 lg:gap-5">
+                {faqs
+                  .map((faq, idx) => ({ faq, idx }))
+                  .filter(({ idx }) => idx % 2 === colIdx)
+                  .map(({ faq, idx }) => {
+                    const isOpen = !!openFaqs[idx]
+                    return (
+                      <div
+                        key={idx}
+                        className={`rounded-2xl bg-[#10141D] border transition-all duration-300 overflow-hidden shadow-lg ${
+                          isOpen
+                            ? 'border-[#FECD08]/60 bg-[#121622] shadow-[#FECD08]/5'
+                            : 'border-white/10 hover:border-white/25 hover:bg-[#121722]'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => toggleFaq(idx)}
+                          className="w-full p-5 text-left flex items-start justify-between gap-4 cursor-pointer"
+                        >
+                          <div className="flex items-start gap-3 flex-1">
+                            <span className="text-xs font-rajdhani font-black text-[#FECD08] mt-0.5 px-2 py-0.5 rounded bg-[#FECD08]/10 border border-[#FECD08]/30 shrink-0">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <span className="font-rajdhani font-bold text-sm sm:text-base uppercase text-white hover:text-[#FECD08] transition-colors leading-snug">
+                              {faq.q}
+                            </span>
+                          </div>
+                          <span
+                            className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
+                              isOpen
+                                ? 'bg-[#FECD08] text-slate-950 rotate-180'
+                                : 'bg-white/5 border border-white/10 text-[#FECD08]'
+                            }`}
+                          >
+                            <ChevronDown className="w-4 h-4" />
+                          </span>
+                        </button>
 
-                  {isOpen && (
-                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm font-sora text-zinc-300 leading-relaxed border-t border-white/5 mt-1">
-                      <p className="pt-2">{faq.a}</p>
-                    </div>
-                  )}
-                </div>
-              )
-            })}
+                        {isOpen && (
+                          <div className="px-5 pb-5 pt-1 text-xs sm:text-sm font-sora text-zinc-300 leading-relaxed border-t border-white/5 mt-1">
+                            <p className="pt-2">{faq.a}</p>
+                          </div>
+                        )}
+                      </div>
+                    )
+                  })}
+              </div>
+            ))}
           </div>
 
         </div>
@@ -503,14 +519,14 @@ export default function AboutUsPage({
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
-              onClick={onNavigateCollection}
+              onClick={() => onNavigateCategories && onNavigateCategories('Navigation')}
               className="py-4 px-8 rounded-xl bg-[#FECD08] hover:bg-white text-slate-950 font-rajdhani font-black text-sm uppercase tracking-wider flex items-center gap-2 transition-all duration-200 cursor-pointer shadow-xl shadow-[#FECD08]/20 hover:scale-105"
             >
               <span>EXPLORE NAVIGATION CATALOG</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
-              onClick={onNavigateCategories}
+              onClick={() => onNavigateCategories && onNavigateCategories('All Categories')}
               className="py-4 px-8 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-[#FECD08] font-rajdhani font-bold text-sm uppercase tracking-wider flex items-center gap-2 transition-all duration-200 cursor-pointer"
             >
               <span>ALL PRODUCT CATEGORIES</span>

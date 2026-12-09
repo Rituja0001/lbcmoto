@@ -11,6 +11,10 @@ import {
   CheckCircle2,
   Truck,
   ExternalLink,
+  Eye,
+  EyeOff,
+  Plus,
+  Trash2,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useWishlist } from "../context/WishlistContext";
@@ -22,6 +26,7 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
   const { wishlistCount, setIsWishlistOpen } = useWishlist();
 
   const [authMode, setAuthMode] = useState("login");
+  const [showPassword, setShowPassword] = useState(false);
   const [authForm, setAuthForm] = useState({
     first_name: "",
     last_name: "",
@@ -33,6 +38,39 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
   const [authBusy, setAuthBusy] = useState(false);
 
   const [activeTab, setActiveTab] = useState("dashboard");
+  const [savedAddresses, setSavedAddresses] = useState([]);
+  const [newAddressForm, setNewAddressForm] = useState({ label: "Home", address: "", city: "", state: "", pincode: "", phone: "" });
+  const [showNewAddressForm, setShowNewAddressForm] = useState(false);
+
+  useEffect(() => {
+    if (user?.email) {
+      try {
+        const stored = localStorage.getItem(`lbc_addresses_${user.email.toLowerCase()}`);
+        if (stored) setSavedAddresses(JSON.parse(stored));
+      } catch {}
+    }
+  }, [user?.email]);
+
+  const handleAddNewAddress = (e) => {
+    e.preventDefault();
+    if (!newAddressForm.address.trim() || !newAddressForm.city.trim()) return;
+    const entry = { ...newAddressForm, id: Date.now() };
+    const updated = [entry, ...savedAddresses];
+    setSavedAddresses(updated);
+    if (user?.email) {
+      localStorage.setItem(`lbc_addresses_${user.email.toLowerCase()}`, JSON.stringify(updated));
+    }
+    setNewAddressForm({ label: "Home", address: "", city: "", state: "", pincode: "", phone: "" });
+    setShowNewAddressForm(false);
+  };
+
+  const handleDeleteSavedAddress = (addrId) => {
+    const updated = savedAddresses.filter((a) => a.id !== addrId);
+    setSavedAddresses(updated);
+    if (user?.email) {
+      localStorage.setItem(`lbc_addresses_${user.email.toLowerCase()}`, JSON.stringify(updated));
+    }
+  };
   const [profileForm, setProfileForm] = useState({
     first_name: "",
     last_name: "",
@@ -173,14 +211,24 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                 />
               )}
 
-              <input
-                type="password"
-                required
-                placeholder="Password *"
-                value={authForm.password}
-                onChange={(e) => setAuthForm((p) => ({ ...p, password: e.target.value }))}
-                className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  required
+                  placeholder="Password *"
+                  value={authForm.password}
+                  onChange={(e) => setAuthForm((p) => ({ ...p, password: e.target.value }))}
+                  className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 pr-11 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((s) => !s)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-[#FECD08] cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
 
               <button
                 type="submit"
@@ -392,10 +440,22 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
             )}
 
             {(activeTab === "address" || activeTab === "profile") && (
+              <div className="space-y-6">
               <form onSubmit={handleSaveProfile} className="space-y-4">
-                <h2 className="font-rajdhani font-black text-2xl uppercase text-white">
-                  {activeTab === "address" ? "Saved Delivery Address" : "Profile Settings"}
-                </h2>
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <h2 className="font-rajdhani font-black text-2xl uppercase text-white">
+                    {activeTab === "address" ? "Primary Delivery Address" : "Profile Settings"}
+                  </h2>
+                  {activeTab === "address" && (
+                    <button
+                      type="button"
+                      onClick={() => setShowNewAddressForm((s) => !s)}
+                      className="px-4 py-2 rounded-xl bg-white/10 hover:bg-[#FECD08] text-white hover:text-slate-950 font-rajdhani font-black text-xs uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                    >
+                      <Plus className="w-3.5 h-3.5" /> Add New Address
+                    </button>
+                  )}
+                </div>
                 {saveMessage && (
                   <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs text-emerald-300 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4" />
@@ -462,6 +522,113 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                   Save Changes
                 </button>
               </form>
+
+              {activeTab === "address" && showNewAddressForm && (
+                <form
+                  onSubmit={handleAddNewAddress}
+                  className="p-5 rounded-2xl bg-black/30 border border-[#FECD08]/30 space-y-4"
+                >
+                  <h3 className="font-rajdhani font-black text-lg uppercase text-[#FECD08]">
+                    Add New Delivery Address
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input
+                      type="text"
+                      placeholder="Label (e.g. Home, Garage, Work)"
+                      value={newAddressForm.label}
+                      onChange={(e) => setNewAddressForm((p) => ({ ...p, label: e.target.value }))}
+                      className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
+                    />
+                    <input
+                      type="tel"
+                      placeholder="Phone"
+                      value={newAddressForm.phone}
+                      onChange={(e) => setNewAddressForm((p) => ({ ...p, phone: e.target.value }))}
+                      className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Street Address *"
+                    value={newAddressForm.address}
+                    onChange={(e) => setNewAddressForm((p) => ({ ...p, address: e.target.value }))}
+                    className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input
+                      type="text"
+                      required
+                      placeholder="City *"
+                      value={newAddressForm.city}
+                      onChange={(e) => setNewAddressForm((p) => ({ ...p, city: e.target.value }))}
+                      className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
+                    />
+                    <input
+                      type="text"
+                      placeholder="State"
+                      value={newAddressForm.state}
+                      onChange={(e) => setNewAddressForm((p) => ({ ...p, state: e.target.value }))}
+                      className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Pincode"
+                      value={newAddressForm.pincode}
+                      onChange={(e) => setNewAddressForm((p) => ({ ...p, pincode: e.target.value }))}
+                      className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
+                    />
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowNewAddressForm(false)}
+                      className="px-4 py-2 rounded-xl bg-white/10 text-xs font-bold text-zinc-300 cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="px-5 py-2 rounded-xl bg-[#FECD08] text-slate-950 font-rajdhani font-black text-xs uppercase cursor-pointer"
+                    >
+                      Save Address
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {activeTab === "address" && savedAddresses.length > 0 && (
+                <div className="space-y-3 pt-2">
+                  <h3 className="text-xs font-rajdhani font-black uppercase tracking-widest text-zinc-400">
+                    Additional Saved Addresses ({savedAddresses.length})
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {savedAddresses.map((addr) => (
+                      <div key={addr.id} className="p-4 rounded-xl bg-black/40 border border-white/10 flex items-start justify-between gap-3">
+                        <div className="text-xs space-y-1">
+                          <span className="inline-block px-2 py-0.5 rounded bg-[#FECD08]/15 text-[#FECD08] text-[10px] font-rajdhani font-black uppercase">
+                            {addr.label || "Address"}
+                          </span>
+                          <p className="text-white font-medium">{addr.address}</p>
+                          <p className="text-zinc-400">
+                            {[addr.city, addr.state, addr.pincode].filter(Boolean).join(", ")}
+                          </p>
+                          {addr.phone && <p className="text-zinc-500">{addr.phone}</p>}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteSavedAddress(addr.id)}
+                          className="text-zinc-500 hover:text-rose-400 cursor-pointer p-1"
+                          title="Delete address"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              </div>
             )}
           </section>
         </div>

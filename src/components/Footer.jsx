@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { API_BASE_URL } from '../utils/api'
 import { useWishlist } from '../context/WishlistContext'
+import { navigateToPath } from '../utils/navigate'
 import logoImg from '../assets/images/lbcmoto-logo.png'
 
 const TRUST_BADGES = [
@@ -41,41 +42,48 @@ const TRUST_BADGES = [
 ]
 
 const SHOP_LINKS = [
-  { label: 'Navigation & Cockpit', hash: '#categories?group=Navigation%20%26%20Cockpit' },
-  { label: 'Audio & Comms', hash: '#categories?group=Audio%20%26%20Comms' },
-  { label: 'Lighting & Safety', hash: '#categories?group=Lighting%20%26%20Safety' },
-  { label: 'Accessories & Touring', hash: '#categories?group=Accessories%20%26%20Touring' },
-  { label: 'Apparel & Gear', hash: '#categories?group=Apparel%20%26%20Gear' },
-  { label: 'Browse All Categories', hash: '#categories' }
+  { label: 'Navigation & Cockpit', hash: '/categories?group=navigation' },
+  { label: 'Audio & Comms', hash: '/categories?group=communication' },
+  { label: 'Lighting & Safety', hash: '/categories?group=lighting' },
+  { label: 'Accessories & Touring', hash: '/categories?group=accessories' },
+  { label: 'Apparel & Gear', hash: '/categories?group=apparel' },
+  { label: 'Browse All Categories', hash: '/categories' }
 ]
 
 const ACCOUNT_SUPPORT_LINKS = [
-  { label: 'My Account', hash: '#account' },
-  { label: 'Track Orders', hash: '#account' },
-  { label: 'Shopping Cart', hash: '#cart' },
+  { label: 'My Account', hash: '/account' },
+  { label: 'Track Orders', hash: '/track-order' },
+  { label: 'Shopping Cart', hash: '/cart' },
   { label: 'Saved Wishlist', action: 'wishlist' },
-  { label: 'Contact Us & FAQs', hash: '#contact' }
+  { label: 'Contact Us', hash: '/contact' },
+  { label: 'FAQs', hash: '/about/faq' }
 ]
 
 const COMPANY_LINKS = [
-  { label: 'About LBC Moto', hash: '#about' },
-  { label: 'All Products', hash: '#products' },
-  { label: 'Dealers & Bulk Orders', hash: '#contact' },
-  { label: 'Shipping & Warranty', hash: '#refund-policy' }
+  { label: 'About LBC Moto', hash: '/about' },
+  { label: 'All Products', hash: '/products' },
+  { label: 'Shipping & Warranty', hash: '/refund-policy' }
 ]
 
 const LEGAL_LINKS = [
-  { label: 'Privacy Policy', hash: '#privacy-policy' },
-  { label: 'Terms & Conditions', hash: '#terms-and-conditions' },
-  { label: 'Refund & Shipping Policy', hash: '#refund-policy' }
+  { label: 'Privacy Policy', hash: '/privacy-policy' },
+  { label: 'Terms & Conditions', hash: '/terms-and-conditions' },
+  { label: 'Refund & Shipping Policy', hash: '/refund-policy' }
 ]
 
 export default function Footer() {
   const { setIsWishlistOpen } = useWishlist()
 
-  const navigateHash = (hash) => {
-    window.location.hash = hash
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+  const navigateHash = (path) => {
+    navigateToPath(path)
+    if (path === '/about/faq') {
+      setTimeout(() => {
+        const el = document.getElementById('faq-section')
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }, 150)
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
   }
 
   return (
