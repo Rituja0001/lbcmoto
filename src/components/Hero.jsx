@@ -1,13 +1,33 @@
 import { useState, useEffect } from 'react'
 import { ArrowRight, Play, X } from 'lucide-react'
 import heroBg from '../assets/images/hero-banner.webp'
+import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
 
 export default function Hero() {
   const [videoModalOpen, setVideoModalOpen] = useState(false)
+  const [heroCover, setHeroCover] = useState(heroBg)
   const [coords, setCoords] = useState({
     lat: 27.9881,
     lng: 86.9250,
   })
+
+  // Fetch active homepage hero cover banner from backend
+  useEffect(() => {
+    let active = true
+    fetch(`${API_BASE_URL}/api/banners`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (!active || !Array.isArray(data)) return
+        const activeBanner = data.find((b) => b.is_active !== false && b.image)
+        if (activeBanner?.image) {
+          setHeroCover(resolveMediaUrl(activeBanner.image))
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
 
   // Live dynamic GPS coordinates simulation (subtle mountain touring movement)
   useEffect(() => {
@@ -38,8 +58,9 @@ export default function Hero() {
         {/* Background Image: hero-banner.webp */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
           <img
-            src={heroBg}
+            src={heroCover}
             alt="LBC MOTO Adventure Touring"
+            onError={() => setHeroCover(heroBg)}
             className="w-full h-full object-cover object-center scale-100"
           />
           {/* Subtle directional vignette gradient */}
