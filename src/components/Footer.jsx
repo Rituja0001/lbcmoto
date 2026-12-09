@@ -41,12 +41,12 @@ const TRUST_BADGES = [
 ]
 
 const SHOP_LINKS = [
-  { label: 'Navigation & Cockpit', hash: '#categories?group=Navigation%20%26%20Cockpit', badge: 'CATEGORIES' },
+  { label: 'Navigation & Cockpit', hash: '#categories?group=Navigation%20%26%20Cockpit' },
   { label: 'Audio & Comms', hash: '#categories?group=Audio%20%26%20Comms' },
   { label: 'Lighting & Safety', hash: '#categories?group=Lighting%20%26%20Safety' },
   { label: 'Accessories & Touring', hash: '#categories?group=Accessories%20%26%20Touring' },
   { label: 'Apparel & Gear', hash: '#categories?group=Apparel%20%26%20Gear' },
-  { label: 'Browse All Categories', hash: '#categories', dot: true }
+  { label: 'Browse All Categories', hash: '#categories' }
 ]
 
 const ACCOUNT_SUPPORT_LINKS = [
@@ -54,11 +54,11 @@ const ACCOUNT_SUPPORT_LINKS = [
   { label: 'Track Orders', hash: '#account' },
   { label: 'Shopping Cart', hash: '#cart' },
   { label: 'Saved Wishlist', action: 'wishlist' },
-  { label: 'Contact Us & FAQs', hash: '#contact', dot: true }
+  { label: 'Contact Us & FAQs', hash: '#contact' }
 ]
 
 const COMPANY_LINKS = [
-  { label: 'About LBC Moto', hash: '#about', dot: true },
+  { label: 'About LBC Moto', hash: '#about' },
   { label: 'All Products', hash: '#products' },
   { label: 'Dealers & Bulk Orders', hash: '#contact' },
   { label: 'Shipping & Warranty', hash: '#refund-policy' }
@@ -190,17 +190,9 @@ export default function Footer() {
                       e.preventDefault()
                       navigateHash(item.hash)
                     }}
-                    className={`hover:text-[#FECD08] transition-colors cursor-pointer flex items-center ${
-                      item.badge ? 'justify-between' : 'gap-1.5'
-                    } ${item.dot ? 'text-white font-bold' : ''}`}
+                    className="hover:text-[#FECD08] transition-colors cursor-pointer"
                   >
                     <span>{item.label}</span>
-                    {item.badge && (
-                      <span className="text-[10px] font-rajdhani font-black px-1.5 py-0.2 rounded bg-[#FECD08] text-black">
-                        {item.badge}
-                      </span>
-                    )}
-                    {item.dot && <span className="w-1.5 h-1.5 rounded-full bg-[#FECD08]" />}
                   </a>
                 </li>
               ))}
@@ -230,10 +222,9 @@ export default function Footer() {
                         e.preventDefault()
                         navigateHash(item.hash)
                       }}
-                      className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center gap-1.5"
+                      className="hover:text-[#FECD08] transition-colors cursor-pointer"
                     >
                       <span>{item.label}</span>
-                      {item.dot && <span className="w-1.5 h-1.5 rounded-full bg-[#FECD08]" />}
                     </a>
                   )}
                 </li>
