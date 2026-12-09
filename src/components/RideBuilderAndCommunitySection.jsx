@@ -9,7 +9,8 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Sparkles
+  Sparkles,
+  Users
 } from 'lucide-react'
 import motoCommunityBg from '../assets/images/MOTO-COMMUNITY.webp'
 
@@ -253,6 +254,7 @@ export default function RideBuilderAndCommunitySection() {
           <div className="w-full lg:w-[320px] xl:w-[350px] shrink-0 flex flex-col justify-between h-auto lg:h-[300px] xl:h-[330px] pr-0 lg:pr-4">
             <div>
               <div className="inline-flex items-center gap-2 mb-2 sm:mb-2.5">
+                <Users className="w-4 h-4 text-[#F59E0B]" />
                 <span className="font-rajdhani font-black text-xs sm:text-sm tracking-[0.22em] text-[#F59E0B] uppercase">
                   07 / LBC MOTO COMMUNITY
                 </span>
@@ -272,7 +274,7 @@ export default function RideBuilderAndCommunitySection() {
             <div className="pt-5 lg:pt-0">
               <button
                 type="button"
-                onClick={() => navigateToPath('/about')}
+                onClick={() => navigateToPath('/about?section=our-story-roots')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/40 hover:border-[#F59E0B] bg-black/50 hover:bg-[#F59E0B] text-white hover:text-black font-rajdhani font-black text-xs uppercase tracking-widest transition-all duration-200 cursor-pointer shadow-md group"
               >
                 <span>EXPLORE STORIES</span>

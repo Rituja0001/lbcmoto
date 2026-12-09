@@ -37,6 +37,11 @@ export default function AboutUsPage({
         const el = document.getElementById('faq-section')
         if (el) el.scrollIntoView({ behavior: 'smooth' })
       }, 150)
+    } else if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('section') === 'our-story-roots') {
+      setTimeout(() => {
+        const el = document.getElementById('our-story-roots')
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }, 150)
     }
   }, [])
 
@@ -212,7 +217,7 @@ export default function AboutUsPage({
       {/* =========================================================================
           3. OUR STORY & 3-PHOTO SIGNATURE SKEW MONTAGE (MOTOEARTH ZR SECTION)
          ========================================================================= */}
-      <section className="w-full py-16 sm:py-24 bg-[#07090D] overflow-hidden">
+      <section id="our-story-roots" className="w-full py-16 sm:py-24 bg-[#07090D] overflow-hidden scroll-mt-24">
         <div className="max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">

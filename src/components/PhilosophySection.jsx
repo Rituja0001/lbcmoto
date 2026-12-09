@@ -1,5 +1,6 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Compass } from 'lucide-react'
 import ourPhilosophyBg from '../assets/images/OUR-PHILOSOPHY.webp'
+import { navigateToPath } from '../utils/navigate'
 
 export default function PhilosophySection({ customBg = null }) {
   const bgImage = customBg || ourPhilosophyBg
@@ -22,6 +23,7 @@ export default function PhilosophySection({ customBg = null }) {
           
           {/* Step Tag */}
           <div className="inline-flex items-center gap-2 mb-2 sm:mb-2.5">
+            <Compass className="w-4 h-4 text-[#F59E0B]" />
             <span className="font-rajdhani font-black text-xs sm:text-sm tracking-[0.22em] text-[#F59E0B] uppercase">
               08 / OUR PHILOSOPHY
             </span>
@@ -58,8 +60,7 @@ export default function PhilosophySection({ customBg = null }) {
             <button
               type="button"
               onClick={() => {
-                const el = document.getElementById('community-stories')
-                if (el) el.scrollIntoView({ behavior: 'smooth' })
+                navigateToPath('/about?section=our-story-roots')
               }}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/40 hover:border-[#F59E0B] bg-black/40 hover:bg-[#F59E0B] text-white hover:text-black font-rajdhani font-black text-sm uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md"
             >
