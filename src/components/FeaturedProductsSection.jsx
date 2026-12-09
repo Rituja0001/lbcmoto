@@ -16,14 +16,14 @@ import { useWishlist } from '../context/WishlistContext'
 
 const FEATURED_PRODUCTS = [
   {
-    id: 'garmin-zumo-xt2',
-    name: 'Garmin zūmo XT2 Motorcycle GPS Navigator',
-    price: 53999,
+    id: 'carpuride-w702pro-bs',
+    name: 'Carpuride W702Pro BS Motorcycle GPS & CarPlay',
+    price: 26999,
     rating: 5,
     reviewsCount: 124,
     badge: 'BESTSELLER',
     badgeBg: 'bg-[#FECD08] text-slate-950 font-black',
-    image: '/images/products/garmin-zumo-xt2.webp'
+    image: '/images/products/carpuride-w702pro-bs/carpuride-w702pro-bs-main.jpg'
   },
   {
     id: 'cardo-packtalk-edge',

@@ -245,7 +245,7 @@ export default function AboutUsPage({
                     </span>
                   </div>
                   <div className="absolute bottom-3 left-3 right-3 text-[10px] font-rajdhani font-bold text-white uppercase tracking-wider">
-                    Garmin & Dashcam Rig
+                    Navigation & Dashcam Rig
                   </div>
                 </div>
 
