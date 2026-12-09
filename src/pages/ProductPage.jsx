@@ -52,6 +52,8 @@ export default function ProductPage({
   const [toastMessage, setToastMessage] = useState('')
   const [showReviewForm, setShowReviewForm] = useState(false)
   const [reviewForm, setReviewForm] = useState({ author: '', bike: '', rating: 5, title: '', comment: '' })
+  const [reviewImages, setReviewImages] = useState([])
+  const [reviewVideo, setReviewVideo] = useState(null)
   const [reviewSubmitting, setReviewSubmitting] = useState(false)
 
   const handleReviewSubmit = async (e) => {
@@ -59,24 +61,29 @@ export default function ProductPage({
     if (!reviewForm.author.trim() || !reviewForm.comment.trim()) return
     setReviewSubmitting(true)
     try {
-      const res = product.dbId
-        ? await fetch(`${API_BASE_URL}/api/reviews/`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              product_id: product.dbId,
-              author: reviewForm.author.trim(),
-              bike: reviewForm.bike.trim() || 'Rider',
-              rating: Number(reviewForm.rating) || 5,
-              title: reviewForm.title.trim() || 'Verified Rider Review',
-              comment: reviewForm.comment.trim(),
-            }),
-          })
-        : null
+      let res = null
+      if (product.dbId) {
+        const fd = new FormData()
+        fd.append('product_id', String(product.dbId))
+        fd.append('author', reviewForm.author.trim())
+        fd.append('bike', reviewForm.bike.trim() || 'Rider')
+        fd.append('rating', String(Number(reviewForm.rating) || 5))
+        fd.append('title', reviewForm.title.trim() || 'Verified Rider Review')
+        fd.append('comment', reviewForm.comment.trim())
+        reviewImages.slice(0, 5).forEach((file) => fd.append('images', file))
+        if (reviewVideo) fd.append('video', reviewVideo)
+
+        res = await fetch(`${API_BASE_URL}/api/reviews/`, {
+          method: 'POST',
+          body: fd,
+        })
+      }
       if (!res || res.ok) {
         setReviewForm({ author: '', bike: '', rating: 5, title: '', comment: '' })
+        setReviewImages([])
+        setReviewVideo(null)
         setShowReviewForm(false)
-        setToastMessage('Review submitted! It will appear once approved by admin.')
+        setToastMessage('Thank you! Your review has been submitted.')
         setTimeout(() => setToastMessage(''), 3500)
       } else {
         setToastMessage('Could not submit review. Please try again.')
@@ -833,9 +840,61 @@ export default function ProductPage({
                         onChange={(e) => setReviewForm((p) => ({ ...p, comment: e.target.value }))}
                         className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
                       />
-                      <p className="text-[11px] font-sora text-zinc-400">
-                        Reviews are published after admin verification.
-                      </p>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div>
+                          <label className="block text-[11px] font-rajdhani font-bold uppercase text-zinc-400 mb-1.5">
+                            Add Photos (Max 5) — {reviewImages.length}/5
+                          </label>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            multiple
+                            onChange={(e) => {
+                              const picked = Array.from(e.target.files || [])
+                              setReviewImages((prev) => [...prev, ...picked].slice(0, 5))
+                              e.target.value = ''
+                            }}
+                            className="w-full text-[11px] text-zinc-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-white/10 file:text-white file:font-bold file:cursor-pointer"
+                          />
+                          {reviewImages.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5 mt-2">
+                              {reviewImages.map((f, idx) => (
+                                <button
+                                  key={idx}
+                                  type="button"
+                                  onClick={() => setReviewImages((prev) => prev.filter((_, i) => i !== idx))}
+                                  className="px-2 py-0.5 rounded bg-white/10 text-[10px] text-zinc-200 hover:bg-rose-500/30 cursor-pointer"
+                                  title="Remove image"
+                                >
+                                  {f.name.slice(0, 12)} ✕
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-rajdhani font-bold uppercase text-zinc-400 mb-1.5">
+                            Add Video (Max 1)
+                          </label>
+                          <input
+                            type="file"
+                            accept="video/*"
+                            onChange={(e) => setReviewVideo(e.target.files?.[0] || null)}
+                            className="w-full text-[11px] text-zinc-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-white/10 file:text-white file:font-bold file:cursor-pointer"
+                          />
+                          {reviewVideo && (
+                            <button
+                              type="button"
+                              onClick={() => setReviewVideo(null)}
+                              className="mt-2 px-2 py-0.5 rounded bg-white/10 text-[10px] text-zinc-200 hover:bg-rose-500/30 cursor-pointer"
+                            >
+                              {reviewVideo.name.slice(0, 18)} ✕
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
                       <div className="flex items-center justify-end gap-3 pt-1">
                         <button
                           type="button"
@@ -879,6 +938,25 @@ export default function ProductPage({
                         <p className="font-sora text-xs text-zinc-300 leading-relaxed">
                           {rev.comment}
                         </p>
+                        {((Array.isArray(rev.images) && rev.images.length > 0) || rev.video) && (
+                          <div className="flex flex-wrap items-center gap-2 mt-3">
+                            {(Array.isArray(rev.images) ? rev.images : []).slice(0, 5).map((imgUrl, idx) => (
+                              <img
+                                key={idx}
+                                src={resolveMediaUrl(imgUrl)}
+                                alt={`Review media ${idx + 1}`}
+                                className="w-14 h-14 rounded-lg object-cover border border-white/10"
+                              />
+                            ))}
+                            {rev.video && (
+                              <video
+                                src={resolveMediaUrl(rev.video)}
+                                controls
+                                className="h-14 w-24 rounded-lg border border-white/10 bg-black object-cover"
+                              />
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       <div className="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-sora text-zinc-400">
