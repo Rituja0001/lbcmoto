@@ -211,19 +211,6 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
 
             {/* Center: Clean Desktop Navigation Menu */}
             <nav className="hidden lg:flex items-center gap-5 xl:gap-7 2xl:gap-8">
-              {/* Home Link */}
-              <button
-                type="button"
-                onClick={handleLogoClick}
-                className={`font-rajdhani font-bold text-sm xl:text-[15px] tracking-wider uppercase transition-colors cursor-pointer ${
-                  currentPage === 'home'
-                    ? 'text-[#FECD08]'
-                    : 'text-white/80 hover:text-[#FECD08]'
-                }`}
-              >
-                HOME
-              </button>
-
               {navigationData.map((item) => {
                 const hasSubs = SHOW_SUB_NAV && item.subcategories && item.subcategories.length > 0
                 const isActive = activeDropdown === item.id
@@ -586,17 +573,6 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
 
               {/* Fast Scroll Chips */}
               <div className="flex items-center gap-1.5 mt-3 overflow-x-auto no-scrollbar pb-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false)
-                    if (onNavigate) onNavigate('home')
-                    else navigateToPath('/')
-                  }}
-                  className="shrink-0 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-[#FECD08] text-[10px] font-rajdhani font-bold uppercase text-white/90 hover:text-black border border-white/10 transition-colors"
-                >
-                  Home
-                </button>
                 {[
                   { label: 'Navigation', slug: 'lbc-moto-navigation-radar' },
                   { label: 'Intercoms', slug: 'asmax-intercoms-chin-mounts' },
