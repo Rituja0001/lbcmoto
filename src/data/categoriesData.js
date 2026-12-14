@@ -52,7 +52,7 @@ export const CATEGORIES_DATA = [
     badge: 'VOICE MESH',
     itemCount: '14 Products',
     desc: 'Dynamic 10-rider voice mesh communication, ENC audio & aerodynamic chin docks',
-    image: '/images/categories/asmax-intercoms.jpg',
+    image: '/images/categories/ASMAX -Intercoms&Chin-Mounts.png',
     accent: '#38BDF8'
   },
   {
@@ -107,7 +107,7 @@ export const CATEGORIES_DATA = [
     badge: 'COOLMAX UV',
     itemCount: '15 Products',
     desc: 'Aerodynamic UV-shielded riding jerseys, thermal balaclavas & neck gaiters',
-    image: '/images/categories/riding-jersey-balaclavas.jpg',
+    image: '/images/categories/Rider-Jersey.png',
     accent: '#FECD08'
   },
   {
