@@ -1067,8 +1067,19 @@ export default function ProductPage({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-            {RELATED_PRODUCTS.map((item) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+            {[
+              ...RELATED_PRODUCTS,
+              ...Object.values(PRODUCTS_DATA).filter(
+                (p) => p && p.id !== product.id && !RELATED_PRODUCTS.some((r) => r.id === p.id)
+              ).map((p) => ({
+                id: p.id,
+                name: p.name,
+                price: p.price,
+                badge: p.badge || p.category || 'GEAR',
+                image: p.images?.[0]?.url || p.image,
+              })),
+            ].slice(0, 5).map((item) => (
               <div
                 key={item.id}
                 onClick={() => {
