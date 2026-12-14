@@ -55,20 +55,19 @@ const ACCOUNT_SUPPORT_LINKS = [
   { label: 'Track Orders', hash: '/track-order' },
   { label: 'Shopping Cart', hash: '/cart' },
   { label: 'Saved Wishlist', action: 'wishlist' },
-  { label: 'Contact Us', hash: '/contact' },
   { label: 'FAQs', hash: '/about/faq' }
 ]
 
 const COMPANY_LINKS = [
   { label: 'About LBC Moto', hash: '/about' },
-  { label: 'All Products', hash: '/products' },
-  { label: 'Shipping & Warranty', hash: '/refund-policy' }
-]
-
-const LEGAL_LINKS = [
+  { label: 'Shipping & Warranty', hash: '/refund-policy' },
   { label: 'Privacy Policy', hash: '/privacy-policy' },
   { label: 'Terms & Conditions', hash: '/terms-and-conditions' },
   { label: 'Refund & Shipping Policy', hash: '/refund-policy' }
+]
+
+const LEGAL_LINKS = [
+  { label: 'Contact Us', hash: '/contact' }
 ]
 
 export default function Footer() {
