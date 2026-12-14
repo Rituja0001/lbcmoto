@@ -617,30 +617,6 @@ export default function CollectionPage({
                       <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between">
                         
                         <div>
-                          {/* Variant Selector Dropdown (matches 'BM6 Display Only ⌄' from screenshot) */}
-                          {product.variants && product.variants.length > 0 && (
-                            <div className="mb-2 sm:mb-3">
-                              <select
-                                value={currentVariant}
-                                onClick={(e) => e.stopPropagation()}
-                                onChange={(e) => {
-                                  e.stopPropagation()
-                                  setSelectedVariants((prev) => ({
-                                    ...prev,
-                                    [product.id]: e.target.value
-                                  }))
-                                }}
-                                className="w-full text-[11px] sm:text-xs font-sora bg-black/60 border border-white/15 rounded-lg sm:rounded-xl px-2 sm:px-3 py-1 sm:py-1.5 text-zinc-300 focus:text-white focus:border-[#FECD08] outline-none cursor-pointer truncate"
-                              >
-                                {product.variants.map((v, vIdx) => (
-                                  <option key={vIdx} value={v} className="bg-[#10141D] text-white">
-                                    {v}
-                                  </option>
-                                ))}
-                              </select>
-                            </div>
-                          )}
-
                           {/* Product Title */}
                           <h3 className="font-rajdhani font-black text-xs sm:text-base text-white group-hover:text-[#FECD08] transition-colors line-clamp-2 leading-snug">
                             {product.name}
