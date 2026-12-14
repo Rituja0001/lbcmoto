@@ -1098,9 +1098,9 @@ export default function ProductPage({
                 onClick={() => {
                   if (onSelectProduct) onSelectProduct(item.id)
                 }}
-                className="group p-4 rounded-2xl bg-[#10141D] border border-white/10 hover:border-[#FECD08] transition-all cursor-pointer flex flex-col justify-between hover:-translate-y-1"
+                className="group overflow-hidden rounded-2xl bg-[#10141D] border border-white/10 hover:border-[#FECD08] transition-all cursor-pointer flex flex-col justify-between hover:-translate-y-1"
               >
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-black/60 mb-3 border border-white/10">
+                <div className="relative aspect-[4/3] overflow-hidden bg-black/60 border-b border-white/10">
                   <img
                     src={item.image}
                     alt={item.name}
@@ -1111,7 +1111,7 @@ export default function ProductPage({
                   </span>
                 </div>
 
-                <div>
+                <div className="p-4 flex-1 flex flex-col justify-between">
                   <h3 className="font-rajdhani font-bold text-sm text-white group-hover:text-[#FECD08] transition-colors line-clamp-2">
                     {item.name}
                   </h3>
