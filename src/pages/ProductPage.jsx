@@ -831,7 +831,7 @@ export default function ProductPage({
                   </h3>
                   {extractedBoxHtml ? (
                     <div
-                      className="text-zinc-300 font-sora text-xs sm:text-sm leading-relaxed [&_ul]:space-y-2 [&_li]:flex [&_li]:items-start [&_li]:gap-2 [&_a]:text-[#FECD08]"
+                      className="text-zinc-300 font-sora text-xs sm:text-sm leading-relaxed [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:mx-auto [&_img]:my-4 [&_ul]:space-y-2 [&_li]:flex [&_li]:items-start [&_li]:gap-2 [&_a]:text-[#FECD08]"
                       dangerouslySetInnerHTML={{ __html: extractedBoxHtml }}
                     />
                   ) : (
