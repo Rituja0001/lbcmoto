@@ -63,7 +63,8 @@ const COMPANY_LINKS = [
   { label: 'Shipping & Warranty', hash: '/refund-policy' },
   { label: 'Privacy Policy', hash: '/privacy-policy' },
   { label: 'Terms & Conditions', hash: '/terms-and-conditions' },
-  { label: 'Refund & Shipping Policy', hash: '/refund-policy' }
+  { label: 'Refund & Shipping Policy', hash: '/refund-policy' },
+  { label: 'Contact Us', hash: '/contact' }
 ]
 
 const LEGAL_LINKS = [
