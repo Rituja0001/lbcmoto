@@ -13,6 +13,7 @@ import {
   ArrowRight,
   ShoppingCart,
   Zap,
+  X,
   MapPin,
   Maximize2,
   Clock,
