@@ -33,6 +33,20 @@ const NAV_TARGETS = {
 // Toggle to show/hide sub navigation (mega menu & dropdowns)
 const SHOW_SUB_NAV = true
 
+const SITE_PAGES = [
+  { id: 'about', label: 'About LBC Moto', path: '/about', keywords: 'about story roots company philosophy brand' },
+  { id: 'faq', label: 'FAQs & Technical Help', path: '/about/faq', keywords: 'faq help warranty installation waterproof tpms questions' },
+  { id: 'contact', label: 'Contact Us', path: '/contact', keywords: 'contact support whatsapp phone email bangalore office inquiry' },
+  { id: 'track', label: 'Track Your Order', path: '/track-order', keywords: 'track order shipping delivery status' },
+  { id: 'account', label: 'My Account & Orders', path: '/account', keywords: 'account profile orders login address' },
+  { id: 'cart', label: 'Shopping Cart', path: '/cart', keywords: 'cart bag checkout' },
+  { id: 'privacy', label: 'Privacy Policy', path: '/privacy-policy', keywords: 'privacy policy data' },
+  { id: 'terms', label: 'Terms & Conditions', path: '/terms-and-conditions', keywords: 'terms conditions legal' },
+  { id: 'refund', label: 'Refund & Shipping Policy', path: '/refund-policy', keywords: 'refund return shipping warranty policy' },
+]
+
+const POPULAR_SEARCHES = ['Carpuride', 'ASMAX Intercom', 'Aux Lights', 'Motorcycle Bags', 'Riding Jersey']
+
 export default function Navbar({ currentPage = 'home', onNavigate }) {
   const [activeDropdown, setActiveDropdown] = useState(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -40,6 +54,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [searchResults, setSearchResults] = useState([])
   const [categoryResults, setCategoryResults] = useState([])
+  const [pageResults, setPageResults] = useState([])
   const [searchLoading, setSearchLoading] = useState(false)
   const [showSearchDropdown, setShowSearchDropdown] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
@@ -56,16 +71,22 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
     if (!trimmed) {
       setSearchResults([])
       setCategoryResults([])
-      setShowSearchDropdown(false)
+      setPageResults([])
       return
     }
     const qLower = trimmed.toLowerCase()
     const matchedCats = CATEGORIES_DATA.filter(
       (c) =>
         (c.name || '').toLowerCase().includes(qLower) ||
-        (c.shortName || '').toLowerCase().includes(qLower)
+        (c.shortName || '').toLowerCase().includes(qLower) ||
+        (c.desc || '').toLowerCase().includes(qLower)
     ).slice(0, 4)
     setCategoryResults(matchedCats)
+
+    const matchedPages = SITE_PAGES.filter(
+      (p) => p.label.toLowerCase().includes(qLower) || p.keywords.includes(qLower)
+    ).slice(0, 4)
+    setPageResults(matchedPages)
 
     const timer = setTimeout(async () => {
       setSearchLoading(true)
@@ -263,7 +284,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                     type="text"
                     placeholder="Search products..."
                     value={searchQuery}
-                    onFocus={() => { if (searchQuery.trim()) setShowSearchDropdown(true) }}
+                    onFocus={() => setShowSearchDropdown(true)}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && searchResults.length > 0) {
@@ -279,12 +300,54 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                   )}
                 </div>
 
+                {showSearchDropdown && !searchQuery.trim() && (
+                  <div className="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-[#10141D] border border-white/15 shadow-2xl overflow-hidden z-[60] p-3">
+                    <div className="text-[10px] font-rajdhani font-black uppercase tracking-widest text-[#FECD08] mb-2">
+                      Popular Searches
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {POPULAR_SEARCHES.map((term) => (
+                        <button
+                          key={term}
+                          type="button"
+                          onClick={() => setSearchQuery(term)}
+                          className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-[#FECD08] text-xs font-sora text-zinc-200 hover:text-black border border-white/10 transition-colors cursor-pointer"
+                        >
+                          {term}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {showSearchDropdown && searchQuery.trim() && (
                   <div className="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-[#10141D] border border-white/15 shadow-2xl overflow-hidden z-[60]">
                     {searchLoading ? (
-                      <div className="p-4 text-xs text-zinc-400 font-sora">Searching products & categories...</div>
-                    ) : categoryResults.length > 0 || searchResults.length > 0 ? (
+                      <div className="p-4 text-xs text-zinc-400 font-sora">Searching products, categories & pages...</div>
+                    ) : pageResults.length > 0 || categoryResults.length > 0 || searchResults.length > 0 ? (
                       <div className="divide-y divide-white/10 max-h-96 overflow-y-auto">
+                        {pageResults.length > 0 && (
+                          <div className="p-2 bg-black/20">
+                            <div className="px-2 py-1 text-[10px] font-rajdhani font-black uppercase tracking-widest text-[#FECD08]">
+                              Pages & Help
+                            </div>
+                            {pageResults.map((pg) => (
+                              <button
+                                key={pg.id}
+                                type="button"
+                                onClick={() => {
+                                  setSearchQuery('')
+                                  setShowSearchDropdown(false)
+                                  navigateToPath(pg.path)
+                                }}
+                                className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-white/5 text-left transition-colors cursor-pointer"
+                              >
+                                <span className="text-xs font-semibold text-white truncate">{pg.label}</span>
+                                <ArrowRight className="w-3.5 h-3.5 text-[#FECD08] shrink-0" />
+                              </button>
+                            ))}
+                          </div>
+                        )}
                         {categoryResults.length > 0 && (
                           <div className="p-2 bg-black/30">
                             <div className="px-2 py-1 text-[10px] font-rajdhani font-black uppercase tracking-widest text-[#FECD08]">
