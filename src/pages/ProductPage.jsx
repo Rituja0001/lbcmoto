@@ -779,11 +779,16 @@ export default function ProductPage({
                 ))}
                 </div>
 
-                {product.longDescription && (
-                  <div className="p-6 sm:p-8 rounded-2xl bg-[#10141D] border border-white/10 overflow-x-auto text-zinc-300 font-sora text-sm leading-relaxed [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:mx-auto [&_img]:my-4 [&_table]:w-full [&_table]:border-collapse [&_td]:p-2 [&_td]:border [&_td]:border-white/10 [&_a]:text-[#FECD08]">
-                    <div dangerouslySetInnerHTML={{ __html: product.longDescription }} />
-                  </div>
-                )}
+                {(() => {
+                  const raw = product.longDescription || ''
+                  const boxMatch = raw.match(/(<(?:h[1-6]|p|strong|b|div)[^>]*>\s*(?:what['’]?s\s+in\s+(?:the\s+)?box|in\s+the\s+box)\b[\s\S]*$)/i)
+                  const cleanLongDesc = boxMatch ? raw.slice(0, boxMatch.index).trim() : raw
+                  return cleanLongDesc ? (
+                    <div className="p-6 sm:p-8 rounded-2xl bg-[#10141D] border border-white/10 overflow-x-auto text-zinc-300 font-sora text-sm leading-relaxed [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:mx-auto [&_img]:my-4 [&_table]:w-full [&_table]:border-collapse [&_td]:p-2 [&_td]:border [&_td]:border-white/10 [&_a]:text-[#FECD08]">
+                      <div dangerouslySetInnerHTML={{ __html: cleanLongDesc }} />
+                    </div>
+                  ) : null
+                })()}
               </div>
             )}
 
@@ -815,23 +820,35 @@ export default function ProductPage({
             )}
 
             {/* Tab 3: In The Box */}
-            {activeTab === 'inTheBox' && (
-              <div className="max-w-3xl rounded-2xl bg-[#10141D] border border-white/10 p-6 sm:p-8">
-                <h3 className="font-rajdhani font-black text-xl uppercase text-white tracking-wide mb-4">
-                  Package Contents Included in Shipment
-                </h3>
-                <ul className="space-y-3 font-sora text-xs sm:text-sm text-zinc-300">
-                  {product.inTheBox?.map((item, i) => (
-                    <li key={i} className="flex items-center gap-3">
-                      <div className="w-5 h-5 rounded-full bg-[#FECD08]/20 text-[#FECD08] flex items-center justify-center shrink-0">
-                        <Check className="w-3.5 h-3.5 stroke-[3]" />
-                      </div>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            {activeTab === 'inTheBox' && (() => {
+              const raw = product.longDescription || ''
+              const boxMatch = raw.match(/(<(?:h[1-6]|p|strong|b|div)[^>]*>\s*(?:what['’]?s\s+in\s+(?:the\s+)?box|in\s+the\s+box)\b[\s\S]*$)/i)
+              const extractedBoxHtml = boxMatch ? boxMatch[1].trim() : ''
+              return (
+                <div className="max-w-3xl rounded-2xl bg-[#10141D] border border-white/10 p-6 sm:p-8">
+                  <h3 className="font-rajdhani font-black text-xl uppercase text-white tracking-wide mb-4">
+                    Package Contents Included in Shipment
+                  </h3>
+                  {extractedBoxHtml ? (
+                    <div
+                      className="text-zinc-300 font-sora text-xs sm:text-sm leading-relaxed [&_ul]:space-y-2 [&_li]:flex [&_li]:items-start [&_li]:gap-2 [&_a]:text-[#FECD08]"
+                      dangerouslySetInnerHTML={{ __html: extractedBoxHtml }}
+                    />
+                  ) : (
+                    <ul className="space-y-3 font-sora text-xs sm:text-sm text-zinc-300">
+                      {product.inTheBox?.map((item, i) => (
+                        <li key={i} className="flex items-center gap-3">
+                          <div className="w-5 h-5 rounded-full bg-[#FECD08]/20 text-[#FECD08] flex items-center justify-center shrink-0">
+                            <Check className="w-3.5 h-3.5 stroke-[3]" />
+                          </div>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )
+            })()}
 
             {/* Tab 4: Reviews */}
             {activeTab === 'reviews' && (
