@@ -254,13 +254,8 @@ export default function ProductPage({
               </h3>
             </div>
 
-            <div className="flex items-center gap-4 bg-black/40 border border-white/10 rounded-xl p-3.5 mb-5">
-              <img
-                src={product.images?.[activeImageIdx]?.url || product.images?.[0]?.url || product.image}
-                alt={product.name}
-                className="w-16 h-16 rounded-lg object-cover bg-black/60 shrink-0"
-              />
-              <div className="min-w-0 flex-1">
+            <div className="bg-black/40 border border-white/10 rounded-xl p-3.5 mb-5">
+              <div className="min-w-0">
                 <p className="font-rajdhani font-bold text-base text-white line-clamp-2 leading-snug">
                   {product.name}
                 </p>
