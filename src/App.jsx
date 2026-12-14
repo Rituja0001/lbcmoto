@@ -21,7 +21,7 @@ import { slugifyGroup } from "./utils/navigate";
 
 function parseLocation() {
   if (typeof window === "undefined") {
-    return { page: "home", categoryGroup: "All Categories", categorySlug: "", productId: "carpuride-w702pro-bs" };
+    return { page: "home", categoryGroup: "All Categories", categorySlug: "", productId: "carpuride-w702bs" };
   }
 
   const hash = window.location.hash || "";
@@ -61,38 +61,38 @@ function parseLocation() {
 
   if (p.startsWith("/categories/")) {
     const slug = p.slice("/categories/".length);
-    return { page: "products", categoryGroup, categorySlug: slug, productId: "carpuride-w702pro-bs" };
+    return { page: "products", categoryGroup, categorySlug: slug, productId: "carpuride-w702bs" };
   }
   if (p === "/categories" || p.startsWith("/category")) {
-    return { page: "categories", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+    return { page: "categories", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
   }
   if (p.startsWith("/products/")) {
     const slug = p.slice("/products/".length);
-    return { page: "products", categoryGroup, categorySlug: slug, productId: "carpuride-w702pro-bs" };
+    return { page: "products", categoryGroup, categorySlug: slug, productId: "carpuride-w702bs" };
   }
   if (p === "/products") {
-    return { page: "products", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+    return { page: "products", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
   }
   if (p.startsWith("/product/")) {
-    const id = p.slice("/product/".length) || "carpuride-w702pro-bs";
+    const id = p.slice("/product/".length) || "carpuride-w702bs";
     return { page: "product", categoryGroup, categorySlug: "", productId: id };
   }
   if (p === "/product") {
-    return { page: "product", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+    return { page: "product", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
   }
-  if (p.startsWith("/cart")) return { page: "cart", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
-  if (p.startsWith("/checkout")) return { page: "checkout", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
-  if (p.startsWith("/contact")) return { page: "contact", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
-  if (p.startsWith("/track-order")) return { page: "track-order", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
-  if (p.startsWith("/account") || p.startsWith("/profile")) return { page: "account", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
-  if (p.startsWith("/about")) return { page: "about", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
-  if (p.startsWith("/privacy-policy") || p === "/privacy") return { page: "privacy", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
-  if (p.startsWith("/terms-and-conditions") || p === "/terms") return { page: "terms", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+  if (p.startsWith("/cart")) return { page: "cart", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
+  if (p.startsWith("/checkout")) return { page: "checkout", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
+  if (p.startsWith("/contact")) return { page: "contact", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
+  if (p.startsWith("/track-order")) return { page: "track-order", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
+  if (p.startsWith("/account") || p.startsWith("/profile")) return { page: "account", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
+  if (p.startsWith("/about")) return { page: "about", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
+  if (p.startsWith("/privacy-policy") || p === "/privacy") return { page: "privacy", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
+  if (p.startsWith("/terms-and-conditions") || p === "/terms") return { page: "terms", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
   if (p.startsWith("/refund-policy") || p.startsWith("/shipping-policy") || p.startsWith("/warranty")) {
-    return { page: "refund", categoryGroup, categorySlug: "", productId: "carpuride-w702pro-bs" };
+    return { page: "refund", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
   }
 
-  return { page: "home", categoryGroup: "All Categories", categorySlug: "", productId: "carpuride-w702pro-bs" };
+  return { page: "home", categoryGroup: "All Categories", categorySlug: "", productId: "carpuride-w702bs" };
 }
 
 function AppContent() {
@@ -151,7 +151,7 @@ function AppContent() {
     } else if (page === "refund") {
       targetPath = "/refund-policy";
     } else if (page === "product") {
-      const pId = param || selectedProductId || "carpuride-w702pro-bs";
+      const pId = param || selectedProductId || "carpuride-w702bs";
       setSelectedProductId(pId);
       targetPath = `/product/${pId}`;
     }
@@ -163,7 +163,7 @@ function AppContent() {
   };
 
   const handleSelectProduct = (productId) => {
-    const pId = productId || "carpuride-w702pro-bs";
+    const pId = productId || "carpuride-w702bs";
     setSelectedProductId(pId);
     setCurrentPage("product");
     window.history.pushState({}, "", `/product/${pId}`);

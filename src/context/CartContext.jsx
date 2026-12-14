@@ -5,11 +5,11 @@ const CartContext = createContext(null)
 
 const INITIAL_CART = [
   {
-    id: 'carpuride-w702pro-bs',
+    id: 'carpuride-w702bs',
     name: 'Carpuride W702Pro BS Motorcycle GPS & CarPlay',
     price: 26999,
     originalPrice: 31999,
-    image: '/images/products/carpuride-w702pro-bs/carpuride-w702pro-bs-main.jpg',
+    image: '/images/products/carpuride-w702bs/carpuride-w702bs-main.jpg',
     variant: 'Standard Motorcycle Kit',
     quantity: 1,
     inStock: true
@@ -63,7 +63,7 @@ export function CartProvider({ children }) {
           name: product.name,
           price: product.price,
           originalPrice: product.originalPrice || Math.round(product.price * 1.15),
-          image: product.image || (product.images && product.images[0]?.url) || '/images/products/carpuride-w702pro-bs/carpuride-w702pro-bs-main.jpg',
+          image: product.image || (product.images && product.images[0]?.url) || '/images/products/carpuride-w702bs/carpuride-w702bs-main.jpg',
           variant: variant || (product.bundles && product.bundles[0]?.name) || (product.variants && product.variants[0]) || 'Standard Kit',
           quantity: quantity,
           inStock: product.inStock !== false

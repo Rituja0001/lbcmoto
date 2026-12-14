@@ -16,14 +16,14 @@ import { useWishlist } from '../context/WishlistContext'
 
 const FEATURED_PRODUCTS = [
   {
-    id: 'carpuride-w702pro-bs',
+    id: 'carpuride-w702bs',
     name: 'Carpuride W702Pro BS Motorcycle GPS & CarPlay',
     price: 26999,
     rating: 5,
     reviewsCount: 124,
     badge: 'BESTSELLER',
     badgeBg: 'bg-[#FECD08] text-slate-950 font-black',
-    image: '/images/products/carpuride-w702pro-bs/carpuride-w702pro-bs-main.jpg'
+    image: '/images/products/carpuride-w702bs/carpuride-w702bs-main.jpg'
   },
   {
     id: 'cardo-packtalk-edge',

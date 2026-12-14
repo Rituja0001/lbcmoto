@@ -33,7 +33,7 @@ import Footer from '../components/Footer'
 import { navigateToPath } from '../utils/navigate'
 
 export default function ProductPage({
-  productId = 'carpuride-w702pro-bs',
+  productId = 'carpuride-w702bs',
   onNavigateHome,
   onNavigateCategories,
   onNavigateCheckout,
