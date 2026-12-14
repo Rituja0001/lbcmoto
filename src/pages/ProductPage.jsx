@@ -256,7 +256,7 @@ export default function ProductPage({
 
             <div className="flex items-center gap-4 bg-black/40 border border-white/10 rounded-xl p-3.5 mb-5">
               <img
-                src={product.image || product.images?.[0]}
+                src={product.images?.[activeImageIdx]?.url || product.images?.[0]?.url || product.image}
                 alt={product.name}
                 className="w-16 h-16 rounded-lg object-cover bg-black/60 shrink-0"
               />
