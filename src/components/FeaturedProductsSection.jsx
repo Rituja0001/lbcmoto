@@ -308,7 +308,7 @@ function ProductCard({ product, isAdded, onAddToCart, onSelectProduct }) {
   return (
     <div
       onClick={() => {
-        if (onSelectProduct) onSelectProduct(product.id)
+        if (onSelectProduct) onSelectProduct(product.slug || product.id)
       }}
       className="group relative flex flex-col justify-between bg-[#1C1C1C] rounded-xl sm:rounded-2xl p-2.5 sm:p-4 border border-zinc-800/90 shadow-xl hover:border-[#FECD08]/60 hover:shadow-[0_16px_36px_rgba(254,205,8,0.12)] hover:-translate-y-1.5 transition-all duration-300 h-full cursor-pointer"
     >

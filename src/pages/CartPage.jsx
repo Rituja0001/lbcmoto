@@ -169,7 +169,7 @@ export default function CartPage({
                     <div className="flex items-center gap-4 flex-1">
                       <div
                         onClick={() => {
-                          if (onSelectProduct) onSelectProduct(item.id)
+                          if (onSelectProduct) onSelectProduct(item.slug || item.id)
                         }}
                         className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-black/60 border border-white/10 shrink-0 cursor-pointer group"
                       >
@@ -183,7 +183,7 @@ export default function CartPage({
                       <div className="flex-1 min-w-0">
                         <h3
                           onClick={() => {
-                            if (onSelectProduct) onSelectProduct(item.id)
+                            if (onSelectProduct) onSelectProduct(item.slug || item.id)
                           }}
                           className="font-rajdhani font-black text-sm sm:text-base text-white hover:text-[#FECD08] transition-colors cursor-pointer line-clamp-2 leading-snug"
                         >

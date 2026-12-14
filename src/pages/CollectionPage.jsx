@@ -563,7 +563,7 @@ export default function CollectionPage({
                     <div
                       key={product.id}
                       onClick={() => {
-                        if (onSelectProduct) onSelectProduct(product.id)
+                        if (onSelectProduct) onSelectProduct(product.slug || product.id)
                       }}
                       className="group relative rounded-2xl overflow-hidden bg-[#10141D] border border-white/10 hover:border-[#FECD08]/60 transition-all duration-300 hover:shadow-2xl hover:shadow-[#FECD08]/15 hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer"
                     >
@@ -676,7 +676,7 @@ export default function CollectionPage({
                           <button
                             type="button"
                             onClick={() => {
-                              if (onSelectProduct) onSelectProduct(product.id)
+                              if (onSelectProduct) onSelectProduct(product.slug || product.id)
                             }}
                             aria-label="View product details"
                             className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
