@@ -51,6 +51,7 @@ export default function ProductPage({
   const [activeTab, setActiveTab] = useState('features')
   const [isAddedToCart, setIsAddedToCart] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
+  const [cartPopupOpen, setCartPopupOpen] = useState(false)
   const [showReviewForm, setShowReviewForm] = useState(false)
   const [reviewForm, setReviewForm] = useState({ author: '', bike: '', rating: 5, title: '', comment: '' })
   const [reviewImages, setReviewImages] = useState([])
@@ -192,7 +193,7 @@ export default function ProductPage({
       selectedBundle?.name || 'Standard'
     )
     setIsAddedToCart(true)
-    setToastMessage(`Added ${quantity}x ${product.name} to Cart!`)
+    setCartPopupOpen(true)
     setTimeout(() => {
       setIsAddedToCart(false)
     }, 2800)
@@ -223,6 +224,78 @@ export default function ProductPage({
         <div className="fixed top-20 right-4 z-50 bg-[#141822] border-2 border-[#FECD08] text-white px-5 py-3.5 rounded-2xl shadow-2xl shadow-black/80 flex items-center gap-3 animate-fade-in backdrop-blur-md">
           <CheckCircle2 className="w-5 h-5 text-[#FECD08]" />
           <span className="font-rajdhani font-bold text-sm tracking-wide">{toastMessage}</span>
+        </div>
+      )}
+
+      {/* Add to Cart Popup Modal */}
+      {cartPopupOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setCartPopupOpen(false)}
+        >
+          <div
+            className="w-full max-w-md bg-[#10141D] border border-white/15 rounded-2xl p-6 shadow-2xl shadow-black/80 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setCartPopupOpen(false)}
+              className="absolute top-4 right-4 text-zinc-400 hover:text-white transition-colors"
+              aria-label="Close popup"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-2.5 mb-4">
+              <CheckCircle2 className="w-6 h-6 text-[#FECD08] shrink-0" />
+              <h3 className="font-rajdhani font-black text-xl tracking-wide uppercase text-white">
+                Added to Cart
+              </h3>
+            </div>
+
+            <div className="flex items-center gap-4 bg-black/40 border border-white/10 rounded-xl p-3.5 mb-5">
+              <img
+                src={galleryImages[0] || product.image}
+                alt={product.name}
+                className="w-16 h-16 rounded-lg object-cover bg-black/60 shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="font-rajdhani font-bold text-base text-white line-clamp-2 leading-snug">
+                  {product.name}
+                </p>
+                <p className="text-xs text-zinc-400 mt-1">
+                  Variant: <span className="text-zinc-200">{selectedBundle?.name || 'Standard'}</span> · Qty: <span className="text-zinc-200">{quantity}</span>
+                </p>
+                <p className="font-rajdhani font-black text-base text-[#FECD08] mt-1">
+                  ₹{((product.price + bundleOffset) * quantity).toLocaleString('en-IN')}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setCartPopupOpen(false)}
+                className="py-2.5 px-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-rajdhani font-bold text-sm uppercase tracking-wider transition-colors"
+              >
+                Continue Shopping
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCartPopupOpen(false)
+                  if (onNavigateCheckout) {
+                    onNavigateCheckout()
+                  } else {
+                    navigateToPath('/checkout')
+                  }
+                }}
+                className="py-2.5 px-4 rounded-xl bg-[#FECD08] hover:bg-[#ffe047] text-[#111] font-rajdhani font-black text-sm uppercase tracking-wider transition-colors"
+              >
+                Go to Checkout
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
