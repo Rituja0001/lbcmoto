@@ -3,18 +3,7 @@ import { API_BASE_URL } from '../utils/api'
 
 const CartContext = createContext(null)
 
-const INITIAL_CART = [
-  {
-    id: 'carpuride-w702bs',
-    name: 'Carpuride W702Pro BS Motorcycle GPS & CarPlay',
-    price: 26999,
-    originalPrice: 31999,
-    image: '/images/products/carpuride-w702bs/carpuride-w702bs-main.jpg',
-    variant: 'Standard Motorcycle Kit',
-    quantity: 1,
-    inStock: true
-  }
-]
+const INITIAL_CART = []
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(() => {

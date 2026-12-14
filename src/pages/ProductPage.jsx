@@ -42,7 +42,7 @@ export default function ProductPage({
 }) {
   const { addToCart } = useCart()
   const { isWishlisted, toggleWishlist, setIsWishlistOpen } = useWishlist()
-  const fallbackProduct = PRODUCTS_DATA[productId] || Object.values(PRODUCTS_DATA)[0]
+  const fallbackProduct = PRODUCTS_DATA[productId] || null
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
 
@@ -123,7 +123,7 @@ export default function ProductPage({
 
   useEffect(() => {
     let active = true
-    const localFallback = PRODUCTS_DATA[productId] || Object.values(PRODUCTS_DATA)[0]
+    const localFallback = PRODUCTS_DATA[productId] || null
     setLoading(true)
     setActiveImageIdx(0)
 
