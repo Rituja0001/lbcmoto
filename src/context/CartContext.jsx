@@ -122,19 +122,9 @@ export function CartProvider({ children }) {
         }
       }
     } catch {
-      // fallback to local codes if backend unreachable
+      // backend unreachable
     }
-    if (cleanCode === 'MOTO10') {
-      setAppliedCoupon({ code: 'MOTO10', discountPercent: 10, label: '10% Off Rider Special' })
-      setCouponError('')
-      return true
-    }
-    if (cleanCode === 'RIDER500') {
-      setAppliedCoupon({ code: 'RIDER500', flatDiscount: 500, label: 'Flat ₹500 Off' })
-      setCouponError('')
-      return true
-    }
-    setCouponError('Invalid coupon code. Try MOTO10 or RIDER500')
+    setCouponError('Invalid or expired coupon code.')
     return false
   }
 

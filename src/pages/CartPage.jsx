@@ -389,7 +389,7 @@ export default function CartPage({
                     <form onSubmit={handleApplyCoupon} className="flex gap-2">
                       <input
                         type="text"
-                        placeholder="e.g. MOTO10 or RIDER500"
+                        placeholder="Enter promo / coupon code"
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value)}
                         className="flex-1 px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] outline-none font-sora uppercase"
@@ -405,33 +405,6 @@ export default function CartPage({
 
                   {couponError && (
                     <p className="text-[11px] font-sora text-rose-400 mt-1.5">{couponError}</p>
-                  )}
-
-                  {/* Suggested Coupon Chips */}
-                  {!appliedCoupon && (
-                    <div className="flex items-center gap-2 mt-2">
-                      <span className="text-[10px] text-zinc-500 font-sora">Try:</span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setCouponInput('MOTO10')
-                          applyCoupon('MOTO10')
-                        }}
-                        className="text-[10px] font-rajdhani font-bold px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[#FECD08] hover:bg-[#FECD08] hover:text-black transition-colors cursor-pointer"
-                      >
-                        MOTO10 (10% OFF)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setCouponInput('RIDER500')
-                          applyCoupon('RIDER500')
-                        }}
-                        className="text-[10px] font-rajdhani font-bold px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[#FECD08] hover:bg-[#FECD08] hover:text-black transition-colors cursor-pointer"
-                      >
-                        RIDER500 (₹500 OFF)
-                      </button>
-                    </div>
                   )}
                 </div>
 
