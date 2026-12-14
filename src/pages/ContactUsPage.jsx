@@ -27,7 +27,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
     email: '',
     phone: '',
     bikeModel: '',
-    subject: 'GPS Navigation & Cockpit Fitment',
+    subject: '',
     message: ''
   })
 
@@ -316,7 +316,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                         email: '',
                         phone: '',
                         bikeModel: '',
-                        subject: 'GPS Navigation & Cockpit Fitment',
+                        subject: '',
                         message: ''
                       })
                     }}
@@ -340,7 +340,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                         placeholder="e.g. Vikramaditya"
                         value={formData.name}
                         onChange={handleInputChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:border-[#FECD08] outline-none font-sora transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 focus:border-[#FECD08] outline-none font-sora transition-colors"
                       />
                     </div>
 
@@ -355,7 +355,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                         placeholder="rider@example.com"
                         value={formData.email}
                         onChange={handleInputChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:border-[#FECD08] outline-none font-sora transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 focus:border-[#FECD08] outline-none font-sora transition-colors"
                       />
                     </div>
                   </div>
@@ -372,7 +372,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                         placeholder="+91 98765 43210"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:border-[#FECD08] outline-none font-sora transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 focus:border-[#FECD08] outline-none font-sora transition-colors"
                       />
                     </div>
 
@@ -386,7 +386,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                         placeholder="e.g. BMW R 1250 GS (2023)"
                         value={formData.bikeModel}
                         onChange={handleInputChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:border-[#FECD08] outline-none font-sora transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 focus:border-[#FECD08] outline-none font-sora transition-colors"
                       />
                     </div>
                   </div>
@@ -397,10 +397,16 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                     </label>
                     <select
                       name="subject"
+                      required
                       value={formData.subject}
                       onChange={handleInputChange}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white focus:border-[#FECD08] outline-none font-sora cursor-pointer"
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm focus:border-[#FECD08] outline-none font-sora cursor-pointer ${
+                        formData.subject ? 'text-white' : 'text-white/80'
+                      }`}
                     >
+                      <option value="" disabled className="bg-[#10141D] text-white/80">
+                        Select Inquiry Topic / Category...
+                      </option>
                       <option value="GPS Navigation & Cockpit Fitment" className="bg-[#10141D] text-white">
                         GPS Navigation & Cockpit Fitment (BMW, Carpuride, Aoocci)
                       </option>
@@ -433,7 +439,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                       placeholder="Tell us what you are looking for or describe your motorcycle cockpit setup..."
                       value={formData.message}
                       onChange={handleInputChange}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-zinc-500 focus:border-[#FECD08] outline-none font-sora transition-colors resize-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 focus:border-[#FECD08] outline-none font-sora transition-colors resize-none"
                     />
                   </div>
 
