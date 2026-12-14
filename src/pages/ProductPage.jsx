@@ -397,13 +397,13 @@ export default function ProductPage({
             </div>
 
             {/* Thumbnail Strip */}
-            <div className="flex gap-2.5 sm:gap-3.5 overflow-x-auto no-scrollbar scroll-smooth py-1">
+            <div className="flex gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar scroll-smooth py-1">
               {product.images.map((img, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setActiveImageIdx(idx)}
-                  className={`relative shrink-0 w-20 sm:w-24 aspect-[4/3] rounded-xl overflow-hidden bg-black/50 border transition-all cursor-pointer ${
+                  className={`relative shrink-0 w-[calc((100%-2.5rem)/5)] sm:w-[calc((100%-3rem)/5)] aspect-[4/3] rounded-xl overflow-hidden bg-black/50 border transition-all cursor-pointer ${
                     activeImageIdx === idx
                       ? 'border-[#FECD08] shadow-lg shadow-[#FECD08]/20 ring-2 ring-[#FECD08]/40 scale-[1.02]'
                       : 'border-white/10 hover:border-white/40 opacity-70 hover:opacity-100'
