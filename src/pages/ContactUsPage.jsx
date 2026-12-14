@@ -330,7 +330,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
+                      <label className="text-sm font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         Your Full Name *
                       </label>
                       <input
@@ -340,12 +340,12 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                         placeholder="e.g. Vikramaditya"
                         value={formData.name}
                         onChange={handleInputChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 focus:border-[#FECD08] outline-none font-sora transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 placeholder:text-[11px] focus:border-[#FECD08] outline-none font-sora transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
+                      <label className="text-sm font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         Email Address *
                       </label>
                       <input
@@ -355,14 +355,14 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                         placeholder="rider@example.com"
                         value={formData.email}
                         onChange={handleInputChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 focus:border-[#FECD08] outline-none font-sora transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 placeholder:text-[11px] focus:border-[#FECD08] outline-none font-sora transition-colors"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
+                      <label className="text-sm font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         WhatsApp / Mobile Phone *
                       </label>
                       <input
@@ -372,12 +372,12 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                         placeholder="+91 98765 43210"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 focus:border-[#FECD08] outline-none font-sora transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 placeholder:text-[11px] focus:border-[#FECD08] outline-none font-sora transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
+                      <label className="text-sm font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         Motorcycle Model & Year
                       </label>
                       <input
@@ -386,13 +386,13 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                         placeholder="e.g. BMW R 1250 GS (2023)"
                         value={formData.bikeModel}
                         onChange={handleInputChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 focus:border-[#FECD08] outline-none font-sora transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 placeholder:text-[11px] focus:border-[#FECD08] outline-none font-sora transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
+                    <label className="text-sm font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                       Inquiry Topic / Category *
                     </label>
                     <select
@@ -429,7 +429,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                   </div>
 
                   <div>
-                    <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
+                    <label className="text-sm font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                       Your Message or Questions *
                     </label>
                     <textarea
@@ -439,7 +439,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                       placeholder="Tell us what you are looking for or describe your motorcycle cockpit setup..."
                       value={formData.message}
                       onChange={handleInputChange}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 focus:border-[#FECD08] outline-none font-sora transition-colors resize-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white placeholder-white/80 placeholder:text-[11px] focus:border-[#FECD08] outline-none font-sora transition-colors resize-none"
                     />
                   </div>
 
