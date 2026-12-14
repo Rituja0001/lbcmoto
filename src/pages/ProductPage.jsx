@@ -53,6 +53,7 @@ export default function ProductPage({
   const [isAddedToCart, setIsAddedToCart] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
   const [cartPopupOpen, setCartPopupOpen] = useState(false)
+  const [relatedProducts, setRelatedProducts] = useState([])
   const [showReviewForm, setShowReviewForm] = useState(false)
   const [reviewForm, setReviewForm] = useState({ author: '', bike: '', rating: 5, title: '', comment: '' })
   const [reviewImages, setReviewImages] = useState([])
@@ -96,6 +97,29 @@ export default function ProductPage({
       setReviewSubmitting(false)
     }
   }
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/products/?limit=12`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => {
+        const arr = Array.isArray(list) ? list : (list?.results || [])
+        const filtered = arr
+          .filter((p) => p && String(p.slug || p.id) !== String(productId))
+          .slice(0, 5)
+          .map((p) => {
+            const mapped = mapBackendProductToDetail(p)
+            return {
+              id: p.slug || p.id,
+              name: mapped.name || p.title,
+              price: mapped.price ?? Number(p.price || 0),
+              badge: mapped.badge || p.category || 'GEAR',
+              image: mapped.images?.[0]?.url || p.image || '',
+            }
+          })
+        setRelatedProducts(filtered)
+      })
+      .catch(() => {})
+  }, [productId])
 
   useEffect(() => {
     let active = true
@@ -1068,18 +1092,7 @@ export default function ProductPage({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
-            {[
-              ...RELATED_PRODUCTS,
-              ...Object.values(PRODUCTS_DATA).filter(
-                (p) => p && p.id !== product.id && !RELATED_PRODUCTS.some((r) => r.id === p.id)
-              ).map((p) => ({
-                id: p.id,
-                name: p.name,
-                price: p.price,
-                badge: p.badge || p.category || 'GEAR',
-                image: p.images?.[0]?.url || p.image,
-              })),
-            ].slice(0, 5).map((item) => (
+            {relatedProducts.map((item) => (
               <div
                 key={item.id}
                 onClick={() => {
