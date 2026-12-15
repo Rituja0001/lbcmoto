@@ -371,13 +371,21 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                           <div>
                             <div className="font-rajdhani font-black text-lg text-[#FECD08]">
-                              {ord.order_number}
+                              Order ID: {ord.order_number || `#${ord.id}`}
                             </div>
                             <div className="text-[11px] text-zinc-400">
                               {new Date(ord.created_at).toLocaleDateString()} • {ord.payment_method} ({ord.is_paid ? "Paid" : "Pending"})
+                              {ord.tracking_number ? ` • AWB: ${ord.tracking_number}` : ""}
                             </div>
                           </div>
                           <div className="flex items-center gap-3">
+                            <button
+                              type="button"
+                              onClick={() => navigateToPath(`/track-order`)}
+                              className="px-3 py-1 rounded-full bg-[#FECD08]/15 border border-[#FECD08]/40 hover:bg-[#FECD08] text-[#FECD08] hover:text-black text-xs font-rajdhani font-black uppercase transition-colors cursor-pointer"
+                            >
+                              Track Order
+                            </button>
                             <span className="px-3 py-1 rounded-full bg-white/10 text-xs font-rajdhani font-black uppercase text-white">
                               {ord.status}
                             </span>
