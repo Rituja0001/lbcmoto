@@ -381,7 +381,7 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                           <div className="flex items-center gap-3">
                             <button
                               type="button"
-                              onClick={() => navigateToPath(`/track-order`)}
+                              onClick={() => { window.location.href = '/track-order' }}
                               className="px-3 py-1 rounded-full bg-[#FECD08]/15 border border-[#FECD08]/40 hover:bg-[#FECD08] text-[#FECD08] hover:text-black text-xs font-rajdhani font-black uppercase transition-colors cursor-pointer"
                             >
                               Track Order
