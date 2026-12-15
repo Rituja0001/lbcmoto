@@ -285,7 +285,11 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                     placeholder="Search products..."
                     value={searchQuery}
                     onFocus={() => setShowSearchDropdown(true)}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e) => {
+                      const val = e.target.value
+                      setSearchQuery(val)
+                      if (val.trim()) setShowSearchDropdown(true)
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && searchResults.length > 0) {
                         handleSelectSearchResult(searchResults[0])
