@@ -8,6 +8,7 @@ import CartPage from "./pages/CartPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import ContactUsPage from "./pages/ContactUsPage";
 import AboutUsPage from "./pages/AboutUsPage";
+import SosButtonTermsPage from "./pages/SosButtonTermsPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsConditionsPage from "./pages/TermsConditionsPage";
 import RefundPolicyPage from "./pages/RefundPolicyPage";
@@ -87,6 +88,7 @@ function parseLocation() {
   if (p.startsWith("/account") || p.startsWith("/profile")) return { page: "account", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
   if (p.startsWith("/about")) return { page: "about", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
   if (p.startsWith("/privacy-policy") || p === "/privacy") return { page: "privacy", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
+  if (p.startsWith("/sos-button-terms")) return { page: "sos-terms", categoryGroup, categorySlug: "", productId: "" };
   if (p.startsWith("/terms-and-conditions") || p === "/terms") return { page: "terms", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
   if (p.startsWith("/refund-policy") || p.startsWith("/shipping-policy") || p.startsWith("/warranty")) {
     return { page: "refund", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
@@ -146,6 +148,8 @@ function AppContent() {
       targetPath = param === "faq" ? "/about/faq" : "/about";
     } else if (page === "privacy") {
       targetPath = "/privacy-policy";
+    } else if (page === "sos-terms") {
+      targetPath = "/sos-button-terms";
     } else if (page === "terms") {
       targetPath = "/terms-and-conditions";
     } else if (page === "refund") {
@@ -233,6 +237,8 @@ function AppContent() {
           onNavigateCategories={(grp) => handleNavigate("categories", grp)}
           onNavigateContact={() => handleNavigate("contact")}
         />
+      ) : currentPage === "sos-terms" ? (
+        <SosButtonTermsPage />
       ) : currentPage === "privacy" ? (
         <PrivacyPolicyPage
           onNavigateHome={() => handleNavigate("home")}

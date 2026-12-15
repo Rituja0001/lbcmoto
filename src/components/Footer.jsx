@@ -63,6 +63,7 @@ const COMPANY_LINKS = [
   { label: 'Shipping & Warranty', hash: '/refund-policy' },
   { label: 'Privacy Policy', hash: '/privacy-policy' },
   { label: 'Terms & Conditions', hash: '/terms-and-conditions' },
+  { label: 'SOS Button Terms', hash: '/sos-button-terms' },
   { label: 'Refund & Shipping Policy', hash: '/refund-policy' },
   { label: 'Contact Us', hash: '/contact' }
 ]
