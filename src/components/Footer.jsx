@@ -68,9 +68,7 @@ const COMPANY_LINKS = [
   { label: 'Contact Us', hash: '/contact' }
 ]
 
-const LEGAL_LINKS = [
-  { label: 'Contact Us', hash: '/contact' }
-]
+const LEGAL_LINKS = []
 
 export default function Footer() {
   const { setIsWishlistOpen } = useWishlist()
