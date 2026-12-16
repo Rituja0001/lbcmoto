@@ -224,6 +224,28 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
               </button>
             </div>
 
+            {/* Slider Navigation Arrows (Enabled in Slider mode) */}
+            {viewMode === 'slider' && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollSlider('left')}
+                  aria-label="Scroll left"
+                  className="w-10 h-10 rounded-xl bg-[#1E1E1E] hover:bg-[#FECD08] hover:text-slate-950 text-white border border-zinc-800 flex items-center justify-center transition-all cursor-pointer shadow-md"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollSlider('right')}
+                  aria-label="Scroll right"
+                  className="w-10 h-10 rounded-xl bg-[#1E1E1E] hover:bg-[#FECD08] hover:text-slate-950 text-white border border-zinc-800 flex items-center justify-center transition-all cursor-pointer shadow-md"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+            )}
+
             {/* View All Products CTA */}
             <button
               type="button"
