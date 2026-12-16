@@ -366,8 +366,9 @@ export default function RideBuilderAndCommunitySection() {
             <div>
               <div className="inline-flex items-center gap-2 mb-2 sm:mb-2.5">
                 <Users className="w-4 h-4 text-[#F59E0B]" />
+                <Sparkles className="w-4 h-4 text-[#F59E0B]" />
                 <span className="font-rajdhani font-black text-xs sm:text-sm tracking-[0.22em] text-[#F59E0B] uppercase">
-                  07 / LBC MOTO COMMUNITY
+                  LBC MOTO COMMUNITY
                 </span>
               </div>
 
@@ -471,18 +472,6 @@ export default function RideBuilderAndCommunitySection() {
                   className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    const el = document.getElementById('featured-products')
-                    if (el) el.scrollIntoView({ behavior: 'smooth' })
-                  }}
-                  className="absolute inset-x-2 bottom-2 py-1.5 px-2 rounded-lg bg-black/85 hover:bg-[#F59E0B] text-white hover:text-black font-rajdhani font-black text-[10px] sm:text-[11px] uppercase tracking-wider border border-white/30 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md group/btn"
-                >
-                  <span>SHOP THIS SETUP</span>
-                  <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
-                </button>
               </div>
             </div>
 
