@@ -224,28 +224,6 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
               </button>
             </div>
 
-            {/* Slider Navigation Arrows (Enabled in Slider mode) */}
-            {viewMode === 'slider' && (
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => scrollSlider('left')}
-                  aria-label="Scroll left"
-                  className="w-10 h-10 rounded-xl bg-[#1E1E1E] hover:bg-[#FECD08] hover:text-slate-950 text-white border border-zinc-800 flex items-center justify-center transition-all cursor-pointer shadow-md"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollSlider('right')}
-                  aria-label="Scroll right"
-                  className="w-10 h-10 rounded-xl bg-[#1E1E1E] hover:bg-[#FECD08] hover:text-slate-950 text-white border border-zinc-800 flex items-center justify-center transition-all cursor-pointer shadow-md"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-            )}
-
             {/* View All Products CTA */}
             <button
               type="button"
@@ -274,7 +252,23 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
           </div>
         ) : (
           /* 2. Interactive Horizontal Slider Carousel */
-          <div className="relative">
+          <div className="relative group/slider">
+            <button
+              type="button"
+              onClick={() => scrollSlider('left')}
+              aria-label="Scroll left"
+              className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FECD08] hover:bg-white text-[#212121] shadow-xl shadow-[#FECD08]/30 border border-black/10 absolute left-1 sm:-left-5 top-1/2 -translate-y-1/2 z-20 cursor-pointer transition-all hover:scale-110 active:scale-95"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollSlider('right')}
+              aria-label="Scroll right"
+              className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FECD08] hover:bg-white text-[#212121] shadow-xl shadow-[#FECD08]/30 border border-black/10 absolute right-1 sm:-right-5 top-1/2 -translate-y-1/2 z-20 cursor-pointer transition-all hover:scale-110 active:scale-95"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
             <div
               ref={sliderRef}
               className="flex gap-3 sm:gap-6 overflow-x-auto scroll-smooth pb-4 no-scrollbar snap-x snap-mandatory"
