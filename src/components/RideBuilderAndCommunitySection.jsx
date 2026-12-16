@@ -48,9 +48,21 @@ export default function RideBuilderAndCommunitySection() {
   const { addToCart } = useCart()
   // Configurator state
   const [selectedStyle, setSelectedStyle] = useState('mountains')
+  const [selectedBike, setSelectedBike] = useState('Adventure / ADV')
   const [builderStep, setBuilderStep] = useState(1)
   const [catalogProducts, setCatalogProducts] = useState([])
   const [kitAdded, setKitAdded] = useState(false)
+  const [highlightKit, setHighlightKit] = useState(false)
+
+  useEffect(() => {
+    if (builderStep === 3) {
+      setHighlightKit(true)
+      const el = document.getElementById('recommended-kit-box')
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      const t = setTimeout(() => setHighlightKit(false), 1800)
+      return () => clearTimeout(t)
+    }
+  }, [builderStep])
 
   useEffect(() => {
     if (builderStep === 3 && catalogProducts.length === 0) {
@@ -74,7 +86,10 @@ export default function RideBuilderAndCommunitySection() {
       'Naked / Street': ['mount', 'intercom', 'charger'],
       SuperSport: ['mount', 'intercom', 'asmax'],
     }
-    const kws = kwMap[selectedStyle] || ['navigation', 'intercom', 'light']
+    const kws = [
+      ...(kwMap[selectedStyle] || ['navigation', 'intercom']),
+      ...(kwMap[selectedBike] || ['light', 'mount']),
+    ]
     const hits = catalogProducts.filter((p) => {
       const hay = `${p.title || ''} ${p.category || ''}`.toLowerCase()
       return kws.some((k) => hay.includes(k))
@@ -204,26 +219,38 @@ export default function RideBuilderAndCommunitySection() {
 
               {/* STEP 2: Bike Category */}
               {builderStep === 2 && (
-                <div className="grid grid-cols-4 gap-2 sm:gap-3 mb-6">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-6">
                   {['Adventure / ADV', 'Cruiser / Tourer', 'Naked / Street', 'SuperSport'].map(
-                    (bike, i) => (
-                      <button
-                        key={bike}
-                        type="button"
-                        onClick={() => setSelectedStyle(bike)}
-                        className="flex flex-col items-center justify-center py-5 px-2 rounded-xl bg-[#181B21] hover:bg-[#1E2229] border border-white/5 hover:border-[#F59E0B] text-zinc-300 hover:text-white transition-all cursor-pointer text-center"
-                      >
-                        <Mountain className="w-6 h-6 mb-2 text-[#F59E0B]" />
-                        <span className="font-sora text-xs font-semibold">{bike}</span>
-                      </button>
-                    )
+                    (bike) => {
+                      const isSel = selectedBike === bike
+                      return (
+                        <button
+                          key={bike}
+                          type="button"
+                          onClick={() => setSelectedBike(bike)}
+                          className={`flex flex-col items-center justify-center py-5 px-2 rounded-xl border transition-all cursor-pointer text-center ${
+                            isSel
+                              ? 'bg-[#F59E0B]/15 border-[#F59E0B] text-white shadow-[0_0_16px_rgba(245,158,11,0.25)]'
+                              : 'bg-[#181B21] hover:bg-[#1E2229] border-white/10 hover:border-[#F59E0B]/60 text-zinc-300 hover:text-white'
+                          }`}
+                        >
+                          <Mountain className="w-6 h-6 mb-2 text-[#F59E0B]" />
+                          <span className="font-sora text-xs font-semibold">{bike}</span>
+                        </button>
+                      )
+                    }
                   )}
                 </div>
               )}
 
               {/* STEP 3: Recommended Kit */}
               {builderStep === 3 && (
-                <div className="space-y-3 mb-6">
+                <div
+                  id="recommended-kit-box"
+                  className={`space-y-3 mb-6 rounded-2xl transition-all duration-500 ${
+                    highlightKit ? 'ring-2 ring-[#F59E0B] shadow-[0_0_24px_rgba(245,158,11,0.3)] p-1' : ''
+                  }`}
+                >
                   <div className="flex items-center justify-between gap-3 bg-white/5 border border-[#F59E0B]/30 rounded-xl p-3.5">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-[#F59E0B] text-slate-950 flex items-center justify-center shrink-0">
@@ -231,7 +258,7 @@ export default function RideBuilderAndCommunitySection() {
                       </div>
                       <div>
                         <div className="font-rajdhani font-black text-xs uppercase text-[#F59E0B] tracking-wider">
-                          Recommended Kit ({selectedStyle})
+                          Recommended Kit ({selectedStyle} • {selectedBike})
                         </div>
                         <div className="font-sora text-[11px] text-zinc-300">
                           {matchedKit.length > 0 ? `${matchedKit.length} gear items matched for your ride` : 'Loading live gear...'}
