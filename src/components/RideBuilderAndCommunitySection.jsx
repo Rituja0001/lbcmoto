@@ -99,9 +99,13 @@ export default function RideBuilderAndCommunitySection() {
   const [activeStoryIndex, setActiveStoryIndex] = useState(0)
 
   const handleNextStep = () => {
+    const prevY = window.scrollY
     if (builderStep === 1) setBuilderStep(2)
     else if (builderStep === 2) setBuilderStep(3)
-    else setBuilderStep(1)
+    else {
+      setBuilderStep(1)
+      requestAnimationFrame(() => window.scrollTo({ top: prevY, behavior: 'instant' }))
+    }
   }
 
   const prevStory = () => {
@@ -266,7 +270,10 @@ export default function RideBuilderAndCommunitySection() {
                     {matchedKit.length > 0 && (
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={(e) => {
+                          e.preventDefault()
+                          e.stopPropagation()
+                          const prevY = window.scrollY
                           matchedKit.forEach((p) =>
                             addToCart(
                               { id: p.slug, dbId: p.id, name: p.title, price: Number(p.price || 0), image: resolveMediaUrl(p.image) },
@@ -275,6 +282,7 @@ export default function RideBuilderAndCommunitySection() {
                             )
                           )
                           setKitAdded(true)
+                          requestAnimationFrame(() => window.scrollTo({ top: prevY, behavior: 'instant' }))
                           setTimeout(() => setKitAdded(false), 2500)
                         }}
                         className="px-3.5 py-2 rounded-lg bg-[#F59E0B] text-black font-rajdhani font-black text-[11px] uppercase tracking-wider cursor-pointer shrink-0"
