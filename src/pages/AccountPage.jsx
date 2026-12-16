@@ -37,7 +37,25 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
 
-  const [activeTab, setActiveTab] = useState("dashboard");
+  const [activeTab, setActiveTab] = useState(() => {
+    if (typeof window !== "undefined") {
+      const p = window.location.pathname.toLowerCase();
+      if (p.includes("/account/orders")) return "orders";
+      if (p.includes("/account/address")) return "address";
+      if (p.includes("/account/profile")) return "profile";
+    }
+    return "dashboard";
+  });
+
+  const handleTabChange = (tabId) => {
+    setActiveTab(tabId);
+    if (typeof window !== "undefined") {
+      const nextPath = tabId === "dashboard" ? "/account" : `/account/${tabId}`;
+      if (window.location.pathname !== nextPath) {
+        window.history.pushState({}, "", nextPath);
+      }
+    }
+  };
   const [savedAddresses, setSavedAddresses] = useState([]);
   const [newAddressForm, setNewAddressForm] = useState({ label: "Home", address: "", city: "", state: "", pincode: "", phone: "" });
   const [showNewAddressForm, setShowNewAddressForm] = useState(false);
@@ -284,7 +302,7 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                   <button
                     key={t.id}
                     type="button"
-                    onClick={() => setActiveTab(t.id)}
+                    onClick={() => handleTabChange(t.id)}
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-rajdhani font-bold text-sm uppercase tracking-wider transition-colors cursor-pointer ${
                       activeTab === t.id
                         ? "bg-[#FECD08] text-slate-950 font-black"
@@ -324,12 +342,18 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
             {activeTab === "dashboard" && (
               <div className="space-y-6">
                 <h2 className="font-rajdhani font-black text-2xl uppercase text-white">
-                  Base Operations
+                  Account Overview
                 </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                   <div className="p-5 rounded-xl bg-black/40 border border-white/10">
                     <div className="text-xs text-zinc-400 uppercase font-rajdhani font-bold">Total Orders</div>
                     <div className="text-3xl font-rajdhani font-black text-[#FECD08] mt-1">{orders.length}</div>
+                  </div>
+                  <div className="p-5 rounded-xl bg-black/40 border border-white/10">
+                    <div className="text-xs text-zinc-400 uppercase font-rajdhani font-bold">Total Spent</div>
+                    <div className="text-3xl font-rajdhani font-black text-white mt-1">
+                      ₹{orders.reduce((s, o) => s + Number(o.total_price || o.total_amount || 0), 0).toLocaleString()}
+                    </div>
                   </div>
                   <div className="p-5 rounded-xl bg-black/40 border border-white/10">
                     <div className="text-xs text-zinc-400 uppercase font-rajdhani font-bold">Saved Wishlist</div>
@@ -340,6 +364,53 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                     <div className="text-xl font-rajdhani font-black text-white mt-2 truncate">
                       {user.city || "Not set"}
                     </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="p-5 rounded-xl bg-black/40 border border-white/10 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-rajdhani font-black uppercase text-[#FECD08]">Profile &amp; Address</span>
+                      <button
+                        type="button"
+                        onClick={() => handleTabChange("address")}
+                        className="text-[11px] font-bold text-zinc-400 hover:text-white underline cursor-pointer"
+                      >
+                        Manage
+                      </button>
+                    </div>
+                    <p className="text-sm font-bold text-white">
+                      {`${user.first_name || ""} ${user.last_name || ""}`.trim() || user.email}
+                    </p>
+                    <p className="text-xs text-zinc-400">
+                      {[user.address, user.city, user.state, user.pincode].filter(Boolean).join(", ") || "No delivery address saved yet."}
+                    </p>
+                    {user.phone && <p className="text-xs text-zinc-500">{user.phone}</p>}
+                  </div>
+
+                  <div className="p-5 rounded-xl bg-black/40 border border-white/10 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-rajdhani font-black uppercase text-[#FECD08]">Latest Order</span>
+                      <button
+                        type="button"
+                        onClick={() => handleTabChange("orders")}
+                        className="text-[11px] font-bold text-zinc-400 hover:text-white underline cursor-pointer"
+                      >
+                        View All
+                      </button>
+                    </div>
+                    {orders.length > 0 ? (
+                      <>
+                        <p className="text-sm font-bold text-white">
+                          Order #{orders[0].order_number || orders[0].id} — <span className="text-[#FECD08]">{orders[0].status || "Processing"}</span>
+                        </p>
+                        <p className="text-xs text-zinc-400">
+                          ₹{Number(orders[0].total_price || orders[0].total_amount || 0).toLocaleString()} • {orders[0].items?.length || 0} item(s)
+                        </p>
+                      </>
+                    ) : (
+                      <p className="text-xs text-zinc-400">You haven&apos;t placed any orders yet.</p>
+                    )}
                   </div>
                 </div>
               </div>

@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { navigateToPath } from '../utils/navigate'
+import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
+import { useCart } from '../context/CartContext'
 import {
   Building2,
   Milestone,
@@ -43,9 +45,42 @@ const STORIES = [
 ]
 
 export default function RideBuilderAndCommunitySection() {
+  const { addToCart } = useCart()
   // Configurator state
   const [selectedStyle, setSelectedStyle] = useState('mountains')
   const [builderStep, setBuilderStep] = useState(1)
+  const [catalogProducts, setCatalogProducts] = useState([])
+  const [kitAdded, setKitAdded] = useState(false)
+
+  useEffect(() => {
+    if (builderStep === 3 && catalogProducts.length === 0) {
+      fetch(`${API_BASE_URL}/api/products/`)
+        .then((r) => (r.ok ? r.json() : []))
+        .then((data) => setCatalogProducts(Array.isArray(data) ? data : []))
+        .catch(() => {})
+    }
+  }, [builderStep, catalogProducts.length])
+
+  const matchedKit = (() => {
+    if (!catalogProducts.length) return []
+    const kwMap = {
+      city: ['intercom', 'mount', 'charger', 'asmax'],
+      highway: ['carpuride', 'navigation', 'radar', 'intercom'],
+      mountains: ['navigation', 'guard', 'aoocci', 'light'],
+      offroad: ['guard', 'aoocci', 'mount', 'bag'],
+      night: ['light', 'fog', 'aux'],
+      'Adventure / ADV': ['navigation', 'guard', 'light', 'aoocci'],
+      'Cruiser / Tourer': ['carpuride', 'intercom', 'bag'],
+      'Naked / Street': ['mount', 'intercom', 'charger'],
+      SuperSport: ['mount', 'intercom', 'asmax'],
+    }
+    const kws = kwMap[selectedStyle] || ['navigation', 'intercom', 'light']
+    const hits = catalogProducts.filter((p) => {
+      const hay = `${p.title || ''} ${p.category || ''}`.toLowerCase()
+      return kws.some((k) => hay.includes(k))
+    })
+    return (hits.length > 0 ? hits : catalogProducts).slice(0, 3)
+  })()
 
   // Stories Carousel state
   const [activeStoryIndex, setActiveStoryIndex] = useState(0)
@@ -188,18 +223,65 @@ export default function RideBuilderAndCommunitySection() {
 
               {/* STEP 3: Recommended Kit */}
               {builderStep === 3 && (
-                <div className="flex items-center gap-4 bg-white/5 border border-[#F59E0B]/30 rounded-xl p-4 mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-[#F59E0B] text-slate-950 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-6 h-6 fill-slate-950" />
-                  </div>
-                  <div className="flex-grow">
-                    <div className="font-rajdhani font-black text-sm uppercase text-[#F59E0B] tracking-wider">
-                      Optimal Kit Matched
+                <div className="space-y-3 mb-6">
+                  <div className="flex items-center justify-between gap-3 bg-white/5 border border-[#F59E0B]/30 rounded-xl p-3.5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-[#F59E0B] text-slate-950 flex items-center justify-center shrink-0">
+                        <Sparkles className="w-5 h-5 fill-slate-950" />
+                      </div>
+                      <div>
+                        <div className="font-rajdhani font-black text-xs uppercase text-[#F59E0B] tracking-wider">
+                          Recommended Kit ({selectedStyle})
+                        </div>
+                        <div className="font-sora text-[11px] text-zinc-300">
+                          {matchedKit.length > 0 ? `${matchedKit.length} gear items matched for your ride` : 'Loading live gear...'}
+                        </div>
+                      </div>
                     </div>
-                    <div className="font-sora text-xs sm:text-sm text-zinc-200 mt-0.5">
-                      Recommended: <strong>LBC BM6 6&quot; Cockpit HUD</strong> + <strong>Aux Fog Lights Pro</strong> + <strong>Cardo Mesh Intercom</strong>.
-                    </div>
+                    {matchedKit.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          matchedKit.forEach((p) =>
+                            addToCart(
+                              { id: p.slug, dbId: p.id, name: p.title, price: Number(p.price || 0), image: resolveMediaUrl(p.image) },
+                              1,
+                              'Standard'
+                            )
+                          )
+                          setKitAdded(true)
+                          setTimeout(() => setKitAdded(false), 2500)
+                        }}
+                        className="px-3.5 py-2 rounded-lg bg-[#F59E0B] text-black font-rajdhani font-black text-[11px] uppercase tracking-wider cursor-pointer shrink-0"
+                      >
+                        {kitAdded ? 'Added!' : 'Add Kit'}
+                      </button>
+                    )}
                   </div>
+                  {matchedKit.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      {matchedKit.map((p) => (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => navigateToPath(`/product/${p.slug}`)}
+                          className="flex items-center gap-2.5 p-2 rounded-xl bg-[#181B21] hover:bg-[#1E2229] border border-white/10 hover:border-[#F59E0B] text-left cursor-pointer transition-colors"
+                        >
+                          <img
+                            src={resolveMediaUrl(p.image)}
+                            alt={p.title}
+                            className="w-10 h-10 rounded-lg object-cover shrink-0 bg-black/40"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="text-[11px] font-bold text-white truncate">{p.title}</div>
+                            <div className="text-[11px] font-rajdhani font-black text-[#FECD08]">
+                              ₹{Number(p.price || 0).toLocaleString()}
+                            </div>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
 

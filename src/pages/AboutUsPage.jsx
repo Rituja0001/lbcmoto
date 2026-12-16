@@ -524,7 +524,7 @@ export default function AboutUsPage({
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
-              onClick={() => onNavigateCategories && onNavigateCategories('Navigation')}
+              onClick={() => onNavigateCategories && onNavigateCategories('Navigation & Cockpit')}
               className="py-4 px-8 rounded-xl bg-[#FECD08] hover:bg-white text-slate-950 font-rajdhani font-black text-sm uppercase tracking-wider flex items-center gap-2 transition-all duration-200 cursor-pointer shadow-xl shadow-[#FECD08]/20 hover:scale-105"
             >
               <span>EXPLORE NAVIGATION CATALOG</span>
