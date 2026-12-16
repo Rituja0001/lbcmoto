@@ -366,7 +366,6 @@ export default function RideBuilderAndCommunitySection() {
             <div>
               <div className="inline-flex items-center gap-2 mb-2 sm:mb-2.5">
                 <Users className="w-4 h-4 text-[#F59E0B]" />
-                <Sparkles className="w-4 h-4 text-[#F59E0B]" />
                 <span className="font-rajdhani font-black text-xs sm:text-sm tracking-[0.22em] text-[#F59E0B] uppercase">
                   LBC MOTO COMMUNITY
                 </span>
