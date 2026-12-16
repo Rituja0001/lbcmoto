@@ -20,7 +20,7 @@ export default function CategoryStorySection({ onNavigateCategories, onNavigateC
       desc: 'Ultra-wideband rider group chat, ENC noise cancellation & high-velocity voice link.',
       icon: Radio,
       href: '#categories/asmax-intercoms-chin-mounts',
-      image: '/images/INTERCOMS.webp',
+      image: '/images/mesh-intercoms&audio.jpg',
       badge: 'PRIORITY 02'
     },
     {
