@@ -55,23 +55,21 @@ export default function RideBuilderAndCommunitySection() {
   const [highlightKit, setHighlightKit] = useState(false)
 
   useEffect(() => {
+    fetch(`${API_BASE_URL}/api/products/`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((data) => setCatalogProducts(Array.isArray(data) ? data : []))
+      .catch(() => {})
+  }, [])
+
+  useEffect(() => {
     if (builderStep === 3) {
       setHighlightKit(true)
       const el = document.getElementById('recommended-kit-box')
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
       const t = setTimeout(() => setHighlightKit(false), 1800)
       return () => clearTimeout(t)
     }
   }, [builderStep])
-
-  useEffect(() => {
-    if (builderStep === 3 && catalogProducts.length === 0) {
-      fetch(`${API_BASE_URL}/api/products/`)
-        .then((r) => (r.ok ? r.json() : []))
-        .then((data) => setCatalogProducts(Array.isArray(data) ? data : []))
-        .catch(() => {})
-    }
-  }, [builderStep, catalogProducts.length])
 
   const matchedKit = (() => {
     if (!catalogProducts.length) return []
@@ -291,7 +289,11 @@ export default function RideBuilderAndCommunitySection() {
                         <button
                           key={p.id}
                           type="button"
-                          onClick={() => navigateToPath(`/product/${p.slug}`)}
+                          onClick={(e) => {
+                            e.preventDefault()
+                            e.stopPropagation()
+                            if (p.slug) navigateToPath(`/product/${p.slug}`)
+                          }}
                           className="flex items-center gap-2.5 p-2 rounded-xl bg-[#181B21] hover:bg-[#1E2229] border border-white/10 hover:border-[#F59E0B] text-left cursor-pointer transition-colors"
                         >
                           <img
