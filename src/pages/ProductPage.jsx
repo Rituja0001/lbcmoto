@@ -653,9 +653,9 @@ export default function ProductPage({
                           setNotifyStatus('Saved! We will notify you when restocked.')
                         }
                       }}
-                      className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-2.5"
+                      className="p-4 rounded-2xl bg-zinc-800/90 border border-white/60 shadow-lg space-y-2.5"
                     >
-                      <div className="text-xs font-rajdhani font-black uppercase tracking-wider text-rose-400">
+                      <div className="text-xs font-rajdhani font-black uppercase tracking-wider text-white">
                         Currently Out of Stock — Notify Me When Available
                       </div>
                       <div className="flex gap-2">
