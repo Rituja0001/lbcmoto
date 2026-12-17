@@ -361,18 +361,16 @@ function NewsletterBlock() {
       <button
         type="button"
         onClick={() => navigateToPath('/sos-button-terms')}
-        className="mt-4 w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-red-600/15 hover:bg-red-600/25 border border-red-500/40 transition-all cursor-pointer group"
+        className="mt-4 inline-flex items-center gap-3 p-1.5 pr-4 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 hover:border-[#FECD08]/60 transition-all cursor-pointer group"
       >
-        <div className="flex items-center gap-2.5">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
-          </span>
-          <span className="font-rajdhani font-black text-xs uppercase tracking-wider text-red-400 group-hover:text-red-300">
-            SOS Button App Terms
-          </span>
-        </div>
-        <ArrowRight className="w-3.5 h-3.5 text-red-400 group-hover:translate-x-0.5 transition-transform" />
+        <span className="relative w-8 h-8 rounded-full bg-[#FECD08] text-black flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(254,205,8,0.45)]">
+          <Phone className="w-4 h-4 fill-black" />
+        </span>
+        <span className="w-px h-4 bg-white/20" />
+        <span className="font-sora font-semibold text-xs text-white group-hover:text-[#FECD08] transition-colors">
+          SOS Button App Terms
+        </span>
+        <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#FECD08] group-hover:translate-x-0.5 transition-all" />
       </button>
     </div>
   )
