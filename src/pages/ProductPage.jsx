@@ -617,10 +617,10 @@ export default function ProductPage({
                   const rawStock = selectedVar?.stock_quantity ?? product.stock_quantity ?? product.stock ?? 0
                   const liveStock = Number(rawStock) || 0
                   if (liveStock <= 0) {
-                    return <span className="text-xs font-sora font-bold text-rose-400">Out of Stock</span>
+                    return <span className="text-xs font-sora font-bold text-rose-500">Out of Stock</span>
                   }
                   if (liveStock <= 5) {
-                    return <span className="text-xs font-sora font-bold text-[#FECD08]">Only {liveStock} left!</span>
+                    return <span className="text-xs font-sora font-bold text-rose-500">Only {liveStock} left!</span>
                   }
                   return <span className="text-xs font-sora text-zinc-400">In Stock ({liveStock} available)</span>
                 })()}
