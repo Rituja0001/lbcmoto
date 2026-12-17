@@ -63,7 +63,6 @@ const COMPANY_LINKS = [
   { label: 'Shipping & Warranty', hash: '/refund-policy' },
   { label: 'Privacy Policy', hash: '/privacy-policy' },
   { label: 'Terms & Conditions', hash: '/terms-and-conditions' },
-  { label: 'SOS Button Terms', hash: '/sos-button-terms' },
   { label: 'Refund & Shipping Policy', hash: '/refund-policy' },
   { label: 'Contact Us', hash: '/contact' }
 ]
@@ -358,6 +357,23 @@ function NewsletterBlock() {
       {status && (
         <p className="text-[11px] font-sora text-[#FECD08] mt-2">{status}</p>
       )}
+
+      <button
+        type="button"
+        onClick={() => navigateToPath('/sos-button-terms')}
+        className="mt-4 w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-red-600/15 hover:bg-red-600/25 border border-red-500/40 transition-all cursor-pointer group"
+      >
+        <div className="flex items-center gap-2.5">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
+          </span>
+          <span className="font-rajdhani font-black text-xs uppercase tracking-wider text-red-400 group-hover:text-red-300">
+            SOS Button App Terms
+          </span>
+        </div>
+        <ArrowRight className="w-3.5 h-3.5 text-red-400 group-hover:translate-x-0.5 transition-transform" />
+      </button>
     </div>
   )
 }

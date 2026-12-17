@@ -29,7 +29,65 @@ export function CartProvider({ children }) {
     }
   }, [cartItems])
 
+  const triggerFlyToCart = (imgSrc) => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return
+    const cartTarget = document.querySelector('header a[href="/cart"], header button[aria-label*="cart" i], header [data-cart-icon]')
+    if (!cartTarget) return
+    const targetRect = cartTarget.getBoundingClientRect()
+    const startX = window.__lbcLastClickX || window.innerWidth / 2
+    const startY = window.__lbcLastClickY || window.innerHeight / 2
+
+    const flyer = document.createElement('div')
+    flyer.style.cssText = `
+      position: fixed;
+      left: ${startX - 24}px;
+      top: ${startY - 24}px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #FECD08;
+      border: 2px solid #fff;
+      box-shadow: 0 10px 25px rgba(254, 205, 8, 0.6);
+      z-index: 99999;
+      pointer-events: none;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    `
+    if (imgSrc) {
+      const img = document.createElement('img')
+      img.src = imgSrc
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;'
+      flyer.appendChild(img)
+    }
+    document.body.appendChild(flyer)
+
+    const dx = targetRect.left + targetRect.width / 2 - startX
+    const dy = targetRect.top + targetRect.height / 2 - startY
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.25)`
+        flyer.style.opacity = '0.2'
+      })
+    })
+    setTimeout(() => {
+      flyer.remove()
+    }, 700)
+  }
+
+  useEffect(() => {
+    const onPointerDown = (e) => {
+      window.__lbcLastClickX = e.clientX
+      window.__lbcLastClickY = e.clientY
+    }
+    window.addEventListener('pointerdown', onPointerDown, true)
+    return () => window.removeEventListener('pointerdown', onPointerDown, true)
+  }, [])
+
   const addToCart = (product, quantity = 1, variant = '') => {
+    triggerFlyToCart(product.image || (product.images && product.images[0]?.url))
     setCartItems((prev) => {
       const existingIdx = prev.findIndex(
         (item) => item.id === product.id && item.variant === (variant || item.variant || 'Standard')

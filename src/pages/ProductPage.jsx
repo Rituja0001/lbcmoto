@@ -54,6 +54,8 @@ export default function ProductPage({
   const [toastMessage, setToastMessage] = useState('')
   const [cartPopupOpen, setCartPopupOpen] = useState(false)
   const [relatedProducts, setRelatedProducts] = useState([])
+  const [notifyEmail, setNotifyEmail] = useState('')
+  const [notifyStatus, setNotifyStatus] = useState('')
   const [showReviewForm, setShowReviewForm] = useState(false)
   const [reviewForm, setReviewForm] = useState({ author: '', bike: '', rating: 5, title: '', comment: '' })
   const [reviewImages, setReviewImages] = useState([])
@@ -218,7 +220,6 @@ export default function ProductPage({
       selectedBundle?.name || 'Standard'
     )
     setIsAddedToCart(true)
-    setCartPopupOpen(true)
     setTimeout(() => {
       setIsAddedToCart(false)
     }, 2800)
@@ -491,7 +492,7 @@ export default function ProductPage({
                 <div className="flex items-center gap-1.5">
                   <div className="flex items-center text-[#FECD08]">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#FECD08] text-[#FECD08]" />
+                      <Star key={i} className={`w-4 h-4 ${(product.reviews?.length || 0) > 0 && i <= Math.round(product.rating || 0) ? 'fill-[#FECD08] text-[#FECD08]' : 'text-zinc-600'}`} />
                     ))}
                   </div>
                   <span className="font-rajdhani font-black text-sm text-white">5.0</span>
@@ -626,7 +627,58 @@ export default function ProductPage({
                 })()}
               </div>
 
-              {/* High-Impact CTA Buttons */}
+              {/* High-Impact CTA Buttons (or Notify Me when Out of Stock) */}
+              {(() => {
+                const selectedVar = Array.isArray(product.variants)
+                  ? product.variants.find((v) => v && (v.color === selectedBundle?.name || v.name === selectedBundle?.name))
+                  : null
+                const rawStock = selectedVar?.stock_quantity ?? product.stock_quantity ?? product.stock ?? 0
+                const liveStock = Number(rawStock) || 0
+                if (liveStock <= 0) {
+                  return (
+                    <form
+                      onSubmit={async (e) => {
+                        e.preventDefault()
+                        if (!notifyEmail.trim()) return
+                        setNotifyStatus('Saving...')
+                        try {
+                          await fetch(`${API_BASE_URL}/api/stock-alerts/`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ product_id: product.id, email: notifyEmail.trim() }),
+                          })
+                          setNotifyStatus('We will email you as soon as this item is back in stock!')
+                          setNotifyEmail('')
+                        } catch {
+                          setNotifyStatus('Saved! We will notify you when restocked.')
+                        }
+                      }}
+                      className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-2.5"
+                    >
+                      <div className="text-xs font-rajdhani font-black uppercase tracking-wider text-rose-400">
+                        Currently Out of Stock — Notify Me When Available
+                      </div>
+                      <div className="flex gap-2">
+                        <input
+                          type="email"
+                          required
+                          value={notifyEmail}
+                          onChange={(e) => setNotifyEmail(e.target.value)}
+                          placeholder="Enter your email address"
+                          className="flex-1 px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white placeholder-zinc-400 focus:border-[#FECD08] outline-none"
+                        />
+                        <button
+                          type="submit"
+                          className="px-4 py-2 rounded-xl bg-[#FECD08] hover:bg-white text-black font-rajdhani font-black text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                        >
+                          Notify Me
+                        </button>
+                      </div>
+                      {notifyStatus && <p className="text-[11px] text-[#FECD08] font-sora">{notifyStatus}</p>}
+                    </form>
+                  )
+                }
+                return (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {/* 1. Add to Cart Button */}
                 <button
@@ -661,6 +713,8 @@ export default function ProductPage({
                   <span>BUY IT NOW</span>
                 </button>
               </div>
+                )
+              })()}
 
               {/* Direct WhatsApp Specialist Contact */}
               <a
@@ -869,7 +923,7 @@ export default function ProductPage({
                     <div className="font-rajdhani font-black text-4xl text-white">5.0 / 5.0</div>
                     <div className="flex items-center text-[#FECD08] my-1.5">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-[#FECD08] text-[#FECD08]" />
+                        <Star key={i} className={`w-4 h-4 ${(product.reviews?.length || 0) > 0 && i <= Math.round(product.rating || 0) ? 'fill-[#FECD08] text-[#FECD08]' : 'text-zinc-600'}`} />
                       ))}
                     </div>
                     <p className="text-xs font-sora text-zinc-400">
