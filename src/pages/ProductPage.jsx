@@ -619,7 +619,7 @@ export default function ProductPage({
                   if (liveStock <= 0) {
                     return <span className="text-xs font-sora font-bold text-rose-500">Out of Stock</span>
                   }
-                  if (liveStock <= 5) {
+                  if (liveStock <= 9) {
                     return <span className="text-xs font-sora font-bold text-rose-500">Only {liveStock} left!</span>
                   }
                   return <span className="text-xs font-sora text-zinc-400">In Stock ({liveStock} available)</span>
