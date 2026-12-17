@@ -162,6 +162,8 @@ export function mapBackendProductToDetail(p) {
     rating: Number(p.rating || 5),
     reviewsCount: p.reviews_count || 0,
     inStock: Number(p.stock_quantity ?? 10) > 0,
+    stock_quantity: Number(p.stock_quantity ?? 0),
+    variants: Array.isArray(p.variants) ? p.variants : [],
     dispatchTime: "Ready to Dispatch within 24 Hours",
     images: gallery,
     techChips: Array.isArray(p.tech_chips) && p.tech_chips.length > 0 ? p.tech_chips : null,
