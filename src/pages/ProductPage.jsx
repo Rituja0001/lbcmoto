@@ -32,6 +32,8 @@ import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
 import { navigateToPath } from '../utils/navigate'
+import { getApplicableCoupon, useCouponOffers } from '../hooks/useCouponOffers'
+import CouponOfferBadge from '../components/CouponOfferBadge'
 
 export default function ProductPage({
   productId = 'carpuride-w702bs',
@@ -41,6 +43,7 @@ export default function ProductPage({
   onSelectProduct
 }) {
   const { addToCart } = useCart()
+  const coupons = useCouponOffers()
   const { isWishlisted, toggleWishlist, setIsWishlistOpen } = useWishlist()
   const fallbackProduct = PRODUCTS_DATA[productId] || null
   const [product, setProduct] = useState(null)
@@ -56,6 +59,7 @@ export default function ProductPage({
   const [relatedProducts, setRelatedProducts] = useState([])
   const [notifyEmail, setNotifyEmail] = useState('')
   const [notifyStatus, setNotifyStatus] = useState('')
+  const [activeOffer, setActiveOffer] = useState(null)
   const [showReviewForm, setShowReviewForm] = useState(false)
   const [reviewForm, setReviewForm] = useState({ author: '', bike: '', rating: 5, title: '', comment: '' })
   const [reviewImages, setReviewImages] = useState([])
@@ -122,6 +126,28 @@ export default function ProductPage({
       })
       .catch(() => {})
   }, [productId])
+
+  useEffect(() => {
+    if (!product) return
+    fetch(`${API_BASE_URL}/api/coupons/`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((coupons) => {
+        if (!Array.isArray(coupons)) return
+        const now = Date.now()
+        const match = coupons.find((c) => {
+          if (c.is_active === false) return false
+          if (c.valid_from && new Date(c.valid_from).getTime() > now) return false
+          if (c.valid_to && new Date(c.valid_to).getTime() < now) return false
+          const scope = c.applies_to || 'all'
+          if (scope === 'all') return true
+          if (scope === 'products' && Array.isArray(c.products)) return c.products.map(String).includes(String(product.id))
+          if (scope === 'categories' && Array.isArray(c.categories)) return c.categories.some((cat) => String(cat).toLowerCase() === String(product.category || '').toLowerCase())
+          return false
+        })
+        setActiveOffer(match || null)
+      })
+      .catch(() => {})
+  }, [product])
 
   useEffect(() => {
     let active = true
@@ -201,6 +227,8 @@ export default function ProductPage({
       </div>
     )
   }
+
+  const productCoupon = getApplicableCoupon(coupons, product)
 
   // Calculate pricing based on bundle
   const selectedBundle = product.bundles?.find((b) => b.id === selectedBundleId)
@@ -486,6 +514,7 @@ export default function ProductPage({
               <p className="font-sora text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">
                 {product.tagline}
               </p>
+              {productCoupon && <div className="mt-3 max-w-xl"><CouponOfferBadge coupon={productCoupon} /></div>}
 
               {/* Rating, Reviews & Authenticity Badge */}
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-3 pt-3 border-t border-white/10">
