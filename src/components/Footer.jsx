@@ -6,7 +6,8 @@ import {
   RotateCcw,
   CreditCard,
   ArrowRight,
-  Globe
+  Globe,
+  Phone
 } from 'lucide-react'
 import { API_BASE_URL } from '../utils/api'
 import { useWishlist } from '../context/WishlistContext'
