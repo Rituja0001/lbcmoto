@@ -610,9 +610,20 @@ export default function ProductPage({
                     +
                   </button>
                 </div>
-                <span className="text-xs font-sora text-zinc-400 hidden sm:inline">
-                  (Stock available: 18 units in warehouse)
-                </span>
+                {(() => {
+                  const selectedVar = Array.isArray(product.variants)
+                    ? product.variants.find((v) => v && (v.color === selectedBundle?.name || v.name === selectedBundle?.name))
+                    : null
+                  const rawStock = selectedVar?.stock_quantity ?? product.stock_quantity ?? product.stock ?? 0
+                  const liveStock = Number(rawStock) || 0
+                  if (liveStock <= 0) {
+                    return <span className="text-xs font-sora font-bold text-rose-400">Out of Stock</span>
+                  }
+                  if (liveStock <= 5) {
+                    return <span className="text-xs font-sora font-bold text-[#FECD08]">Only {liveStock} left!</span>
+                  }
+                  return <span className="text-xs font-sora text-zinc-400">In Stock ({liveStock} available)</span>
+                })()}
               </div>
 
               {/* High-Impact CTA Buttons */}
