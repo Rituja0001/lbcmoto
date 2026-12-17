@@ -13,6 +13,8 @@ import {
 } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
+import { getApplicableCoupon, useCouponOffers } from '../hooks/useCouponOffers'
+import CouponOfferBadge from './CouponOfferBadge'
 
 const FEATURED_PRODUCTS = [
   {
@@ -113,6 +115,7 @@ const FEATURED_PRODUCTS = [
 ]
 
 export default function FeaturedProductsSection({ onSelectProduct, onNavigateCategories }) {
+  const coupons = useCouponOffers()
   const [featuredProducts, setFeaturedProducts] = useState([])
   const [viewMode, setViewMode] = useState('grid') // 'grid' (2 rows) or 'slider'
   const [addedItems, setAddedItems] = useState({})
@@ -129,6 +132,8 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
           dbId: p.id,
           name: p.title,
           category: p.category || 'Accessories',
+          collections: Array.isArray(p.collections) ? p.collections : [],
+          variants: Array.isArray(p.variants) ? p.variants : [],
           price: Number(p.price || 0),
           originalPrice: p.old_price ? Number(p.old_price) : Math.round(Number(p.price || 0) * 1.15),
           rating: Number(p.rating || 5),
@@ -247,6 +252,7 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
                 isAdded={!!addedItems[product.id]}
                 onAddToCart={handleAddToCart}
                 onSelectProduct={onSelectProduct}
+                coupon={getApplicableCoupon(coupons, product)}
               />
             ))}
           </div>
@@ -284,6 +290,7 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
                     isAdded={!!addedItems[product.id]}
                     onAddToCart={handleAddToCart}
                     onSelectProduct={onSelectProduct}
+                    coupon={getApplicableCoupon(coupons, product)}
                   />
                 </div>
               ))}
@@ -295,7 +302,7 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
   )
 }
 
-function ProductCard({ product, isAdded, onAddToCart, onSelectProduct }) {
+function ProductCard({ product, isAdded, onAddToCart, onSelectProduct, coupon }) {
   const { isWishlisted, toggleWishlist } = useWishlist()
   const wishlisted = isWishlisted(product.id)
 
@@ -346,6 +353,7 @@ function ProductCard({ product, isAdded, onAddToCart, onSelectProduct }) {
       {/* Product Information */}
       <div className="flex flex-col flex-grow justify-between">
         <div>
+          {coupon && <div className="mb-2"><CouponOfferBadge coupon={coupon} compact /></div>}
           <h3 className="font-rajdhani font-bold text-xs sm:text-base md:text-lg text-white group-hover:text-[#FECD08] transition-colors line-clamp-2 leading-snug min-h-[2.4rem] sm:min-h-[3rem]">
             {product.name}
           </h3>

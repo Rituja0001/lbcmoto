@@ -80,9 +80,9 @@ export default function CheckoutPage({
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const finalDeliveryFee =
-    formData.deliverySpeed === 'priority' ? shippingFee + 199 : shippingFee
-  const finalPayableTotal = cartTotal + (formData.deliverySpeed === 'priority' ? 199 : 0)
+  const priorityDeliveryFee = appliedCoupon?.discount_type === 'free_shipping' ? 0 : (formData.deliverySpeed === 'priority' ? 199 : 0)
+  const finalDeliveryFee = shippingFee + priorityDeliveryFee
+  const finalPayableTotal = cartTotal + priorityDeliveryFee
 
   const submitFinalOrder = async (rpMeta = {}) => {
     const payload = {

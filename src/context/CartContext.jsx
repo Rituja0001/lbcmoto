@@ -107,6 +107,9 @@ export function CartProvider({ children }) {
         {
           id: product.id,
           dbId: product.dbId || null,
+          category: product.type || product.category || '',
+          collectionIds: product.collections || product.raw?.collections || [],
+          variantId: product.variants?.find((entry) => entry.color === variant || entry.name === variant)?.id || null,
           name: product.name,
           price: product.price,
           originalPrice: product.originalPrice || Math.round(product.price * 1.15),
@@ -146,23 +149,77 @@ export function CartProvider({ children }) {
   const applyCoupon = async (code) => {
     const cleanCode = code.trim().toUpperCase()
     try {
-      const res = await fetch(`${API_BASE_URL}/api/coupons/`)
+      const res = await fetch(`${API_BASE_URL}/api/coupons/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: cleanCode,
+          items: cartItems.map((item) => ({
+            product_id: item.dbId,
+            slug: item.id,
+            category: item.category,
+            collection_ids: item.collectionIds || [],
+            variant_id: item.variantId,
+            unit_price: item.price,
+            quantity: item.quantity,
+          })),
+        }),
+      })
+      const validation = await res.json()
+      if (!res.ok) {
+        setCouponError(validation.error || 'Invalid or expired coupon code.')
+        return false
+      }
       if (res.ok) {
-        const coupons = await res.json()
-        const match = Array.isArray(coupons)
-          ? coupons.find((c) => (c.code || '').toUpperCase() === cleanCode && c.is_active !== false)
-          : null
+        const match = validation.coupon
         if (match) {
+          if (match.is_active === false) {
+            setCouponError('This coupon is inactive.')
+            return false
+          }
+          const now = Date.now()
+          if (match.valid_from && now < new Date(match.valid_from).getTime()) {
+            setCouponError('This coupon is not active yet.')
+            return false
+          }
+          if (match.valid_to && now > new Date(match.valid_to).getTime()) {
+            setCouponError('This coupon has expired.')
+            return false
+          }
           const minAmount = Number(match.minimum_purchase_amount || 0)
           if (cartSubtotal < minAmount) {
             setCouponError(`Minimum purchase of ₹${minAmount} required for ${cleanCode}`)
             return false
           }
-          const pct = Number(match.discount_percentage || 0)
+          const scope = match.applies_to || 'all'
+          const hasEligibleItems = cartItems.some((item) => {
+            if (scope === 'all') return true
+            if (scope === 'products') return (match.products || []).some((id) => String(id) === String(item.dbId) || String(id) === String(item.id))
+            if (scope === 'categories') return (match.categories || []).some((category) => String(category).toLowerCase() === String(item.category || '').toLowerCase())
+            if (scope === 'collections') return (match.collections || []).some((id) => (item.collectionIds || []).some((collectionId) => String(collectionId) === String(id)))
+            if (scope === 'variants') return (match.variants || []).some((id) => String(id) === String(item.variantId))
+            return false
+          })
+          if (!hasEligibleItems) {
+            setCouponError('This coupon does not apply to items in your cart.')
+            return false
+          }
           setAppliedCoupon({
+            ...match,
             code: cleanCode,
-            discountPercent: pct,
-            label: `${pct}% Off (${cleanCode})`
+            label: match.discount_type === 'percentage'
+              ? `${Number(match.discount_percentage || 0)}% off`
+              : match.discount_type === 'fixed'
+                ? `₹${Number(match.discount_amount || 0)} off`
+                : match.discount_type === 'min_spend'
+                  ? `₹${Number(match.discount_amount || 0)} off above ₹${minAmount}`
+                  : match.discount_type === 'tiered'
+                    ? 'Tiered discount'
+                    : match.discount_type === 'free_shipping'
+                      ? 'Free shipping'
+                      : match.discount_type === 'bogo'
+                        ? 'Buy 1, get 1 free'
+                        : `Buy ${Number(match.buy_qty || 1)}, get ${Number(match.get_qty || 1)} at ${Number(match.get_discount_percent || 100)}% off`,
           })
           setCouponError('')
           return true
@@ -185,13 +242,40 @@ export function CartProvider({ children }) {
   const cartSubtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0)
   const cartOriginalTotal = cartItems.reduce((acc, item) => acc + (item.originalPrice || item.price) * item.quantity, 0)
   
+  const eligibleItems = appliedCoupon ? cartItems.filter((item) => {
+    const scope = appliedCoupon.applies_to || 'all'
+    if (scope === 'all') return true
+    if (scope === 'products') return (appliedCoupon.products || []).some((id) => String(id) === String(item.dbId) || String(id) === String(item.id))
+    if (scope === 'categories') return (appliedCoupon.categories || []).some((category) => String(category).toLowerCase() === String(item.category || '').toLowerCase())
+    if (scope === 'collections') return (appliedCoupon.collections || []).some((id) => (item.collectionIds || []).some((collectionId) => String(collectionId) === String(id)))
+    if (scope === 'variants') return (appliedCoupon.variants || []).some((id) => String(id) === String(item.variantId))
+    return false
+  }) : []
+  const eligibleSubtotal = eligibleItems.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 0), 0)
   let discountAmount = 0
   if (appliedCoupon) {
-    if (appliedCoupon.discountPercent) {
-      discountAmount = Math.round((cartSubtotal * appliedCoupon.discountPercent) / 100)
-    } else if (appliedCoupon.flatDiscount) {
-      discountAmount = Math.min(cartSubtotal, appliedCoupon.flatDiscount)
+    const type = appliedCoupon.discount_type || 'percentage'
+    if (type === 'percentage') {
+      discountAmount = eligibleSubtotal * Number(appliedCoupon.discount_percentage || 0) / 100
+    } else if (type === 'fixed' || type === 'min_spend') {
+      discountAmount = Math.min(eligibleSubtotal, Number(appliedCoupon.discount_amount || 0))
+    } else if (type === 'tiered') {
+      const tiers = Array.isArray(appliedCoupon.tiers_json) ? appliedCoupon.tiers_json : []
+      const tier = tiers.filter((entry) => eligibleSubtotal >= Number(entry.minimum || 0)).sort((a, b) => Number(b.minimum) - Number(a.minimum))[0]
+      if (tier) discountAmount = eligibleSubtotal * Number(tier.percent || 0) / 100
+    } else if (type === 'bogo' || type === 'buy_x_get_y') {
+      const buyQty = type === 'bogo' ? 1 : Math.max(1, Number(appliedCoupon.buy_qty || 1))
+      const getQty = type === 'bogo' ? 1 : Math.max(1, Number(appliedCoupon.get_qty || 1))
+      const percentOff = type === 'bogo' ? 100 : Number(appliedCoupon.get_discount_percent || 100)
+      const totalQty = eligibleItems.reduce((sum, item) => sum + Number(item.quantity || 0), 0)
+      let rewardQty = Math.floor(totalQty / (buyQty + getQty)) * getQty
+      const rewardUnits = eligibleItems.flatMap((item) => Array.from({ length: Number(item.quantity || 0) }, () => Number(item.price || 0))).sort((a, b) => a - b)
+      while (rewardQty > 0 && rewardUnits.length) {
+        discountAmount += rewardUnits.shift() * percentOff / 100
+        rewardQty -= 1
+      }
     }
+    discountAmount = Math.min(cartSubtotal, Math.round(discountAmount))
   }
 
   const shippingFee = 0

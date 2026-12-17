@@ -1,20 +1,17 @@
-import { ArrowRight, Radio, Zap } from 'lucide-react'
-import intercomsBg from '../assets/images/INTERCOMS.webp'
-import auxLightsBg from '../assets/images/Auxiliary-Lights.webp'
-import { navigateToPath } from '../utils/navigate'
+import { ArrowRight, Radio, Zap } from "lucide-react";
+import intercomsBg from "../assets/images/mesh-intercoms&audio.jpg";
+import auxLightsBg from "../assets/images/Auxiliary-Lights.webp";
+import { navigateToPath } from "../utils/navigate";
 
 export default function TechFeatureBentoSection() {
   return (
     <section className="w-full bg-[#121212] select-none border-t border-white/10">
-      
       {/* =========================================================================
           COMMUNICATION & AUX LIGHTING (SPLIT 2-COLUMN FEATURE BLOCKS)
          ========================================================================= */}
       <div className="grid grid-cols-1 lg:grid-cols-2 w-full">
-        
         {/* BLOCK: COMMUNICATION & MESH INTERCOMS (INTERCOMS.webp) */}
         <div className="relative min-h-[340px] sm:min-h-[380px] lg:min-h-[440px] overflow-hidden p-5 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10 group">
-          
           {/* Background Image: INTERCOMS.webp */}
           <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
             <img
@@ -44,7 +41,8 @@ export default function TechFeatureBentoSection() {
 
             {/* Subtitle */}
             <p className="font-sora text-xs sm:text-sm text-white/80 max-w-sm pt-1 drop-shadow">
-              Ultra-wideband mesh group link, ENC noise cancellation, and high-velocity rider voice clarity.
+              Ultra-wideband mesh group link, ENC noise cancellation, and
+              high-velocity rider voice clarity.
             </p>
           </div>
 
@@ -53,9 +51,9 @@ export default function TechFeatureBentoSection() {
             <a
               href="#categories/asmax-intercoms-chin-mounts"
               onClick={(e) => {
-                e.preventDefault()
-                navigateToPath('/categories/asmax-intercoms-chin-mounts')
-                window.scrollTo({ top: 0, behavior: 'smooth' })
+                e.preventDefault();
+                navigateToPath("/categories/asmax-intercoms-chin-mounts");
+                window.scrollTo({ top: 0, behavior: "smooth" });
               }}
               className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#FECD08] hover:bg-[#e5b807] text-[#212121] font-rajdhani font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 shadow-xl shadow-[#FECD08]/20 cursor-pointer group/btn"
             >
@@ -63,12 +61,10 @@ export default function TechFeatureBentoSection() {
               <ArrowRight className="w-4 h-4 text-[#212121] group-hover/btn:translate-x-1 transition-transform" />
             </a>
           </div>
-
         </div>
 
         {/* BLOCK: AUX LIGHTS & ILLUMINATION (Auxiliary-Lights.webp) */}
         <div className="relative min-h-[340px] sm:min-h-[380px] lg:min-h-[440px] overflow-hidden p-5 sm:p-10 lg:p-12 flex flex-col justify-between group">
-          
           {/* Background Image: Auxiliary-Lights.webp */}
           <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
             <img
@@ -98,7 +94,8 @@ export default function TechFeatureBentoSection() {
 
             {/* Subtitle */}
             <p className="font-sora text-xs sm:text-sm text-white/80 max-w-sm pt-1 drop-shadow">
-              Extreme-lumens Cree LED illumination, wide flood beam, strobe optics, and heavy mist penetration.
+              Extreme-lumens Cree LED illumination, wide flood beam, strobe
+              optics, and heavy mist penetration.
             </p>
           </div>
 
@@ -107,9 +104,9 @@ export default function TechFeatureBentoSection() {
             <a
               href="#categories/auxiliary-lights-fog-lights"
               onClick={(e) => {
-                e.preventDefault()
-                navigateToPath('/categories/auxiliary-lights-fog-lights')
-                window.scrollTo({ top: 0, behavior: 'smooth' })
+                e.preventDefault();
+                navigateToPath("/categories/auxiliary-lights-fog-lights");
+                window.scrollTo({ top: 0, behavior: "smooth" });
               }}
               className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#FECD08] hover:bg-[#e5b807] text-[#212121] font-rajdhani font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 shadow-xl shadow-[#FECD08]/20 cursor-pointer group/btn"
             >
@@ -117,11 +114,8 @@ export default function TechFeatureBentoSection() {
               <ArrowRight className="w-4 h-4 text-[#212121] group-hover/btn:translate-x-1 transition-transform" />
             </a>
           </div>
-
         </div>
-
       </div>
-
     </section>
-  )
+  );
 }

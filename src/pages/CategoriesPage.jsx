@@ -9,10 +9,14 @@ import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
 import Footer from '../components/Footer'
 import heroBg from '../assets/images/hero-banner.webp'
 import { navigateToPath } from '../utils/navigate'
+import { getApplicableCoupon, useCouponOffers } from '../hooks/useCouponOffers'
+import CouponOfferBadge from '../components/CouponOfferBadge'
 
 export default function CategoriesPage({ initialGroup = 'All Categories', onNavigateHome, onNavigateCollection, onSelectProduct }) {
   const [selectedGroup, setSelectedGroup] = useState(initialGroup || 'All Categories')
   const [categories, setCategories] = useState(CATEGORIES_DATA)
+  const [products, setProducts] = useState([])
+  const coupons = useCouponOffers()
 
   useEffect(() => {
     setSelectedGroup(initialGroup || 'All Categories')
@@ -24,6 +28,10 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed'))))
       .then((data) => {
         if (!active || !Array.isArray(data) || data.length === 0) return
+        const withCollectionIds = CATEGORIES_DATA.map((category) => {
+          const collection = data.find((col) => col.slug === category.id || col.title?.toLowerCase() === category.name.toLowerCase())
+          return { ...category, dbId: collection?.id }
+        })
         const existingNames = new Set(CATEGORIES_DATA.map((c) => c.name.toLowerCase()))
         const extra = data
           .filter(
@@ -34,6 +42,7 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
           )
           .map((col) => ({
             id: col.slug || String(col.id),
+            dbId: col.id,
             name: col.title,
             shortName: col.title,
             group: col.category || 'Accessories',
@@ -44,13 +53,24 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
             accent: '#FECD08',
           }))
         if (extra.length > 0) {
-          setCategories([...CATEGORIES_DATA, ...extra])
+          setCategories([...withCollectionIds, ...extra])
+        } else {
+          setCategories(withCollectionIds)
         }
       })
       .catch(() => {})
     return () => {
       active = false
     }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    fetch(`${API_BASE_URL}/api/products/`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => { if (active && Array.isArray(data)) setProducts(data) })
+      .catch(() => {})
+    return () => { active = false }
   }, [])
 
   // Filtered categories based on group
@@ -206,7 +226,18 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-4 sm:gap-6">
-            {filteredCategories.map((cat) => (
+            {filteredCategories.map((cat) => {
+              const categoryProducts = products.filter((product) =>
+                String(product.category || '').toLowerCase() === String(cat.name || '').toLowerCase() ||
+                (cat.dbId && (product.collections || []).some((id) => String(id) === String(cat.dbId)))
+              )
+              const coupon = getApplicableCoupon(coupons, {
+                ...cat,
+                category: cat.name,
+                collectionId: cat.dbId,
+                products: categoryProducts,
+              })
+              return (
               <a
                 key={cat.id}
                 href={`/categories/${cat.id}`}
@@ -247,13 +278,14 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
                   </div>
                 </div>
 
-                {/* Card Body: Title, Description, and CTA Button */}
+                {/* Card Body: Title, Description, Offer and CTA Button */}
                 <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between">
                   <div>
                     {/* Category Title */}
                     <h2 className="font-rajdhani font-black text-sm sm:text-base lg:text-lg uppercase tracking-wide text-white group-hover:text-[#FECD08] transition-colors leading-tight line-clamp-2">
                       {cat.name}
                     </h2>
+                    {coupon && <div className="mt-2"><CouponOfferBadge coupon={coupon} compact /></div>}
 
                     {/* Short Description */}
                     <p className="font-sora text-[11px] sm:text-xs text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed hidden sm:block">
@@ -268,7 +300,8 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
                   </div>
                 </div>
               </a>
-            ))}
+              )
+            })}
           </div>
         )}
 
