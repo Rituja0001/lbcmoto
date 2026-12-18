@@ -80,7 +80,7 @@ export default function TrackOrderPage({ onNavigateHome, onNavigateContact }) {
               <label className="block text-[11px] font-rajdhani font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
                 Order ID *
               </label>
-              <input
+              <input aria-label="Input"
                 type="text"
                 required
                 placeholder="e.g. 1024"
@@ -93,7 +93,7 @@ export default function TrackOrderPage({ onNavigateHome, onNavigateContact }) {
               <label className="block text-[11px] font-rajdhani font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
                 Order Email *
               </label>
-              <input
+              <input aria-label="Input"
                 type="email"
                 required
                 placeholder="you@example.com"

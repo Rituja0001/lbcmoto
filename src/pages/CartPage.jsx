@@ -387,7 +387,7 @@ export default function CartPage({
                     </div>
                   ) : (
                     <form onSubmit={handleApplyCoupon} className="flex gap-2">
-                      <input
+                      <input aria-label="Input"
                         type="text"
                         placeholder="Enter promo / coupon code"
                         value={couponInput}

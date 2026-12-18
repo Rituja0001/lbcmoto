@@ -356,7 +356,7 @@ export default function CheckoutPage({
                       <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         Email Address *
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="email"
                         name="email"
                         required
@@ -371,7 +371,7 @@ export default function CheckoutPage({
                       <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         WhatsApp / Mobile Phone *
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="tel"
                         name="phone"
                         required
@@ -401,7 +401,7 @@ export default function CheckoutPage({
                       <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         First Name *
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="text"
                         name="firstName"
                         required
@@ -416,7 +416,7 @@ export default function CheckoutPage({
                       <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         Last Name *
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="text"
                         name="lastName"
                         required
@@ -431,7 +431,7 @@ export default function CheckoutPage({
                       <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         Flat, House no., Building, Apartment *
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="text"
                         name="address1"
                         required
@@ -446,7 +446,7 @@ export default function CheckoutPage({
                       <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         Street Address / Area / Landmark
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="text"
                         name="address2"
                         placeholder="Road, Sector, Landmark (Optional)"
@@ -460,7 +460,7 @@ export default function CheckoutPage({
                       <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         City *
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="text"
                         name="city"
                         required
@@ -475,7 +475,7 @@ export default function CheckoutPage({
                       <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         PIN Code *
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="text"
                         name="pincode"
                         required
@@ -492,7 +492,7 @@ export default function CheckoutPage({
                         <span>Your Motorcycle Model & Year (Optional)</span>
                         <span className="text-[#FECD08] text-[10px] font-sora">Free mount compatibility check</span>
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="text"
                         name="bikeModel"
                         placeholder="e.g. BMW R1250 GS (2023), Himalayan 450, Triumph Tiger"
@@ -520,7 +520,7 @@ export default function CheckoutPage({
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <input
+                        <input aria-label="Input"
                           type="radio"
                           name="deliverySpeed"
                           value="standard"
@@ -544,7 +544,7 @@ export default function CheckoutPage({
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <input
+                        <input aria-label="Input"
                           type="radio"
                           name="deliverySpeed"
                           value="priority"
@@ -595,7 +595,7 @@ export default function CheckoutPage({
                               : 'bg-white/5 border-white/10 hover:border-white/25'
                           }`}
                         >
-                          <input
+                          <input aria-label="Input"
                             type="radio"
                             name="paymentMethod"
                             value={method.id}

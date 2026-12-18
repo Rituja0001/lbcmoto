@@ -1,0 +1,746 @@
+{
+  "target": "D:\\lbcmoto\\lbcmoto-frontend",
+  "framework": "react-web",
+  "date": "2026-12-17T12:52:38.962Z",
+  "screens": [
+    "src/components/BrandScrollerSection.jsx",
+    "src/components/CategoryStorySection.jsx",
+    "src/components/CouponOfferBadge.jsx",
+    "src/components/FeaturedProductsSection.jsx",
+    "src/components/FloatingSocialReviews.jsx",
+    "src/components/FloatingWhatsApp.jsx",
+    "src/components/Footer.jsx",
+    "src/components/Hero.jsx",
+    "src/components/Navbar.jsx",
+    "src/components/NavigationBannerSection.jsx",
+    "src/components/PhilosophySection.jsx",
+    "src/components/RideBuilderAndCommunitySection.jsx",
+    "src/components/TechFeatureBentoSection.jsx",
+    "src/components/WishlistModal.jsx",
+    "src/pages/AboutUsPage.jsx",
+    "src/pages/AccountPage.jsx",
+    "src/pages/CartPage.jsx",
+    "src/pages/CategoriesPage.jsx",
+    "src/pages/CheckoutPage.jsx",
+    "src/pages/CollectionPage.jsx",
+    "src/pages/ContactUsPage.jsx",
+    "src/pages/HomePage.jsx",
+    "src/pages/PrivacyPolicyPage.jsx",
+    "src/pages/ProductPage.jsx",
+    "src/pages/RefundPolicyPage.jsx",
+    "src/pages/SosButtonTermsPage.jsx",
+    "src/pages/TermsConditionsPage.jsx",
+    "src/pages/TrackOrderPage.jsx"
+  ],
+  "summary": {
+    "CRITICAL": 40,
+    "MODERATE": 48,
+    "MINOR": 0
+  },
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/CategoryStorySection.jsx",
+      "line": 60,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/CategoryStorySection.jsx",
+      "line": 135,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/FeaturedProductsSection.jsx",
+      "line": 318,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/Footer.jsx",
+      "line": 131,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/components/Footer.jsx",
+      "line": 342,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/Hero.jsx",
+      "line": 60,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/Navbar.jsx",
+      "line": 214,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/components/Navbar.jsx",
+      "line": 283,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/Navbar.jsx",
+      "line": 380,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/Navbar.jsx",
+      "line": 537,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/components/Navbar.jsx",
+      "line": 601,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/NavigationBannerSection.jsx",
+      "line": 66,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/NavigationBannerSection.jsx",
+      "line": 116,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/NavigationBannerSection.jsx",
+      "line": 171,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/NavigationBannerSection.jsx",
+      "line": 200,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/RideBuilderAndCommunitySection.jsx",
+      "line": 307,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/RideBuilderAndCommunitySection.jsx",
+      "line": 410,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/RideBuilderAndCommunitySection.jsx",
+      "line": 449,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/RideBuilderAndCommunitySection.jsx",
+      "line": 458,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/RideBuilderAndCommunitySection.jsx",
+      "line": 467,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/RideBuilderAndCommunitySection.jsx",
+      "line": 476,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/TechFeatureBentoSection.jsx",
+      "line": 17,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/TechFeatureBentoSection.jsx",
+      "line": 70,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/components/WishlistModal.jsx",
+      "line": 60,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/AboutUsPage.jsx",
+      "line": 138,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/AboutUsPage.jsx",
+      "line": 231,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/AboutUsPage.jsx",
+      "line": 247,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/AboutUsPage.jsx",
+      "line": 268,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 195,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 203,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 213,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 223,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 233,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 472,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 545,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 552,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 559,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 566,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 574,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 582,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 589,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 614,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 621,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 629,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 638,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 646,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/AccountPage.jsx",
+      "line": 653,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/CartPage.jsx",
+      "line": 176,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CartPage.jsx",
+      "line": 390,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/CategoriesPage.jsx",
+      "line": 92,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/CategoriesPage.jsx",
+      "line": 256,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 359,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 374,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 404,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 419,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 434,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 449,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 463,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 478,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 495,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 523,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 547,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 598,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/CheckoutPage.jsx",
+      "line": 673,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/CollectionPage.jsx",
+      "line": 199,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CollectionPage.jsx",
+      "line": 448,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/CollectionPage.jsx",
+      "line": 573,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/CollectionPage.jsx",
+      "line": 818,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/ContactUsPage.jsx",
+      "line": 115,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/ContactUsPage.jsx",
+      "line": 336,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/ContactUsPage.jsx",
+      "line": 351,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/ContactUsPage.jsx",
+      "line": 368,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/ContactUsPage.jsx",
+      "line": 383,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/PrivacyPolicyPage.jsx",
+      "line": 37,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/ProductPage.jsx",
+      "line": 402,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/ProductPage.jsx",
+      "line": 465,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/ProductPage.jsx",
+      "line": 691,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/ProductPage.jsx",
+      "line": 1017,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/ProductPage.jsx",
+      "line": 1025,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/ProductPage.jsx",
+      "line": 1033,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/ProductPage.jsx",
+      "line": 1054,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/ProductPage.jsx",
+      "line": 1085,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/ProductPage.jsx",
+      "line": 1149,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/ProductPage.jsx",
+      "line": 1215,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/RefundPolicyPage.jsx",
+      "line": 35,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Accessibility",
+      "file": "src/pages/TermsConditionsPage.jsx",
+      "line": 33,
+      "message": "<img> element missing alt attribute.",
+      "fix": "Add descriptive alt=\"...\" or alt=\"\" for decorative images."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/TrackOrderPage.jsx",
+      "line": 83,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    },
+    {
+      "severity": "MODERATE",
+      "category": "Accessibility",
+      "file": "src/pages/TrackOrderPage.jsx",
+      "line": 96,
+      "message": "<input> missing aria-label or id for <label> association.",
+      "fix": "Add id=\"...\" paired with <label htmlFor=\"...\"> or aria-label."
+    }
+  ]
+}

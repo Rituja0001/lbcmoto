@@ -280,7 +280,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
               <div ref={searchRef} className="hidden sm:flex items-center relative">
                 <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-md transition-all">
                   <Search className="w-4 h-4 text-white/70 shrink-0" />
-                  <input
+                  <input aria-label="Input"
                     type="text"
                     placeholder="Search products..."
                     value={searchQuery}
@@ -598,7 +598,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
             <div className="p-4 border-b border-white/10">
               <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10">
                 <Search className="w-4 h-4 text-white/50" />
-                <input
+                <input aria-label="Input"
                   type="text"
                   placeholder="Search products..."
                   value={searchQuery}

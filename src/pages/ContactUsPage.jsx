@@ -333,7 +333,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                       <label className="text-sm font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         Your Full Name *
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="text"
                         name="name"
                         required
@@ -348,7 +348,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                       <label className="text-sm font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         Email Address *
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="email"
                         name="email"
                         required
@@ -365,7 +365,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                       <label className="text-sm font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         WhatsApp / Mobile Phone *
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="tel"
                         name="phone"
                         required
@@ -380,7 +380,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                       <label className="text-sm font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         Motorcycle Model & Year
                       </label>
-                      <input
+                      <input aria-label="Input"
                         type="text"
                         name="bikeModel"
                         placeholder="e.g. BMW R 1250 GS (2023)"

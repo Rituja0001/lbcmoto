@@ -192,7 +192,7 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
             <form onSubmit={handleAuthSubmit} className="space-y-3.5">
               {authMode === "register" && (
                 <div className="grid grid-cols-2 gap-3">
-                  <input
+                  <input aria-label="Input"
                     type="text"
                     required
                     placeholder="First Name *"
@@ -200,7 +200,7 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                     onChange={(e) => setAuthForm((p) => ({ ...p, first_name: e.target.value }))}
                     className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
                   />
-                  <input
+                  <input aria-label="Input"
                     type="text"
                     placeholder="Last Name"
                     value={authForm.last_name}
@@ -210,7 +210,7 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                 </div>
               )}
 
-              <input
+              <input aria-label="Input"
                 type="email"
                 required
                 placeholder="Email Address *"
@@ -220,7 +220,7 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
               />
 
               {authMode === "register" && (
-                <input
+                <input aria-label="Input"
                   type="tel"
                   placeholder="Phone Number"
                   value={authForm.phone}
@@ -230,7 +230,7 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
               )}
 
               <div className="relative">
-                <input
+                <input aria-label="Input"
                   type={showPassword ? "text" : "password"}
                   required
                   placeholder="Password *"
@@ -542,28 +542,28 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                   </div>
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input
+                  <input aria-label="Input"
                     type="text"
                     placeholder="First Name"
                     value={profileForm.first_name}
                     onChange={(e) => setProfileForm((p) => ({ ...p, first_name: e.target.value }))}
                     className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
                   />
-                  <input
+                  <input aria-label="Input"
                     type="text"
                     placeholder="Last Name"
                     value={profileForm.last_name}
                     onChange={(e) => setProfileForm((p) => ({ ...p, last_name: e.target.value }))}
                     className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
                   />
-                  <input
+                  <input aria-label="Input"
                     type="tel"
                     placeholder="Phone"
                     value={profileForm.phone}
                     onChange={(e) => setProfileForm((p) => ({ ...p, phone: e.target.value }))}
                     className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
                   />
-                  <input
+                  <input aria-label="Input"
                     type="text"
                     placeholder="Pincode"
                     value={profileForm.pincode}
@@ -571,7 +571,7 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                     className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
                   />
                 </div>
-                <input
+                <input aria-label="Input"
                   type="text"
                   placeholder="Street Address"
                   value={profileForm.address}
@@ -579,14 +579,14 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                   className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input
+                  <input aria-label="Input"
                     type="text"
                     placeholder="City"
                     value={profileForm.city}
                     onChange={(e) => setProfileForm((p) => ({ ...p, city: e.target.value }))}
                     className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
                   />
-                  <input
+                  <input aria-label="Input"
                     type="text"
                     placeholder="State"
                     value={profileForm.state}
@@ -611,14 +611,14 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                     Add New Delivery Address
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input
+                    <input aria-label="Input"
                       type="text"
                       placeholder="Label (e.g. Home, Garage, Work)"
                       value={newAddressForm.label}
                       onChange={(e) => setNewAddressForm((p) => ({ ...p, label: e.target.value }))}
                       className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
                     />
-                    <input
+                    <input aria-label="Input"
                       type="tel"
                       placeholder="Phone"
                       value={newAddressForm.phone}
@@ -626,7 +626,7 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                       className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
                     />
                   </div>
-                  <input
+                  <input aria-label="Input"
                     type="text"
                     required
                     placeholder="Street Address *"
@@ -635,7 +635,7 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                     className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <input
+                    <input aria-label="Input"
                       type="text"
                       required
                       placeholder="City *"
@@ -643,14 +643,14 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                       onChange={(e) => setNewAddressForm((p) => ({ ...p, city: e.target.value }))}
                       className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
                     />
-                    <input
+                    <input aria-label="Input"
                       type="text"
                       placeholder="State"
                       value={newAddressForm.state}
                       onChange={(e) => setNewAddressForm((p) => ({ ...p, state: e.target.value }))}
                       className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:border-[#FECD08] focus:outline-none"
                     />
-                    <input
+                    <input aria-label="Input"
                       type="text"
                       placeholder="Pincode"
                       value={newAddressForm.pincode}

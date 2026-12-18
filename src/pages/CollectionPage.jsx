@@ -445,7 +445,7 @@ export default function CollectionPage({
                 <span className="text-xs font-rajdhani font-bold uppercase tracking-wider text-zinc-300">
                   IN STOCK ONLY
                 </span>
-                <input
+                <input aria-label="Input"
                   type="checkbox"
                   checked={inStockOnly}
                   onChange={(e) => setInStockOnly(e.target.checked)}
@@ -815,7 +815,7 @@ export default function CollectionPage({
                 <span className="text-xs font-rajdhani font-bold uppercase text-white">
                   Show In Stock Units Only
                 </span>
-                <input
+                <input aria-label="Input"
                   type="checkbox"
                   checked={inStockOnly}
                   onChange={(e) => setInStockOnly(e.target.checked)}

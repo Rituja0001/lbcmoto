@@ -339,7 +339,7 @@ function NewsletterBlock() {
       </p>
 
       <form onSubmit={handleSubscribe} className="flex items-center w-full">
-        <input
+        <input aria-label="Input"
           type="email"
           required
           value={email}

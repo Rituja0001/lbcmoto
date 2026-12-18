@@ -688,7 +688,7 @@ export default function ProductPage({
                         Currently Out of Stock — Notify Me When Available
                       </div>
                       <div className="flex gap-2">
-                        <input
+                        <input aria-label="Input"
                           type="email"
                           required
                           value={notifyEmail}
@@ -1014,7 +1014,7 @@ export default function ProductPage({
                         ))}
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <input
+                        <input aria-label="Input"
                           type="text"
                           required
                           placeholder="Your Name *"
@@ -1022,7 +1022,7 @@ export default function ProductPage({
                           onChange={(e) => setReviewForm((p) => ({ ...p, author: e.target.value }))}
                           className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
                         />
-                        <input
+                        <input aria-label="Input"
                           type="text"
                           placeholder="Motorcycle Model (e.g. Himalayan 450)"
                           value={reviewForm.bike}
@@ -1030,7 +1030,7 @@ export default function ProductPage({
                           className="bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
                         />
                       </div>
-                      <input
+                      <input aria-label="Input"
                         type="text"
                         placeholder="Review Headline"
                         value={reviewForm.title}
@@ -1051,7 +1051,7 @@ export default function ProductPage({
                           <label className="block text-[11px] font-rajdhani font-bold uppercase text-zinc-400 mb-1.5">
                             Add Photos (Max 5) — {reviewImages.length}/5
                           </label>
-                          <input
+                          <input aria-label="Input"
                             type="file"
                             accept="image/*"
                             multiple
@@ -1082,7 +1082,7 @@ export default function ProductPage({
                           <label className="block text-[11px] font-rajdhani font-bold uppercase text-zinc-400 mb-1.5">
                             Add Video (Max 1)
                           </label>
-                          <input
+                          <input aria-label="Input"
                             type="file"
                             accept="video/*"
                             onChange={(e) => setReviewVideo(e.target.files?.[0] || null)}
