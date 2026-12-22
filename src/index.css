@@ -17,6 +17,13 @@ body, input, button, select, textarea {
   font-family: var(--font-sora);
 }
 
+/* Prevent iOS Safari auto-zoom on focused form inputs */
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-rajdhani);
 }

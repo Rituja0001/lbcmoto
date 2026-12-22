@@ -8,7 +8,8 @@ import {
   X,
   ArrowRight,
   Compass,
-  Heart
+  Heart,
+  MapPin
 } from 'lucide-react'
 import { navigationData } from '../data/navigationData'
 import { CATEGORIES_DATA } from '../data/categoriesData'
@@ -26,7 +27,7 @@ const NAV_TARGETS = {
   communication: { page: 'categories', param: 'Communication', href: '/categories?group=communication' },
   lighting: { page: 'categories', param: 'Lighting', href: '/categories?group=lighting' },
   accessories: { page: 'categories', param: 'Accessories', href: '/categories?group=accessories' },
-  apparel: { page: 'categories', param: 'Apparel', href: '/categories?group=apparel' },
+  'touring-gears': { page: 'categories', param: 'Touring Gears', href: '/categories?group=touring-gears' },
   story: { page: 'about', param: undefined, href: '/about' },
 }
 
@@ -206,7 +207,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
             
             {/* Left: LBC MOTO Logo with Emblem */}
             <a
-              href="#"
+              href="/"
               onClick={handleLogoClick}
               className="flex items-center shrink-0 group cursor-pointer"
             >
@@ -644,7 +645,8 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                   { label: 'Navigation', slug: 'lbc-moto-navigation-radar' },
                   { label: 'Intercoms', slug: 'asmax-intercoms-chin-mounts' },
                   { label: 'Aux Lights', slug: 'auxiliary-lights-fog-lights' },
-                  { label: 'Apparel', slug: 'men-tshirts' }
+                  { label: 'Touring Bags', slug: 'touring-bags' },
+                  { label: 'MOTO Maps', slug: 'moto-maps' }
                 ].map((chip, cIdx) => (
                   <button
                     key={cIdx}
@@ -680,6 +682,33 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                   {cartCount}
                 </span>
               </button>
+
+              <div className="grid grid-cols-2 gap-2 mb-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    if (onNavigate) onNavigate('account')
+                    else navigateToPath('/account')
+                  }}
+                  className="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 font-rajdhani font-bold text-xs uppercase tracking-wider text-white border border-white/10 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <User className="w-4 h-4 text-[#FECD08]" />
+                  <span>My Account</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    if (onNavigate) onNavigate('track-order')
+                    else navigateToPath('/track-order')
+                  }}
+                  className="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 font-rajdhani font-bold text-xs uppercase tracking-wider text-white border border-white/10 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <MapPin className="w-4 h-4 text-[#FECD08]" />
+                  <span>Track Order</span>
+                </button>
+              </div>
 
               {navigationData.map((item) => {
                 const hasSubs = SHOW_SUB_NAV && item.subcategories && item.subcategories.length > 0

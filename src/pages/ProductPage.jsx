@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Share2,
   Heart,
+  ChevronLeft,
   ChevronRight,
   Compass,
   ArrowRight,
@@ -34,6 +35,48 @@ import Footer from '../components/Footer'
 import { navigateToPath } from '../utils/navigate'
 import { getApplicableCoupon, useCouponOffers } from '../hooks/useCouponOffers'
 import CouponOfferBadge from '../components/CouponOfferBadge'
+
+function splitHtmlAndImages(html = '') {
+  if (!html || typeof window === 'undefined') {
+    return { textHtml: html, images: [] }
+  }
+  const parser = new DOMParser()
+  const doc = parser.parseFromString(`<div>${html}</div>`, 'text/html')
+  const container = doc.body.firstChild
+  if (!container) return { textHtml: html, images: [] }
+
+  const imgNodes = Array.from(container.querySelectorAll('img'))
+  const seen = new Set()
+  const images = []
+
+  imgNodes.forEach((img) => {
+    const src = img.getAttribute('src')?.trim()
+    if (src && !seen.has(src)) {
+      seen.add(src)
+      images.push({
+        url: src,
+        alt: img.getAttribute('alt')?.trim() || ''
+      })
+    }
+    const parent = img.parentElement
+    img.remove()
+    if (parent && parent !== container && !parent.textContent.trim() && parent.querySelectorAll('img, iframe, video, table').length === 0) {
+      parent.remove()
+    }
+  })
+
+  // Clean up any empty wrapper paragraphs/divs left behind
+  Array.from(container.querySelectorAll('p, div, span')).forEach((el) => {
+    if (!el.textContent.replace(/\u00a0/g, '').trim() && el.querySelectorAll('img, iframe, video, table, br, hr').length === 0) {
+      el.remove()
+    }
+  })
+
+  return {
+    textHtml: container.innerHTML.trim(),
+    images
+  }
+}
 
 export default function ProductPage({
   productId = 'carpuride-w702bs',
@@ -63,6 +106,35 @@ export default function ProductPage({
   const [showReviewForm, setShowReviewForm] = useState(false)
   const [reviewForm, setReviewForm] = useState({ author: '', bike: '', rating: 5, title: '', comment: '' })
   const [reviewImages, setReviewImages] = useState([])
+  const [lightbox, setLightbox] = useState(null)
+
+  useEffect(() => {
+    if (!lightbox) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setLightbox(null)
+      } else if (e.key === 'ArrowRight') {
+        setLightbox((prev) =>
+          prev && prev.images.length > 1
+            ? { ...prev, index: (prev.index + 1) % prev.images.length }
+            : prev
+        )
+      } else if (e.key === 'ArrowLeft') {
+        setLightbox((prev) =>
+          prev && prev.images.length > 1
+            ? { ...prev, index: (prev.index - 1 + prev.images.length) % prev.images.length }
+            : prev
+        )
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [lightbox])
   const [reviewVideo, setReviewVideo] = useState(null)
   const [reviewSubmitting, setReviewSubmitting] = useState(false)
 
@@ -349,24 +421,27 @@ export default function ProductPage({
       )}
 
       {/* Breadcrumb Navigation Bar */}
-      <section className="w-full border-b border-white/10 bg-[#0A0C10]/90 backdrop-blur-md py-3 sm:py-3.5">
-        <div className="max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 flex items-center justify-between">
-          <nav className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-rajdhani font-bold tracking-wider uppercase text-zinc-400 overflow-x-auto no-scrollbar">
+      <section className="w-full border-b border-white/10 bg-[#0A0C10]/95 backdrop-blur-md py-4 sm:py-5">
+        <div className="max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:gap-x-2.5 text-xs sm:text-[13px] md:text-sm font-rajdhani font-bold tracking-wider uppercase text-zinc-300 leading-relaxed"
+          >
             <button
               onClick={onNavigateHome}
-              className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center gap-1 shrink-0"
+              className="hover:text-[#FECD08] transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0"
             >
-              <Compass className="w-3.5 h-3.5 text-[#FECD08]" />
+              <Compass className="w-4 h-4 text-[#FECD08] shrink-0" />
               <span>HOME</span>
             </button>
-            <ChevronRight className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
+            <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-500 shrink-0" />
             <button
               onClick={onNavigateCategories}
               className="hover:text-[#FECD08] transition-colors cursor-pointer shrink-0"
             >
               CATEGORIES
             </button>
-            <ChevronRight className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
+            <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-500 shrink-0" />
             <button
               type="button"
               onClick={() => {
@@ -378,12 +453,12 @@ export default function ProductPage({
                 navigateToPath(match ? `/categories/${match.id}` : '/categories')
                 window.scrollTo({ top: 0, behavior: 'smooth' })
               }}
-              className="text-zinc-400 hover:text-[#FECD08] transition-colors cursor-pointer shrink-0 uppercase"
+              className="text-zinc-300 hover:text-[#FECD08] transition-colors cursor-pointer uppercase break-words text-left"
             >
               {product.category}
             </button>
-            <ChevronRight className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
-            <span className="text-[#FECD08] truncate max-w-[180px] sm:max-w-xs">{product.name}</span>
+            <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-500 shrink-0" />
+            <span className="text-[#FECD08] break-words min-w-0 max-w-full">{product.name}</span>
           </nav>
         </div>
       </section>
@@ -406,14 +481,24 @@ export default function ProductPage({
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
 
-              {/* Top Bestseller Badge */}
-              {product.badge && (
-                <div className="absolute top-3.5 left-3.5 z-10">
+              {/* Top Product Tag Badges */}
+              <div className="absolute top-3.5 left-3.5 z-10 flex flex-wrap gap-2">
+                {product.isNewModel && (
+                  <span className="px-3 py-1 rounded-md text-xs font-rajdhani uppercase tracking-wider shadow-lg bg-red-600 text-white font-black">
+                    NEW MODEL
+                  </span>
+                )}
+                {product.isTopSeller && (
+                  <span className="px-3 py-1 rounded-md text-xs font-rajdhani uppercase tracking-wider shadow-lg bg-[#FECD08] text-slate-950 font-black">
+                    TOP SELLER
+                  </span>
+                )}
+                {!product.isNewModel && !product.isTopSeller && product.badge && (
                   <span className={`px-3 py-1 rounded-md text-xs font-rajdhani uppercase tracking-wider shadow-lg ${product.badgeColor}`}>
                     {product.badge}
                   </span>
-                </div>
-              )}
+                )}
+              </div>
 
               {/* Top-Right Wishlist Button (replaces branding tag) */}
               <button
@@ -439,12 +524,9 @@ export default function ProductPage({
               {/* Subtle Bottom Ambient Gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
 
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-sora text-zinc-300 pointer-events-none">
+              <div className="absolute bottom-3 left-3 flex items-center text-[11px] font-sora text-zinc-300 pointer-events-none">
                 <span className="bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded-lg border border-white/10">
                   Image {activeImageIdx + 1} of {product.images.length}
-                </span>
-                <span className="bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded-lg border border-white/10 flex items-center gap-1 text-[#FECD08]">
-                  <Maximize2 className="w-3 h-3" /> High-Res Cockpit View
                 </span>
               </div>
             </div>
@@ -776,10 +858,10 @@ export default function ProductPage({
               </div>
 
               <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/5">
-                <RotateCcw className="w-5 h-5 text-[#FECD08] shrink-0" />
+                <ShieldCheck className="w-5 h-5 text-[#FECD08] shrink-0" />
                 <div>
-                  <div className="font-rajdhani font-bold text-xs text-white uppercase">7-Day Easy Returns</div>
-                  <div className="text-[10px] text-zinc-400">Zero-hassle replacement</div>
+                  <div className="font-rajdhani font-bold text-xs text-white uppercase leading-tight">1 Year Warranty+1 Year Paid Support</div>
+                  <div className="text-[10px] text-zinc-400">Official LBC Moto Support</div>
                 </div>
               </div>
 
@@ -819,7 +901,7 @@ export default function ProductPage({
         <section id="reviews" className="mt-14 sm:mt-20 border-t border-white/10 pt-8 sm:pt-12">
           
           {/* Tab Selector Header */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-white/10 pb-3">
+          <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-3">
             {[
               { id: 'features', label: 'Key Features', icon: Sparkles },
               { id: 'specs', label: 'Tech Specifications', icon: Sliders },
@@ -877,11 +959,59 @@ export default function ProductPage({
                   const raw = product.longDescription || ''
                   const boxMatch = raw.match(/(<(?:h[1-6]|p|strong|b|div)[^>]*>\s*(?:what['’]?s\s+in\s+(?:the\s+)?box|in\s+the\s+box)\b[\s\S]*$)/i)
                   const cleanLongDesc = boxMatch ? raw.slice(0, boxMatch.index).trim() : raw
-                  return cleanLongDesc ? (
-                    <div className="p-6 sm:p-8 rounded-2xl bg-[#10141D] border border-white/10 overflow-x-auto text-zinc-300 font-sora text-sm leading-relaxed [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:mx-auto [&_img]:my-4 [&_table]:w-full [&_table]:border-collapse [&_td]:p-2 [&_td]:border [&_td]:border-white/10 [&_a]:text-[#FECD08]">
-                      <div dangerouslySetInnerHTML={{ __html: cleanLongDesc }} />
+                  if (!cleanLongDesc) return null
+                  const { textHtml, images } = splitHtmlAndImages(cleanLongDesc)
+                  return (
+                    <div className="space-y-6">
+                      {textHtml && (
+                        <div className="p-5 sm:p-7 rounded-2xl bg-[#10141D] border border-white/10 overflow-x-auto text-zinc-300 font-sora text-xs sm:text-sm leading-relaxed [&_table]:w-full [&_table]:border-collapse [&_td]:p-2 [&_td]:border [&_td]:border-white/10 [&_a]:text-[#FECD08] [&_h1]:font-rajdhani [&_h1]:text-white [&_h1]:font-black [&_h2]:font-rajdhani [&_h2]:text-white [&_h2]:font-black [&_h3]:font-rajdhani [&_h3]:text-white [&_h3]:font-bold [&_strong]:text-white">
+                          <div dangerouslySetInnerHTML={{ __html: textHtml }} />
+                        </div>
+                      )}
+
+                      {images.length > 0 && (
+                        <div className="p-4 sm:p-6 rounded-2xl bg-[#10141D] border border-white/10">
+                          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+                            <div className="flex items-center gap-2">
+                              <Maximize2 className="w-4 h-4 text-[#FECD08]" />
+                              <h3 className="font-rajdhani font-black text-base sm:text-lg uppercase text-white tracking-wide">
+                                Product Visual Gallery
+                              </h3>
+                            </div>
+                            <span className="text-[11px] font-rajdhani font-bold uppercase tracking-wider text-zinc-400">
+                              {images.length} {images.length === 1 ? 'Image' : 'Images'} • Tap to View
+                            </span>
+                          </div>
+
+                          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+                            {images.map((img, idx) => (
+                              <button
+                                key={`${img.url}-${idx}`}
+                                type="button"
+                                onClick={() => setLightbox({ images, index: idx })}
+                                className="group relative aspect-square rounded-xl overflow-hidden bg-black/50 border border-white/10 hover:border-[#FECD08] transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FECD08]"
+                                aria-label={img.alt || `View gallery image ${idx + 1}`}
+                              >
+                                <img
+                                  src={img.url}
+                                  alt={img.alt || `${product.name} image ${idx + 1}`}
+                                  onError={handleImgError}
+                                  loading="lazy"
+                                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                                />
+                                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/45 transition-colors flex items-center justify-center">
+                                  <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 border border-[#FECD08]/60 text-[#FECD08] font-rajdhani font-bold text-[11px] uppercase tracking-wider">
+                                    <Maximize2 className="w-3.5 h-3.5" />
+                                    View
+                                  </span>
+                                </div>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  ) : null
+                  )
                 })()}
               </div>
             )}
@@ -948,17 +1078,37 @@ export default function ProductPage({
             {activeTab === 'reviews' && (
               <div className="space-y-6">
                 <div className="p-6 rounded-2xl bg-[#10141D] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                  <div>
-                    <div className="font-rajdhani font-black text-4xl text-white">5.0 / 5.0</div>
-                    <div className="flex items-center text-[#FECD08] my-1.5">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className={`w-4 h-4 ${(product.reviews?.length || 0) > 0 && i <= Math.round(product.rating || 0) ? 'fill-[#FECD08] text-[#FECD08]' : 'text-zinc-600'}`} />
-                      ))}
-                    </div>
-                    <p className="text-xs font-sora text-zinc-400">
-                      Based on 124 verified rider reviews across India
-                    </p>
-                  </div>
+                  {(() => {
+                    const reviewCount = product.reviews?.length || 0
+                    const avgRating =
+                      reviewCount > 0
+                        ? product.reviews.reduce((s, r) => s + Number(r.rating || 5), 0) / reviewCount
+                        : 0
+                    return (
+                      <div>
+                        <div className="font-rajdhani font-black text-4xl text-white">
+                          {reviewCount > 0 ? `${avgRating.toFixed(1)} / 5.0` : 'No Reviews Yet'}
+                        </div>
+                        <div className="flex items-center text-[#FECD08] my-1.5">
+                          {[...Array(5)].map((_, i) => (
+                            <Star
+                              key={i}
+                              className={`w-4 h-4 ${
+                                reviewCount > 0 && i < Math.round(avgRating)
+                                  ? 'fill-[#FECD08] text-[#FECD08]'
+                                  : 'text-zinc-600'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <p className="text-xs font-sora text-zinc-400">
+                          {reviewCount > 0
+                            ? `Based on ${reviewCount} verified ${reviewCount === 1 ? 'review' : 'reviews'}`
+                            : 'Be the first rider to review this product'}
+                        </p>
+                      </div>
+                    )
+                  })()}
 
                   <button
                     type="button"
@@ -1244,6 +1394,109 @@ export default function ProductPage({
 
       {/* Global Brand Footer */}
       <Footer />
+
+      {/* Fullscreen Image Lightbox Modal */}
+      {lightbox && lightbox.images?.length > 0 && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6"
+          onClick={() => setLightbox(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Product image viewer"
+        >
+          {/* Top Bar */}
+          <div
+            className="w-full max-w-6xl flex items-center justify-between mb-3 px-1"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 font-rajdhani font-bold text-xs sm:text-sm text-[#FECD08] tracking-wider uppercase">
+              {lightbox.index + 1} / {lightbox.images.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => setLightbox(null)}
+              aria-label="Close image viewer"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#FECD08] text-white hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Main Image Area */}
+          <div
+            className="relative w-full max-w-6xl flex-1 min-h-0 flex items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {lightbox.images.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setLightbox((prev) => ({
+                    ...prev,
+                    index: (prev.index - 1 + prev.images.length) % prev.images.length
+                  }))
+                }
+                aria-label="Previous image"
+                className="absolute left-1 sm:left-3 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/70 hover:bg-[#FECD08] border border-white/20 text-white hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+              </button>
+            )}
+
+            <img
+              src={lightbox.images[lightbox.index]?.url}
+              alt={lightbox.images[lightbox.index]?.alt || `${product.name} image ${lightbox.index + 1}`}
+              onError={handleImgError}
+              className="max-h-[72vh] sm:max-h-[76vh] max-w-[92vw] sm:max-w-[82vw] w-auto h-auto object-contain rounded-xl shadow-2xl select-none"
+            />
+
+            {lightbox.images.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setLightbox((prev) => ({
+                    ...prev,
+                    index: (prev.index + 1) % prev.images.length
+                  }))
+                }
+                aria-label="Next image"
+                className="absolute right-1 sm:right-3 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/70 hover:bg-[#FECD08] border border-white/20 text-white hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+              </button>
+            )}
+          </div>
+
+          {/* Bottom Thumbnail Strip */}
+          {lightbox.images.length > 1 && (
+            <div
+              className="mt-4 max-w-full overflow-x-auto flex items-center gap-2 px-2 py-1"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {lightbox.images.map((thumb, idx) => (
+                <button
+                  key={`${thumb.url}-thumb-${idx}`}
+                  type="button"
+                  onClick={() => setLightbox((prev) => ({ ...prev, index: idx }))}
+                  className={`w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                    idx === lightbox.index
+                      ? 'border-[#FECD08] scale-105'
+                      : 'border-white/20 opacity-60 hover:opacity-100'
+                  }`}
+                  aria-label={`Jump to image ${idx + 1}`}
+                >
+                  <img
+                    src={thumb.url}
+                    alt={thumb.alt || `Thumbnail ${idx + 1}`}
+                    onError={handleImgError}
+                    className="w-full h-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
     </div>
   )

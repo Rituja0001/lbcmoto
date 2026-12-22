@@ -59,7 +59,7 @@ export default function CartPage({
          ========================================================================= */}
       <section className="w-full border-b border-white/10 bg-[#0A0C10]/90 backdrop-blur-md py-3 sm:py-3.5">
         <div className="max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 flex items-center justify-between">
-          <nav className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-rajdhani font-bold tracking-wider uppercase text-zinc-400 overflow-x-auto no-scrollbar">
+          <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-[13px] font-rajdhani font-bold tracking-wider uppercase text-zinc-300 leading-relaxed">
             <button
               onClick={onNavigateHome}
               className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center gap-1 shrink-0"
@@ -283,9 +283,9 @@ export default function CartPage({
                   <span className="text-[10px] text-zinc-400 font-sora">Official brand warranty</span>
                 </div>
                 <div className="p-3 rounded-xl bg-[#10141D] border border-white/10 text-center flex flex-col items-center justify-center">
-                  <RotateCcw className="w-5 h-5 text-[#FECD08] mb-1.5" />
-                  <span className="font-rajdhani font-bold text-xs text-white uppercase">7-Day Returns</span>
-                  <span className="text-[10px] text-zinc-400 font-sora">Hassle-free replacement</span>
+                  <ShieldCheck className="w-5 h-5 text-[#FECD08] mb-1.5" />
+                  <span className="font-rajdhani font-bold text-xs text-white uppercase">1 Year Warranty+1 Year Paid Support</span>
+                  <span className="text-[10px] text-zinc-400 font-sora">Official LBC Moto Support</span>
                 </div>
                 <div className="p-3 rounded-xl bg-[#10141D] border border-white/10 text-center flex flex-col items-center justify-center">
                   <Lock className="w-5 h-5 text-[#FECD08] mb-1.5" />

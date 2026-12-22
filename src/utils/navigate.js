@@ -13,4 +13,5 @@ export function navigateToPath(path) {
     window.history.pushState({}, "", clean);
   }
   window.dispatchEvent(new PopStateEvent("popstate"));
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 }

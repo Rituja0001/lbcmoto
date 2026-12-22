@@ -8,6 +8,7 @@ import { CATEGORIES_DATA, CATEGORY_GROUPS } from '../data/categoriesData'
 import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
 import Footer from '../components/Footer'
 import heroBg from '../assets/images/hero-banner.webp'
+import roadBg from '../assets/images/category-road-bg.webp'
 import { navigateToPath } from '../utils/navigate'
 import { getApplicableCoupon, useCouponOffers } from '../hooks/useCouponOffers'
 import CouponOfferBadge from '../components/CouponOfferBadge'
@@ -33,11 +34,20 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
           return { ...category, dbId: collection?.id }
         })
         const existingNames = new Set(CATEGORIES_DATA.map((c) => c.name.toLowerCase()))
+        const deactivatedApparel = new Set([
+          'riding jersey & balaclavas',
+          'men t-shirts',
+          'women t-shirts',
+          'plus & oversized t-shirts',
+          'jackets & pullovers',
+          'caps | badges | more'
+        ])
         const extra = data
           .filter(
             (col) =>
               col.title &&
               col.title.toLowerCase() !== 'top selling items' &&
+              !deactivatedApparel.has(col.title.toLowerCase()) &&
               !existingNames.has(col.title.toLowerCase())
           )
           .map((col) => ({
@@ -81,12 +91,22 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
   }, [categories, selectedGroup])
 
   return (
-    <div className="w-full min-h-screen bg-[#07090D] text-white flex flex-col font-sora selection:bg-[#FECD08] selection:text-[#212121] pt-16 sm:pt-20">
+    <div className="relative w-full min-h-screen bg-[#07090D] text-white flex flex-col font-sora selection:bg-[#FECD08] selection:text-[#212121] pt-16 sm:pt-20 overflow-x-hidden">
+      {/* Subtle Low-Opacity Moody Road Background */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <img
+          src={roadBg}
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover object-center opacity-[0.20]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07090D]/75 via-[#07090D]/70 to-[#07090D]/95" />
+      </div>
       
       {/* =========================================================================
           HERO BANNER FOR CATEGORIES (COMPACT HEIGHT + VISIBLE SCENIC BG)
          ========================================================================= */}
-      <section className="relative w-full overflow-hidden border-b border-white/10 py-6 sm:py-8 lg:py-10 bg-black">
+      <section className="relative z-10 w-full overflow-hidden border-b border-white/10 py-6 sm:py-8 lg:py-10 bg-black/80">
         {/* Cinematic Background Mountain Road Overlay (High Visibility) */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
           <img
@@ -197,7 +217,7 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
       {/* =========================================================================
           15 CATEGORIES MAIN GRID: 4-COLUMN DESKTOP GRID (grid-cols-4)
          ========================================================================= */}
-      <main className="flex-1 w-full max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 py-6 sm:py-10 lg:py-12">
+      <main className="relative z-10 flex-1 w-full max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 py-6 sm:py-10 lg:py-12">
         
         {/* Results Counter */}
         <div className="flex items-center justify-between mb-6 text-xs font-sora text-zinc-400">
@@ -270,10 +290,14 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
                     </span>
                   </div>
 
-                  {/* Top-Right Item Count */}
+                  {/* Top-Right Item Count (Dynamic from live products) */}
                   <div className="absolute top-2.5 right-2.5 z-10 hidden sm:block">
                     <span className="px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-sm text-[9px] sm:text-[10px] font-sora font-semibold text-zinc-300 shadow">
-                      {cat.itemCount}
+                      {categoryProducts.length > 0
+                        ? `${categoryProducts.length} ${categoryProducts.length === 1 ? 'Product' : 'Products'}`
+                        : cat.id === 'moto-maps'
+                        ? 'Routes & Guides'
+                        : 'Explore'}
                     </span>
                   </div>
                 </div>
@@ -308,7 +332,9 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
       </main>
 
       {/* Global Brand Footer */}
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
 
     </div>
   )

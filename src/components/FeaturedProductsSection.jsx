@@ -137,8 +137,21 @@ export default function FeaturedProductsSection({ onSelectProduct, onNavigateCat
           price: Number(p.price || 0),
           originalPrice: p.old_price ? Number(p.old_price) : Math.round(Number(p.price || 0) * 1.15),
           rating: Number(p.rating || 5),
-          badge: p.is_sale ? 'BESTSELLER' : null,
-          badgeColor: p.is_sale ? 'bg-[#FECD08] text-[#212121]' : undefined,
+          isNewModel: Boolean(p.is_new_model),
+          isTopSeller: Boolean(p.is_top_seller),
+          isSale: Boolean(p.is_sale),
+          badge: p.is_new_model
+            ? 'NEW MODEL'
+            : p.is_top_seller
+            ? 'TOP SELLER'
+            : p.is_sale
+            ? 'SALE'
+            : null,
+          badgeBg: p.is_new_model
+            ? 'bg-red-600 text-white font-black'
+            : p.is_top_seller || p.is_sale
+            ? 'bg-[#FECD08] text-slate-950 font-black'
+            : undefined,
           image: resolveMediaUrl(p.image),
         }))
         setFeaturedProducts(mapped.slice(0, 10))
@@ -368,9 +381,11 @@ function ProductCard({ product, isAdded, onAddToCart, onSelectProduct, coupon })
                 />
               ))}
             </div>
-            <span className="font-sora text-[10px] sm:text-xs font-semibold text-zinc-400">
-              ({product.reviewsCount})
-            </span>
+            {Number(product.reviewsCount) > 0 && (
+              <span className="font-sora text-[10px] sm:text-xs font-semibold text-zinc-400">
+                ({product.reviewsCount})
+              </span>
+            )}
           </div>
         </div>
 

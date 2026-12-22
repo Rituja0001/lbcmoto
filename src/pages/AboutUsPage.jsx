@@ -97,11 +97,11 @@ export default function AboutUsPage({
     },
     {
       q: 'Can I visit your office or test fit equipment on my motorcycle?',
-      a: 'Yes, our Registered Office and Technical Experience Center is located at Venkataswamy Reddy Building, 94/14, Annasandrapalya Main Rd, Annasandrapalya Extension, Vinayaka Nagar, HAL,, Bengaluru, Karnataka, 560017, India. You are welcome to visit by prior WhatsApp appointment (+91-9113267548) for trial fittings and cockpit advice.'
+      a: 'Yes, our Registered Office and Technical Experience Center is located at Venkataswamy Reddy Building, 94/14, Annasandrapalya Main Rd, Annasandrapalya Extension, Vinayaka Nagar, HAL, Bengaluru, Karnataka, 560017, India. You are welcome to visit by prior WhatsApp appointment (+91-9113267548) for trial fittings and cockpit advice.'
     },
     {
       q: 'How fast do you ship across India?',
-      a: 'All orders are dispatched within 24 business hours from our Bangalore warehouse using Bluedart Insured Air Express. Metro cities typically arrive in 2 to 3 days, while rest of India takes 3 to 5 business days with live tracking.'
+      a: 'All orders are dispatched within 24–48 business hours from our Bengaluru warehouse via insured courier partners. Express metro deliveries take 2 to 3 business days, while standard Pan-India delivery takes up to 10 business days depending on location and stock availability.'
     },
     {
       q: 'How do these screens connect to my smartphone and intercom?',

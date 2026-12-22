@@ -17,7 +17,7 @@ export default function FloatingSocialReviews({ followerCount = '10.6K' }) {
         onClick={() => setIsOpen(true)}
         aria-label="Open reviews and social tab"
         title="View Google Reviews & Instagram"
-        className="fixed left-0 top-1/2 -translate-y-1/2 z-40 bg-white text-slate-950 shadow-2xl border-y border-r border-slate-300 rounded-r-xl py-3 px-1.5 sm:py-3.5 sm:px-2 flex flex-col items-center gap-1.5 sm:gap-2 hover:bg-[#FECD08] transition-all cursor-pointer group select-none"
+        className="hidden sm:flex fixed left-0 top-1/2 -translate-y-1/2 z-40 bg-white text-slate-950 shadow-2xl border-y border-r border-slate-300 rounded-r-xl py-3.5 px-2 flex-col items-center gap-2 hover:bg-[#FECD08] transition-all cursor-pointer group select-none"
       >
         <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#FBBC05] text-[#FBBC05] group-hover:scale-110 transition-transform" />
         <span className="font-rajdhani font-black text-[11px] sm:text-[13px] tracking-widest uppercase [writing-mode:vertical-lr] rotate-180">

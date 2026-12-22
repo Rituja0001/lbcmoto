@@ -16,11 +16,12 @@ import {
 } from 'lucide-react'
 import { COLLECTION_PRODUCTS, COLLECTION_FILTERS } from '../data/collectionData'
 import { CATEGORIES_DATA } from '../data/categoriesData'
-import { API_BASE_URL, handleImgError, mapBackendProductToCard } from '../utils/api'
+import { API_BASE_URL, MODEL_TAG_ORDER, handleImgError, mapBackendProductToCard } from '../utils/api'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
 import heroBg from '../assets/images/hero-banner.webp'
+import roadBg from '../assets/images/category-road-bg.webp'
 
 export default function CollectionPage({
   categorySlug = '',
@@ -141,14 +142,33 @@ export default function CollectionPage({
   const dynamicFilters = useMemo(() => {
     const source = categoryProducts
     const types = ['All Types', ...new Set(source.map((p) => p.type).filter(Boolean))]
-    const models = ['All Models', ...new Set(source.map((p) => p.model).filter(Boolean))]
+    const tagSet = new Set()
+    source.forEach((p) => {
+      if (Array.isArray(p.modelTags)) {
+        p.modelTags.forEach((tag) => {
+          if (tag) tagSet.add(tag)
+        })
+      }
+    })
+    const orderedModels = [...tagSet].sort((a, b) => {
+      const ia = MODEL_TAG_ORDER.indexOf(a)
+      const ib = MODEL_TAG_ORDER.indexOf(b)
+      if (ia !== -1 && ib !== -1) return ia - ib
+      if (ia !== -1) return -1
+      if (ib !== -1) return 1
+      return a.localeCompare(b)
+    })
+    const models = ['All Models', ...orderedModels]
     return { types, models }
   }, [categoryProducts])
 
   const filteredProducts = useMemo(() => {
     let result = categoryProducts.filter((item) => {
       const matchType = selectedType === 'All Types' || item.type === selectedType
-      const matchModel = selectedModel === 'All Models' || item.model === selectedModel
+      const matchModel =
+        selectedModel === 'All Models' ||
+        (Array.isArray(item.modelTags) && item.modelTags.includes(selectedModel)) ||
+        item.model === selectedModel
       const matchStock = !inStockOnly || item.inStock
       const price = Number(item.price || 0)
       const matchPrice =
@@ -188,12 +208,22 @@ export default function CollectionPage({
   }
 
   return (
-    <div className="w-full min-h-screen bg-[#07090D] text-white flex flex-col font-sora selection:bg-[#FECD08] selection:text-[#212121] pt-16 sm:pt-20">
+    <div className="relative w-full min-h-screen bg-[#07090D] text-white flex flex-col font-sora selection:bg-[#FECD08] selection:text-[#212121] pt-16 sm:pt-20 overflow-x-hidden">
+      {/* Subtle Low-Opacity Moody Road Background */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <img
+          src={roadBg}
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover object-center opacity-[0.20]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07090D]/75 via-[#07090D]/70 to-[#07090D]/95" />
+      </div>
       
       {/* =========================================================================
           HERO BANNER FOR COLLECTION (EXACTLY MATCHING CATEGORIES PAGE AESTHETICS)
          ========================================================================= */}
-      <section className="relative w-full overflow-hidden border-b border-white/10 py-6 sm:py-8 lg:py-10 bg-black">
+      <section className="relative z-10 w-full overflow-hidden border-b border-white/10 py-6 sm:py-8 lg:py-10 bg-black/80">
         {/* Cinematic Background Mountain Road Overlay (High Visibility) */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
           <img
@@ -261,7 +291,7 @@ export default function CollectionPage({
       {/* =========================================================================
           MAIN LAYOUT: SIDEBAR FILTERS (LEFT) + PRODUCTS GRID (RIGHT)
          ========================================================================= */}
-      <main className="flex-1 w-full max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 py-6 sm:py-10">
+      <main className="relative z-10 flex-1 w-full max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 py-6 sm:py-10">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
@@ -369,39 +399,41 @@ export default function CollectionPage({
               </div>
 
               {/* Sub-Filter: Model */}
-              <div className="pt-3 border-t border-white/5">
-                <button
-                  type="button"
-                  onClick={() => setModelOpen(!modelOpen)}
-                  className="w-full flex items-center justify-between text-xs font-rajdhani font-bold uppercase tracking-wider text-zinc-300 hover:text-white cursor-pointer"
-                >
-                  <span>MODEL</span>
-                  <span className="text-[#FECD08] text-lg leading-none">{modelOpen ? '−' : '+'}</span>
-                </button>
+              {dynamicFilters.models.length > 1 && (
+                <div className="pt-3 border-t border-white/5">
+                  <button
+                    type="button"
+                    onClick={() => setModelOpen(!modelOpen)}
+                    className="w-full flex items-center justify-between text-xs font-rajdhani font-bold uppercase tracking-wider text-zinc-300 hover:text-white cursor-pointer"
+                  >
+                    <span>MODEL</span>
+                    <span className="text-[#FECD08] text-lg leading-none">{modelOpen ? '−' : '+'}</span>
+                  </button>
 
-                {modelOpen && (
-                  <div className="mt-3 space-y-1.5 font-sora text-xs">
-                    {dynamicFilters.models.map((mod) => {
-                      const isSel = selectedModel === mod
-                      return (
-                        <button
-                          key={mod}
-                          type="button"
-                          onClick={() => setSelectedModel(mod)}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-lg transition-colors flex items-center justify-between cursor-pointer ${
-                            isSel
-                              ? 'text-[#FECD08] font-semibold bg-white/5'
-                              : 'text-zinc-400 hover:text-white'
-                          }`}
-                        >
-                          <span>{mod}</span>
-                          {isSel && <div className="w-2 h-2 rounded-full bg-[#FECD08]" />}
-                        </button>
-                      )
-                    })}
-                  </div>
-                )}
-              </div>
+                  {modelOpen && (
+                    <div className="mt-3 space-y-1.5 font-sora text-xs">
+                      {dynamicFilters.models.map((mod) => {
+                        const isSel = selectedModel === mod
+                        return (
+                          <button
+                            key={mod}
+                            type="button"
+                            onClick={() => setSelectedModel(mod)}
+                            className={`w-full text-left px-2.5 py-1.5 rounded-lg transition-colors flex items-center justify-between cursor-pointer ${
+                              isSel
+                                ? 'text-[#FECD08] font-semibold bg-white/5'
+                                : 'text-zinc-400 hover:text-white'
+                            }`}
+                          >
+                            <span>{mod}</span>
+                            {isSel && <div className="w-2 h-2 rounded-full bg-[#FECD08]" />}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Sub-Filter: Price Range */}
               <div className="pt-3 border-t border-white/5">
@@ -594,23 +626,29 @@ export default function CollectionPage({
                           />
                         </button>
 
-                        {/* Diagonal NEW Badge (if present) */}
-                        {product.badge === 'NEW' && (
-                          <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10">
-                            <span className="px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-md bg-red-600 text-white font-rajdhani font-black text-[9px] sm:text-[11px] tracking-wider uppercase shadow-md">
-                              NEW
-                            </span>
-                          </div>
-                        )}
-
-                        {/* OUT OF STOCK Badge (if out of stock) */}
-                        {!product.inStock && (
-                          <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10">
+                        {/* Product Tag Badges (OUT OF STOCK / NEW MODEL / TOP SELLER / SALE) */}
+                        <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 flex flex-wrap gap-1.5 max-w-[75%]">
+                          {!product.inStock && (
                             <span className="px-2 py-0.5 rounded-md bg-zinc-800 border border-zinc-700 text-rose-400 font-rajdhani font-bold text-[9px] sm:text-[10px] tracking-wider uppercase shadow-md">
                               OUT OF STOCK
                             </span>
-                          </div>
-                        )}
+                          )}
+                          {product.inStock && product.isNewModel && (
+                            <span className="px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-md bg-red-600 text-white font-rajdhani font-black text-[9px] sm:text-[10px] tracking-wider uppercase shadow-md">
+                              NEW MODEL
+                            </span>
+                          )}
+                          {product.inStock && product.isTopSeller && (
+                            <span className="px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-md bg-[#FECD08] text-slate-950 font-rajdhani font-black text-[9px] sm:text-[10px] tracking-wider uppercase shadow-md">
+                              TOP SELLER
+                            </span>
+                          )}
+                          {product.inStock && !product.isNewModel && !product.isTopSeller && product.isSale && (
+                            <span className="px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-md bg-[#FECD08] text-slate-950 font-rajdhani font-black text-[9px] sm:text-[10px] tracking-wider uppercase shadow-md">
+                              SALE
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       {/* Lower Content Box */}
@@ -785,30 +823,32 @@ export default function CollectionPage({
               </div>
 
               {/* Model Filter */}
-              <div className="pt-3 border-t border-white/10">
-                <span className="text-xs font-rajdhani font-black uppercase text-[#FECD08] tracking-wider block mb-2">
-                  Hardware Model
-                </span>
-                <div className="flex flex-wrap gap-2 text-xs font-sora">
-                  {dynamicFilters.models.map((mod) => {
-                    const isSel = selectedModel === mod
-                    return (
-                      <button
-                        key={mod}
-                        type="button"
-                        onClick={() => setSelectedModel(mod)}
-                        className={`px-3 py-1.5 rounded-xl transition-colors ${
-                          isSel
-                            ? 'bg-[#FECD08] text-slate-950 font-bold'
-                            : 'bg-white/5 text-zinc-300 border border-white/5 hover:bg-white/10'
-                        }`}
-                      >
-                        {mod}
-                      </button>
-                    )
-                  })}
+              {dynamicFilters.models.length > 1 && (
+                <div className="pt-3 border-t border-white/10">
+                  <span className="text-xs font-rajdhani font-black uppercase text-[#FECD08] tracking-wider block mb-2">
+                    MODEL
+                  </span>
+                  <div className="flex flex-wrap gap-2 text-xs font-sora">
+                    {dynamicFilters.models.map((mod) => {
+                      const isSel = selectedModel === mod
+                      return (
+                        <button
+                          key={mod}
+                          type="button"
+                          onClick={() => setSelectedModel(mod)}
+                          className={`px-3 py-1.5 rounded-xl transition-colors ${
+                            isSel
+                              ? 'bg-[#FECD08] text-slate-950 font-bold'
+                              : 'bg-white/5 text-zinc-300 border border-white/5 hover:bg-white/10'
+                          }`}
+                        >
+                          {mod}
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* In Stock Only Switch */}
               <div className="pt-3 border-t border-white/10 flex items-center justify-between">
@@ -848,7 +888,9 @@ export default function CollectionPage({
       )}
 
       {/* Global Brand Footer */}
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
 
     </div>
   )

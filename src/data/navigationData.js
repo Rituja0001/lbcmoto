@@ -54,12 +54,12 @@ export const navigationData = [
     subcategories: byGroup('Accessories & Touring'),
   },
   {
-    id: 'apparel',
-    title: 'Apparel',
-    href: '#categories?group=Apparel%20%26%20Gear',
+    id: 'touring-gears',
+    title: 'Touring Gears',
+    href: '#categories?group=Touring%20Gears',
     isMegaMenu: true,
-    viewAllHref: '#categories?group=Apparel%20%26%20Gear',
-    subcategories: byGroup('Apparel & Gear'),
+    viewAllHref: '#categories?group=Touring%20Gears',
+    subcategories: byGroup('Touring Gears'),
   },
   {
     id: 'story',

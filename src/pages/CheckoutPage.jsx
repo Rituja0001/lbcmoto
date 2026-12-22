@@ -21,6 +21,17 @@ import { useAuth } from '../context/AuthContext'
 import { API_BASE_URL } from '../utils/api'
 import Footer from '../components/Footer'
 
+const INDIAN_STATES = [
+  'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh',
+  'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka',
+  'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram',
+  'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu',
+  'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal',
+  'Andaman and Nicobar Islands', 'Chandigarh',
+  'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Jammu and Kashmir',
+  'Ladakh', 'Lakshadweep', 'Puducherry'
+]
+
 export default function CheckoutPage({
   onNavigateHome,
   onNavigateCart,
@@ -77,7 +88,24 @@ export default function CheckoutPage({
 
   const handleInputChange = (e) => {
     const { name, value } = e.target
+    setPaymentError('')
     setFormData((prev) => ({ ...prev, [name]: value }))
+
+    // Auto-fill State & City from 6-digit Indian PIN code
+    if (name === 'pincode' && /^\d{6}$/.test(value.trim())) {
+      fetch(`https://api.postalpincode.in/pincode/${value.trim()}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          const po = data?.[0]?.PostOffice?.[0]
+          if (!po) return
+          setFormData((prev) => ({
+            ...prev,
+            city: prev.city || po.District || po.Block || '',
+            state: INDIAN_STATES.includes(po.State) ? po.State : prev.state
+          }))
+        })
+        .catch(() => {})
+    }
   }
 
   const priorityDeliveryFee = appliedCoupon?.discount_type === 'free_shipping' ? 0 : (formData.deliverySpeed === 'priority' ? 199 : 0)
@@ -143,6 +171,20 @@ export default function CheckoutPage({
     e.preventDefault()
     if (!cartItems.length) return
     setPaymentError('')
+
+    const missing = []
+    if (!formData.email.trim()) missing.push('Email')
+    if (!formData.phone.trim()) missing.push('Phone')
+    if (!formData.firstName.trim()) missing.push('First Name')
+    if (!formData.address1.trim()) missing.push('Address')
+    if (!formData.city.trim()) missing.push('City')
+    if (!formData.state.trim()) missing.push('State')
+    if (!/^\d{6}$/.test(formData.pincode.trim())) missing.push('Valid 6-digit PIN Code')
+    if (missing.length > 0) {
+      setPaymentError(`Please complete required fields: ${missing.join(', ')}.`)
+      return
+    }
+
     setIsSubmitting(true)
 
     try {
@@ -296,7 +338,7 @@ export default function CheckoutPage({
           {/* Breadcrumb Navigation Strip */}
           <section className="w-full border-b border-white/10 bg-[#0A0C10]/90 backdrop-blur-md py-3 sm:py-3.5">
             <div className="max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 flex items-center justify-between">
-              <nav className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-rajdhani font-bold tracking-wider uppercase text-zinc-400 overflow-x-auto no-scrollbar">
+              <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-[13px] font-rajdhani font-bold tracking-wider uppercase text-zinc-300 leading-relaxed">
                 <button
                   onClick={onNavigateHome}
                   className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center gap-1 shrink-0"
@@ -473,10 +515,33 @@ export default function CheckoutPage({
 
                     <div>
                       <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
+                        State *
+                      </label>
+                      <select
+                        aria-label="State"
+                        name="state"
+                        required
+                        value={formData.state}
+                        onChange={handleInputChange}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white focus:border-[#FECD08] outline-none font-sora cursor-pointer"
+                      >
+                        <option value="" className="bg-[#10141D] text-zinc-400">Select State</option>
+                        {INDIAN_STATES.map((st) => (
+                          <option key={st} value={st} className="bg-[#10141D] text-white">
+                            {st}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-rajdhani font-bold text-zinc-300 uppercase tracking-wider block mb-1.5">
                         PIN Code *
                       </label>
-                      <input aria-label="Input"
+                      <input aria-label="PIN Code"
                         type="text"
+                        inputMode="numeric"
+                        maxLength={6}
                         name="pincode"
                         required
                         placeholder="411001"

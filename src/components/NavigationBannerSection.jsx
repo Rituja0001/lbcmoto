@@ -86,15 +86,15 @@ export default function NavigationBannerSection() {
         </div>
 
         {/* Right Side: 3 Cross Slices with Clear Upper Image + Solid Black Docked Bottom */}
-        <div className="relative flex-1 h-full flex overflow-hidden -ml-[100px] z-20">
+        <div className="relative flex-1 h-full flex overflow-hidden -ml-[56px] z-20">
           {NAV_BRANDS.map((brand, index) => {
             const isHovered = hoveredBrand === brand.id
             const isLast = index === NAV_BRANDS.length - 1
 
-            // 100px diagonal slant: dynamic cross slash
+            // Subtle 56px diagonal slant so every product image fits cleanly with zero cropping
             const clipPathStyle = isLast
-              ? 'polygon(100px 0, 100% 0, 100% 100%, 0 100%)'
-              : 'polygon(100px 0, 100% 0, calc(100% - 100px) 100%, 0 100%)'
+              ? 'polygon(56px 0, 100% 0, 100% 100%, 0 100%)'
+              : 'polygon(56px 0, 100% 0, calc(100% - 56px) 100%, 0 100%)'
 
             return (
               <div
@@ -104,27 +104,31 @@ export default function NavigationBannerSection() {
                 onClick={() => handleShopClick(brand.categorySlug)}
                 style={{
                   clipPath: clipPathStyle,
-                  marginLeft: index === 0 ? '0px' : '-100px',
+                  marginLeft: index === 0 ? '0px' : '-56px',
                   zIndex: isHovered ? 30 : index + 10
                 }}
-                className={`relative flex-1 h-full flex flex-col justify-between transition-all duration-500 ease-out cursor-pointer group overflow-hidden bg-[#0A0C10] ${
+                className={`relative flex-1 h-full flex flex-col justify-between transition-all duration-500 ease-out cursor-pointer group overflow-hidden bg-[#06090F] ${
                   isHovered ? 'flex-[1.2]' : 'flex-1'
                 } shadow-[-20px_0_40px_rgba(0,0,0,0.85)] border-r border-white/5`}
               >
-                {/* 1. Upper Product Image Area: Clean, Unobstructed Full View */}
-                <div className="relative w-full flex-1 overflow-hidden bg-black">
+                {/* 1. Upper Product Image Area: Full Uncropped View */}
+                <div
+                  className={`relative w-full flex-1 min-h-0 overflow-hidden bg-gradient-to-b from-[#0C121D] via-[#06090F] to-black flex items-center justify-center pt-5 pb-2 ${
+                    isLast ? 'pl-14 pr-5' : 'pl-12 pr-12'
+                  }`}
+                >
                   <img
                     src={brand.image}
                     alt={`${brand.name} Motorcycle Navigation Display`}
-                    className={`w-full h-full object-cover ${brand.imgObjectPos} group-hover:scale-108 transition-transform duration-700 brightness-95 group-hover:brightness-105`}
+                    className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-700 brightness-100 group-hover:brightness-110"
                   />
 
-                  {/* Gentle vignette around image edges */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/60 pointer-events-none" />
+                  {/* Subtle bottom blend into docked label */}
+                  <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
 
                   {/* Subtle color tint on hover */}
                   <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-15 transition-opacity duration-500 pointer-events-none"
+                    className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none"
                     style={{ backgroundColor: brand.accentColor }}
                   />
                 </div>
@@ -196,13 +200,12 @@ export default function NavigationBannerSection() {
                 className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl cursor-pointer group active:scale-[0.98] transition-transform bg-black flex flex-col"
               >
                 {/* Upper Product Image */}
-                <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden">
+                <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-gradient-to-b from-[#0C121D] via-[#06090F] to-black p-3 flex items-center justify-center">
                   <img
                     src={brand.image}
                     alt={`${brand.name} Display`}
-                    className="w-full h-full object-cover object-center brightness-95 group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain object-center brightness-100 group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
                 </div>
 
                 {/* Grounded Black Bottom Dock */}

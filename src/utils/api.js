@@ -18,6 +18,48 @@ export function resolveMediaUrl(path) {
   return str.startsWith("/") ? str : `/${str}`;
 }
 
+const MODEL_TAG_RULES = [
+  // Bike / Fitment compatibility
+  { label: "BMW", regex: /\b(bmw|bm6|bm300|s5\s*pro|b3\s*elite|r1300|f750|750\/850|850gs|900\s*gsa)\b/i },
+  { label: "Universal", regex: /\buniversal\b/i },
+  { label: "KTM", regex: /\bktm\b/i },
+  { label: "Himalayan", regex: /\bhimalayan\b/i },
+  { label: "Ducati", regex: /\bducati\b/i },
+  { label: "Honda", regex: /\bhonda\b/i },
+  // Product features / types
+  { label: "Radar", regex: /\b(radar|blind\s*spot)\b/i },
+  { label: "Dashcam", regex: /\b(dashcam|dascam)\b/i },
+  { label: "TPMS", regex: /\btpms\b/i },
+  { label: "CarPlay", regex: /\bcarplay\b/i },
+  { label: "Intercom", regex: /\bintercom\b/i },
+  { label: "Spare Parts", regex: /\b(spare\s*parts?|repair)\b/i },
+  { label: "Mounts & Brackets", regex: /\b(mount|bracket|sunvisor)\b/i },
+  { label: "Auxiliary Lights", regex: /\b(auxiliary\s*light|driving\s*light|fog\s*light)\b/i },
+  { label: "Chargers", regex: /\bcharger\b/i },
+  { label: "Bags & Covers", regex: /\b(saddle\s*bag|side\s*bag|rain\s*cover|pianeer|pannier)\b/i },
+  // Brands / Series
+  { label: "Carpuride", regex: /\bcarpuride\b/i },
+  { label: "Aoocci", regex: /\baoocci\b/i },
+  { label: "ASMAX", regex: /\basmax\b/i },
+  { label: "M3 Elite", regex: /\bm3\s*elite\b/i },
+  { label: "S3 Elite", regex: /\b(s3\s*elite|s3e|s3p|s3l)\b/i },
+  { label: "Rhinowalk", regex: /\brhinowalk\b/i },
+  { label: "Kewig", regex: /\b(kewig|keywig)\b/i },
+];
+
+export const MODEL_TAG_ORDER = MODEL_TAG_RULES.map((r) => r.label);
+
+export function extractModelTags(p) {
+  const text = `${p?.title || ""} ${p?.description || ""}`;
+  const tags = [];
+  for (const rule of MODEL_TAG_RULES) {
+    if (rule.regex.test(text)) {
+      tags.push(rule.label);
+    }
+  }
+  return tags;
+}
+
 export function mapBackendProductToCard(p) {
   const price = Number(p.price || 0);
   const oldPrice = p.old_price ? Number(p.old_price) : Math.round(price * 1.15);
@@ -25,6 +67,7 @@ export function mapBackendProductToCard(p) {
   const variants = Array.isArray(p.variants) && p.variants.length > 0
     ? p.variants.map((v) => v.color).filter(Boolean)
     : ["Standard Kit"];
+  const modelTags = extractModelTags(p);
 
   return {
     id: p.slug || String(p.id),
@@ -37,14 +80,32 @@ export function mapBackendProductToCard(p) {
     reviewsCount: p.reviews_count || 12,
     type: p.category || "Navigation & Radar",
     collections: Array.isArray(p.collections) ? p.collections : [],
-    model: p.model_number || p.vendor || "LBC MOTO",
+    model: modelTags[0] || p.vendor || "LBC MOTO",
+    modelTags,
+    isNewModel: Boolean(p.is_new_model),
+    isTopSeller: Boolean(p.is_top_seller),
+    isSale: Boolean(p.is_sale),
     inStock: stockQty > 0,
-    badge: p.is_sale ? "SALE" : stockQty <= 0 ? "OUT OF STOCK" : null,
-    badgeBg: p.is_sale
-      ? "bg-[#FECD08] text-slate-950 font-black"
-      : stockQty <= 0
-      ? "bg-zinc-800 text-zinc-400 font-bold"
-      : undefined,
+    badge:
+      stockQty <= 0
+        ? "OUT OF STOCK"
+        : p.is_new_model
+        ? "NEW MODEL"
+        : p.is_top_seller
+        ? "TOP SELLER"
+        : p.is_sale
+        ? "SALE"
+        : null,
+    badgeBg:
+      stockQty <= 0
+        ? "bg-zinc-800 text-zinc-400 font-bold"
+        : p.is_new_model
+        ? "bg-red-600 text-white font-black"
+        : p.is_top_seller
+        ? "bg-[#FECD08] text-slate-950 font-black"
+        : p.is_sale
+        ? "bg-[#FECD08] text-slate-950 font-black"
+        : undefined,
     image: resolveMediaUrl(p.image),
     variants,
     raw: p,
@@ -155,8 +216,19 @@ export function mapBackendProductToDetail(p) {
     category: p.category || "Navigation & Radar",
     categorySlug: "lbc-moto-navigation",
     sku: p.sku || `LBC-${p.id}`,
-    badge: p.is_sale ? "BESTSELLER" : "IN STOCK",
-    badgeColor: "bg-[#FECD08] text-slate-950 font-black",
+    isNewModel: Boolean(p.is_new_model),
+    isTopSeller: Boolean(p.is_top_seller),
+    isSale: Boolean(p.is_sale),
+    badge: p.is_new_model
+      ? "NEW MODEL"
+      : p.is_top_seller
+      ? "TOP SELLER"
+      : p.is_sale
+      ? "SALE"
+      : "IN STOCK",
+    badgeColor: p.is_new_model
+      ? "bg-red-600 text-white font-black"
+      : "bg-[#FECD08] text-slate-950 font-black",
     price,
     originalPrice,
     discountPercentage,

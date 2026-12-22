@@ -14,74 +14,20 @@ import {
   PackageCheck,
   ShieldAlert
 } from 'lucide-react'
-import Footer from '../components/Footer'
-import heroBg from '../assets/images/hero-banner.webp'
+import PolicyLayout from '../components/PolicyLayout'
 
 export default function RefundPolicyPage({
-  onNavigateHome,
-  onNavigatePrivacy,
-  onNavigateTerms
+  onNavigateHome
 }) {
   return (
-    <div className="w-full min-h-screen bg-[#07090D] text-white flex flex-col font-sora selection:bg-[#FECD08] selection:text-[#212121] pt-16 sm:pt-20">
-      
-      {/* =========================================================================
-          HERO BANNER (COMPACT CINEMATIC THEME)
-         ========================================================================= */}
-      <section className="relative w-full min-h-[260px] sm:min-h-[300px] flex items-center bg-[#050505] overflow-hidden border-b border-white/10">
-        
-        {/* Cinematic Background Mountain Road */}
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          <img
-            src={heroBg}
-            alt="LBC Moto Road"
-            className="w-full h-full object-cover object-center scale-100 opacity-75 transition-transform duration-1000 ease-out"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07090D]/95 via-[#07090D]/65 to-black/45" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07090D] via-transparent to-black/30" />
-        </div>
-
-        {/* Golden Radial Glow */}
-        <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-[#FECD08]/15 blur-[120px] pointer-events-none rounded-full" />
-
-        <div className="relative z-10 w-full max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 py-8 sm:py-10">
-          
-          {/* Breadcrumb nav */}
-          <nav className="flex items-center gap-2 text-xs font-rajdhani font-bold tracking-wider uppercase text-zinc-400 mb-3">
-            <button
-              onClick={onNavigateHome}
-              className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center gap-1"
-            >
-              <Compass className="w-3.5 h-3.5 text-[#FECD08]" />
-              <span>HOME</span>
-            </button>
-            <ChevronRight className="w-3 h-3 text-zinc-600" />
-            <span className="text-zinc-400">LEGAL COMPLIANCE</span>
-            <ChevronRight className="w-3 h-3 text-zinc-600" />
-            <span className="text-[#FECD08]">REFUND & SHIPPING POLICY</span>
-          </nav>
-
-          <div className="max-w-3xl">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase leading-[0.95] tracking-tight mb-3 font-rajdhani text-white">
-              RETURN, REPAIR & <span className="text-[#FECD08]">WARRANTY POLICY</span>
-            </h1>
-
-            <p className="font-sora text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-2xl font-normal">
-              Official policies regarding returns, arrival manufacturing defect replacements, 1-year repair warranty, and additional paid repair services for LBC Moto Store.
-            </p>
-          </div>
-
-        </div>
-
-        {/* Bottom Line Accent */}
-        <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-[#FECD08] via-[#FECD08]/40 to-transparent z-20" />
-      </section>
-
-      {/* =========================================================================
-          MAIN REFUND & SHIPPING CONTENT
-         ========================================================================= */}
-      <main className="flex-1 w-full max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 py-10 sm:py-16">
-        <div className="max-w-4xl mx-auto space-y-8 sm:space-y-10">
+    <PolicyLayout
+      activeTab="refund"
+      title="RETURN, REPAIR &"
+      highlight="WARRANTY POLICY"
+      subtitle="Official policies regarding returns, arrival manufacturing defect replacements, 1-year repair warranty, and additional paid repair services for LBC Moto Store."
+      breadcrumbLabel="RETURN & WARRANTY"
+      onNavigateHome={onNavigateHome}
+    >
 
           {/* Section 1: Return & Arrival Replacement Policy */}
           <div className="rounded-2xl bg-[#10141D] border border-white/10 p-6 sm:p-8 lg:p-10 shadow-xl space-y-6">
@@ -261,7 +207,7 @@ export default function RefundPolicyPage({
                     OFFICIAL REGISTERED OFFICE
                   </div>
                   <p className="font-sora text-xs text-zinc-200 leading-relaxed font-medium">
-                    Venkataswamy Reddy Building, 94/14, Annasandrapalya Main Rd, Annasandrapalya Extension, Vinayaka Nagar, HAL,, Bengaluru, Karnataka, 560017, India
+                    Venkataswamy Reddy Building, 94/14, Annasandrapalya Main Rd, Annasandrapalya Extension, Vinayaka Nagar, HAL, Bengaluru, Karnataka, 560017, India
                   </p>
                 </div>
               </div>
@@ -270,12 +216,6 @@ export default function RefundPolicyPage({
 
           </div>
 
-        </div>
-      </main>
-
-      {/* Global Brand Footer */}
-      <Footer />
-
-    </div>
+    </PolicyLayout>
   )
 }

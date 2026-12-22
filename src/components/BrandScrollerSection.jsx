@@ -93,15 +93,30 @@ const BRANDS = [
     )
   },
   {
-    id: 'power-x3',
-    name: 'POWER X3',
+    id: 'novax',
+    name: 'NovaX',
     logo: (
       <div className="flex items-center gap-1.5 text-black">
         <svg className="w-4 h-4 sm:w-5 sm:h-5 fill-black shrink-0" viewBox="0 0 24 24">
           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
         </svg>
-        <span className="font-rajdhani font-black text-base sm:text-lg tracking-wider text-black uppercase">
-          POWER X<span className="text-xs font-black align-super">3</span>
+        <span className="font-rajdhani font-black text-base sm:text-lg tracking-wider text-black">
+          Nova<span className="text-zinc-700">X</span>
+        </span>
+      </div>
+    )
+  },
+  {
+    id: 'anchilex',
+    name: 'AnchiLex',
+    logo: (
+      <div className="flex items-center gap-1.5 text-black">
+        <svg className="w-4 h-4 sm:w-5 sm:h-5 fill-none stroke-black stroke-[2.4] shrink-0" viewBox="0 0 24 24">
+          <path d="M12 3l8 16H4L12 3z" />
+          <path d="M9.5 14h5" />
+        </svg>
+        <span className="font-sora font-extrabold text-sm sm:text-base tracking-tight text-black">
+          Anchi<span className="text-zinc-700">Lex</span>
         </span>
       </div>
     )

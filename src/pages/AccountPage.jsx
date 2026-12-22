@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useWishlist } from "../context/WishlistContext";
-import { handleImgError } from "../utils/api";
+import { handleImgError, API_BASE_URL } from "../utils/api";
 import Footer from "../components/Footer";
 
 export default function AccountPage({ onNavigateHome, onSelectProduct }) {
@@ -36,6 +36,64 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
   });
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
+  const [resetMode, setResetMode] = useState(false);
+  const [resetStep, setResetStep] = useState("request"); // 'request' | 'verify'
+  const [resetForm, setResetForm] = useState({ email: "", code: "", newPassword: "" });
+  const [resetMessage, setResetMessage] = useState("");
+  const [resetDevCode, setResetDevCode] = useState("");
+
+  const handleRequestReset = async (e) => {
+    e.preventDefault();
+    setAuthError("");
+    setResetMessage("");
+    setResetDevCode("");
+    setAuthBusy(true);
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/customer/forgot-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: resetForm.email.trim() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not send reset code.");
+      setResetMessage(data.message || "Reset code generated.");
+      if (data.dev_code) setResetDevCode(data.dev_code);
+      setResetStep("verify");
+    } catch (err) {
+      setAuthError(err.message);
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const handleConfirmReset = async (e) => {
+    e.preventDefault();
+    setAuthError("");
+    setResetMessage("");
+    setAuthBusy(true);
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/customer/reset-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: resetForm.email.trim(),
+          code: resetForm.code.trim(),
+          new_password: resetForm.newPassword,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not reset password.");
+      setResetMode(false);
+      setResetStep("request");
+      setAuthMode("login");
+      setAuthForm((p) => ({ ...p, email: resetForm.email.trim(), password: "" }));
+      setResetMessage(data.message || "Password updated! Please sign in.");
+    } catch (err) {
+      setAuthError(err.message);
+    } finally {
+      setAuthBusy(false);
+    }
+  };
 
   const [activeTab, setActiveTab] = useState(() => {
     if (typeof window !== "undefined") {
@@ -248,6 +306,25 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                 </button>
               </div>
 
+              {authMode === "login" && !resetMode && (
+                <div className="flex justify-end -mt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setResetMode(true);
+                      setResetStep("request");
+                      setAuthError("");
+                      setResetMessage("");
+                      setResetDevCode("");
+                      setResetForm((p) => ({ ...p, email: authForm.email || "" }));
+                    }}
+                    className="text-xs font-sora text-[#FECD08] hover:underline cursor-pointer"
+                  >
+                    Forgot Password?
+                  </button>
+                </div>
+              )}
+
               <button
                 type="submit"
                 disabled={authBusy}
@@ -256,6 +333,95 @@ export default function AccountPage({ onNavigateHome, onSelectProduct }) {
                 {authBusy ? "Please wait..." : authMode === "login" ? "Sign In" : "Create Account"}
               </button>
             </form>
+
+            {resetMessage && !resetMode && (
+              <div className="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
+                {resetMessage}
+              </div>
+            )}
+
+            {resetMode && (
+              <div className="mt-5 pt-5 border-t border-white/10 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-rajdhani font-black text-base uppercase text-[#FECD08] tracking-wider">
+                    Reset Your Password
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setResetMode(false);
+                      setAuthError("");
+                      setResetDevCode("");
+                    }}
+                    className="text-xs text-zinc-400 hover:text-white cursor-pointer"
+                  >
+                    Back to Sign In
+                  </button>
+                </div>
+
+                {resetMessage && (
+                  <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
+                    {resetMessage}
+                    {resetDevCode && (
+                      <div className="mt-1 font-bold text-[#FECD08]">
+                        Local Test Code: {resetDevCode}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {resetStep === "request" ? (
+                  <form onSubmit={handleRequestReset} className="space-y-3">
+                    <input
+                      aria-label="Reset Email"
+                      type="email"
+                      required
+                      placeholder="Enter your registered email"
+                      value={resetForm.email}
+                      onChange={(e) => setResetForm((p) => ({ ...p, email: e.target.value }))}
+                      className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={authBusy}
+                      className="w-full py-2.5 rounded-xl bg-[#FECD08] hover:bg-white text-slate-950 font-rajdhani font-black text-sm uppercase tracking-wider cursor-pointer disabled:opacity-60"
+                    >
+                      {authBusy ? "Sending..." : "Send Reset Code"}
+                    </button>
+                  </form>
+                ) : (
+                  <form onSubmit={handleConfirmReset} className="space-y-3">
+                    <input
+                      aria-label="6-digit Reset Code"
+                      type="text"
+                      required
+                      maxLength={6}
+                      placeholder="6-digit reset code"
+                      value={resetForm.code}
+                      onChange={(e) => setResetForm((p) => ({ ...p, code: e.target.value }))}
+                      className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
+                    />
+                    <input
+                      aria-label="New Password"
+                      type="password"
+                      required
+                      minLength={6}
+                      placeholder="New password (min 6 characters)"
+                      value={resetForm.newPassword}
+                      onChange={(e) => setResetForm((p) => ({ ...p, newPassword: e.target.value }))}
+                      className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:border-[#FECD08] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={authBusy}
+                      className="w-full py-2.5 rounded-xl bg-[#FECD08] hover:bg-white text-slate-950 font-rajdhani font-black text-sm uppercase tracking-wider cursor-pointer disabled:opacity-60"
+                    >
+                      {authBusy ? "Updating..." : "Update Password"}
+                    </button>
+                  </form>
+                )}
+              </div>
+            )}
           </div>
         </div>
         <Footer />

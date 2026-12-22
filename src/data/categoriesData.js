@@ -99,72 +99,44 @@ export const CATEGORIES_DATA = [
     image: '/images/Motorcycle-Spares.webp',
     accent: '#EF4444'
   },
+  // --- TOURING GEARS (Promoted in place of Apparel until Print-on-Demand integration is ready) ---
   {
-    id: 'riding-jersey-balaclavas',
-    name: 'Riding Jersey & Balaclavas',
-    shortName: 'Jerseys & Masks',
-    group: 'Apparel & Gear',
-    badge: 'COOLMAX UV',
-    itemCount: '15 Products',
-    desc: 'Aerodynamic UV-shielded riding jerseys, thermal balaclavas & neck gaiters',
+    id: 'touring-bags',
+    name: 'Touring Bags',
+    shortName: 'Touring Bags',
+    group: 'Touring Gears',
+    badge: 'WEATHERPROOF',
+    itemCount: 'Explore',
+    desc: 'Waterproof saddle bags, tail packs & quick-release panniers built for long-distance touring',
+    image: '/images/Motorcycle-Bags.webp',
+    accent: '#FECD08'
+  },
+  {
+    id: 'cooling-riding-vest',
+    name: 'Cooling Riding Vest',
+    shortName: 'Cooling Vest',
+    group: 'Touring Gears',
+    badge: 'ALL-WEATHER',
+    itemCount: 'Explore',
+    desc: 'Evaporative cooling vests & breathable thermal gear engineered for hot highway rides',
     image: '/images/categories/Rider-Jersey.png',
-    accent: '#FECD08'
+    accent: '#38BDF8'
   },
   {
-    id: 'men-tshirts',
-    name: 'Men T-shirts',
-    shortName: 'Men Tees',
-    group: 'Apparel & Gear',
-    badge: '100% COTTON',
-    itemCount: '20 Products',
-    desc: 'Signature compass graphic tees, bio-washed combed cotton rider lifestyle tees',
-    image: '/images/T-shirts.webp',
-    accent: '#FECD08'
-  },
-  {
-    id: 'women-tshirts',
-    name: 'Women T-shirts',
-    shortName: 'Women Tees',
-    group: 'Apparel & Gear',
-    badge: 'RIDER FIT',
-    itemCount: '12 Products',
-    desc: 'Tailored comfort fit adventure tees for women motorcyclists & explorers',
-    image: '/images/categories/Women-T-shirts.jpg',
-    accent: '#EC4899'
-  },
-  {
-    id: 'plus-oversized-tshirts',
-    name: 'Plus & Oversized T-shirts',
-    shortName: 'Oversized Tees',
-    group: 'Apparel & Gear',
-    badge: 'STREETWEAR',
-    itemCount: '14 Products',
-    desc: 'Relaxed drop-shoulder heavyweight 240 GSM street & ride graphic tees',
-    image: '/images/categories/Plus-&-Oversized.jpg',
-    accent: '#8B5CF6'
-  },
-  {
-    id: 'jackets-pullovers',
-    name: 'JACKETS & PULLOVERS',
-    shortName: 'Jackets & Hoodies',
-    group: 'Apparel & Gear',
-    badge: 'WINDPROOF',
-    itemCount: '9 Products',
-    desc: 'Heavyweight adventure riding hoodies, insulated softshell windbreakers & pullovers',
-    image: '/images/categories/JACKETS-&-PULLOVERS.jpg',
-    accent: '#F97316'
-  },
-  {
-    id: 'caps-badges-more',
-    name: 'Caps | Badges | More',
-    shortName: 'Caps & Badges',
-    group: 'Apparel & Gear',
-    badge: 'COLLECTIBLES',
-    itemCount: '18 Products',
-    desc: 'Curved snapback caps, embroidered iron-on adventure patches, keychains & badges',
-    image: '/images/categories/Caps-Badges-More.jpg',
+    id: 'moto-maps',
+    name: 'MOTO Maps',
+    shortName: 'MOTO Maps',
+    group: 'Touring Gears',
+    badge: 'COMING SOON',
+    itemCount: 'Routes & Guides',
+    desc: 'Curated motorcycle touring routes, offline GPX packs & adventure trail maps across India',
+    image: '/images/LBC-MOTO.webp',
     accent: '#FECD08'
   }
+  /*
+   * DEACTIVATED: Apparel categories paused until Print-on-Demand supplier supports custom API integration.
+   * Categories: riding-jersey-balaclavas, men-tshirts, women-tshirts, plus-oversized-tshirts, jackets-pullovers, caps-badges-more
+   */
 ]
 
 export const CATEGORY_GROUPS = [
@@ -173,5 +145,5 @@ export const CATEGORY_GROUPS = [
   'Audio & Comms',
   'Lighting & Safety',
   'Accessories & Touring',
-  'Apparel & Gear'
+  'Touring Gears'
 ]

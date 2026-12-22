@@ -9,11 +9,15 @@ import CheckoutPage from "./pages/CheckoutPage";
 import ContactUsPage from "./pages/ContactUsPage";
 import AboutUsPage from "./pages/AboutUsPage";
 import SosButtonTermsPage from "./pages/SosButtonTermsPage";
+import MotoMapsTermsPage from "./pages/MotoMapsTermsPage";
+import WarrantyRegistrationPage from "./pages/WarrantyRegistrationPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsConditionsPage from "./pages/TermsConditionsPage";
 import RefundPolicyPage from "./pages/RefundPolicyPage";
 import AccountPage from "./pages/AccountPage";
 import TrackOrderPage from "./pages/TrackOrderPage";
+import MotoMapsPage from "./pages/MotoMapsPage";
 import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import { AuthProvider } from "./context/AuthContext";
@@ -22,7 +26,11 @@ import { slugifyGroup } from "./utils/navigate";
 
 function parseLocation() {
   if (typeof window === "undefined") {
+    if (p === "/" || p === "/home") {
     return { page: "home", categoryGroup: "All Categories", categorySlug: "", productId: "carpuride-w702bs" };
+  }
+
+  return { page: "not-found", categoryGroup: "All Categories", categorySlug: "", productId: "" };
   }
 
   const hash = window.location.hash || "";
@@ -56,8 +64,13 @@ function parseLocation() {
     else if (cleanG.includes("comm")) categoryGroup = "Communication";
     else if (cleanG.includes("light")) categoryGroup = "Lighting";
     else if (cleanG.includes("access")) categoryGroup = "Accessories";
-    else if (cleanG.includes("apparel")) categoryGroup = "Apparel";
+    else if (cleanG.includes("touring")) categoryGroup = "Touring Gears";
+    else if (cleanG.includes("apparel")) categoryGroup = "Touring Gears";
     else categoryGroup = groupParam;
+  }
+
+  if (p === "/moto-maps" || p === "/categories/moto-maps" || p === "/products/moto-maps") {
+    return { page: "moto-maps", categoryGroup: "Touring Gears", categorySlug: "", productId: "carpuride-w702bs" };
   }
 
   if (p.startsWith("/categories/")) {
@@ -89,12 +102,20 @@ function parseLocation() {
   if (p.startsWith("/about")) return { page: "about", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
   if (p.startsWith("/privacy-policy") || p === "/privacy") return { page: "privacy", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
   if (p.startsWith("/sos-button-terms")) return { page: "sos-terms", categoryGroup, categorySlug: "", productId: "" };
+  if (p.startsWith("/moto-maps-terms")) return { page: "moto-maps-terms", categoryGroup, categorySlug: "", productId: "" };
+  if (p.startsWith("/warranty-registration") || p.startsWith("/register-warranty")) {
+    return { page: "warranty-registration", categoryGroup, categorySlug: "", productId: "" };
+  }
   if (p.startsWith("/terms-and-conditions") || p === "/terms") return { page: "terms", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
   if (p.startsWith("/refund-policy") || p.startsWith("/shipping-policy") || p.startsWith("/warranty")) {
     return { page: "refund", categoryGroup, categorySlug: "", productId: "carpuride-w702bs" };
   }
 
-  return { page: "home", categoryGroup: "All Categories", categorySlug: "", productId: "carpuride-w702bs" };
+  if (p === "/" || p === "/home") {
+    return { page: "home", categoryGroup: "All Categories", categorySlug: "", productId: "carpuride-w702bs" };
+  }
+
+  return { page: "not-found", categoryGroup: "All Categories", categorySlug: "", productId: "" };
 }
 
 function AppContent() {
@@ -121,6 +142,32 @@ function AppContent() {
     };
   }, []);
 
+  // Always open every navigated page from the very top + update document title (SEO)
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const titleMap = {
+      home: "LBC Moto | Motorcycle Navigation, Dashcams, Radar & Touring Gear",
+      categories: "Categories | LBC Moto",
+      products: "Shop Gear | LBC Moto",
+      product: "Product Details | LBC Moto",
+      cart: "Shopping Cart | LBC Moto",
+      checkout: "Checkout | LBC Moto",
+      contact: "Contact Us | LBC Moto",
+      "track-order": "Track Your Order | LBC Moto",
+      account: "My Account | LBC Moto",
+      about: "About Us | LBC Moto",
+      privacy: "Privacy Policy | LBC Moto",
+      terms: "Terms & Conditions | LBC Moto",
+      refund: "Return, Repair & Warranty Policy | LBC Moto",
+      "sos-terms": "SOS Button App Terms | LBC Moto",
+      "moto-maps-terms": "MOTO Maps Terms of Use | LBC Moto",
+      "moto-maps": "MOTO Maps | LBC Moto",
+      "warranty-registration": "Warranty Registration | LBC Moto",
+      "not-found": "Page Not Found | LBC Moto",
+    };
+    document.title = titleMap[currentPage] || "LBC Moto";
+  }, [currentPage, selectedProductId, selectedCategorySlug, selectedCategoryGroup]);
+
   const handleNavigate = (page, param) => {
     setCurrentPage(page);
     let targetPath = "/";
@@ -131,9 +178,16 @@ function AppContent() {
       targetPath = grp && grp !== "All Categories" ? `/categories?group=${slugifyGroup(grp)}` : "/categories";
     } else if (page === "products" || page === "collection") {
       const catSlug = param || "";
-      setSelectedCategorySlug(catSlug);
-      setCurrentPage("products");
-      targetPath = catSlug ? `/categories/${slugifyGroup(catSlug)}` : "/products";
+      if (slugifyGroup(catSlug) === "moto-maps") {
+        setCurrentPage("moto-maps");
+        targetPath = "/moto-maps";
+      } else {
+        setSelectedCategorySlug(catSlug);
+        setCurrentPage("products");
+        targetPath = catSlug ? `/categories/${slugifyGroup(catSlug)}` : "/products";
+      }
+    } else if (page === "moto-maps") {
+      targetPath = "/moto-maps";
     } else if (page === "cart") {
       targetPath = "/cart";
     } else if (page === "checkout") {
@@ -150,6 +204,10 @@ function AppContent() {
       targetPath = "/privacy-policy";
     } else if (page === "sos-terms") {
       targetPath = "/sos-button-terms";
+    } else if (page === "moto-maps-terms") {
+      targetPath = "/moto-maps-terms";
+    } else if (page === "warranty-registration") {
+      targetPath = "/warranty-registration";
     } else if (page === "terms") {
       targetPath = "/terms-and-conditions";
     } else if (page === "refund") {
@@ -163,7 +221,7 @@ function AppContent() {
     if (window.location.pathname + window.location.search !== targetPath || window.location.hash) {
       window.history.pushState({}, "", targetPath);
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 
   const handleSelectProduct = (productId) => {
@@ -171,7 +229,7 @@ function AppContent() {
     setSelectedProductId(pId);
     setCurrentPage("product");
     window.history.pushState({}, "", `/product/${pId}`);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 
   return (
@@ -186,6 +244,12 @@ function AppContent() {
           onNavigateHome={() => handleNavigate("home")}
           onNavigateCollection={(catSlug) => handleNavigate("products", catSlug)}
           onSelectProduct={handleSelectProduct}
+        />
+      ) : currentPage === "moto-maps" ? (
+        <MotoMapsPage
+          onNavigateHome={() => handleNavigate("home")}
+          onNavigateCategories={() => handleNavigate("categories", "Touring Gears")}
+          onNavigateCollection={(catSlug) => handleNavigate("products", catSlug)}
         />
       ) : currentPage === "products" ? (
         <CollectionPage
@@ -238,7 +302,11 @@ function AppContent() {
           onNavigateContact={() => handleNavigate("contact")}
         />
       ) : currentPage === "sos-terms" ? (
-        <SosButtonTermsPage />
+        <SosButtonTermsPage onNavigateHome={() => handleNavigate("home")} />
+      ) : currentPage === "moto-maps-terms" ? (
+        <MotoMapsTermsPage onNavigateHome={() => handleNavigate("home")} />
+      ) : currentPage === "warranty-registration" ? (
+        <WarrantyRegistrationPage onNavigateHome={() => handleNavigate("home")} />
       ) : currentPage === "privacy" ? (
         <PrivacyPolicyPage
           onNavigateHome={() => handleNavigate("home")}
@@ -256,6 +324,11 @@ function AppContent() {
           onNavigateHome={() => handleNavigate("home")}
           onNavigatePrivacy={() => handleNavigate("privacy")}
           onNavigateTerms={() => handleNavigate("terms")}
+        />
+      ) : currentPage === "not-found" ? (
+        <NotFoundPage
+          onNavigateHome={() => handleNavigate("home")}
+          onNavigateCategories={() => handleNavigate("categories")}
         />
       ) : (
         <HomePage

@@ -16,74 +16,21 @@ import {
   AlertCircle,
   CheckCircle2
 } from 'lucide-react'
-import Footer from '../components/Footer'
-import heroBg from '../assets/images/hero-banner.webp'
+import PolicyLayout from '../components/PolicyLayout'
 
 export default function PrivacyPolicyPage({
-  onNavigateHome,
-  onNavigateTerms,
-  onNavigateRefund
+  onNavigateHome
 }) {
   return (
-    <div className="w-full min-h-screen bg-[#07090D] text-white flex flex-col font-sora selection:bg-[#FECD08] selection:text-[#212121] pt-16 sm:pt-20">
-      
-      {/* =========================================================================
-          HERO BANNER (COMPACT CINEMATIC THEME)
-         ========================================================================= */}
-      <section className="relative w-full min-h-[260px] sm:min-h-[300px] flex items-center bg-[#050505] overflow-hidden border-b border-white/10">
-        
-        {/* Cinematic Background Mountain Road */}
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          <img
-            src={heroBg}
-            alt="LBC Moto Road"
-            className="w-full h-full object-cover object-center scale-100 opacity-75 transition-transform duration-1000 ease-out"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07090D]/95 via-[#07090D]/65 to-black/45" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07090D] via-transparent to-black/30" />
-        </div>
-
-        {/* Golden Radial Glow */}
-        <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-[#FECD08]/15 blur-[120px] pointer-events-none rounded-full" />
-
-        <div className="relative z-10 w-full max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 py-8 sm:py-10">
-          
-          {/* Breadcrumb nav */}
-          <nav className="flex items-center gap-2 text-xs font-rajdhani font-bold tracking-wider uppercase text-zinc-400 mb-3">
-            <button
-              onClick={onNavigateHome}
-              className="hover:text-[#FECD08] transition-colors cursor-pointer flex items-center gap-1"
-            >
-              <Compass className="w-3.5 h-3.5 text-[#FECD08]" />
-              <span>HOME</span>
-            </button>
-            <ChevronRight className="w-3 h-3 text-zinc-600" />
-            <span className="text-zinc-400">LEGAL COMPLIANCE</span>
-            <ChevronRight className="w-3 h-3 text-zinc-600" />
-            <span className="text-[#FECD08]">PRIVACY POLICY</span>
-          </nav>
-
-          <div className="max-w-3xl">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase leading-[0.95] tracking-tight mb-3 font-rajdhani text-white">
-              PRIVACY <span className="text-[#FECD08]">POLICY</span>
-            </h1>
-
-            <p className="font-sora text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-2xl font-normal">
-              Official data privacy statement for LBC MOTO (<span className="text-white font-medium">www.lbcmoto.com</span>) and our dedicated motorcycle companion technologies.
-            </p>
-          </div>
-
-        </div>
-
-        {/* Bottom Line Accent */}
-        <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-[#FECD08] via-[#FECD08]/40 to-transparent z-20" />
-      </section>
-
-      {/* =========================================================================
-          MAIN PRIVACY POLICY CONTENT
-         ========================================================================= */}
-      <main className="flex-1 w-full max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 py-10 sm:py-16">
-        <div className="max-w-4xl mx-auto space-y-10 sm:space-y-12">
+    <PolicyLayout
+      activeTab="privacy"
+      title="PRIVACY"
+      highlight="POLICY"
+      subtitle="Official data privacy statement for LBC MOTO (www.lbcmoto.com), SOS Button App, and MOTO Maps App."
+      effectiveDate="17 December 2026"
+      breadcrumbLabel="PRIVACY POLICY"
+      onNavigateHome={onNavigateHome}
+    >
 
           {/* Section 1: Website Privacy Policy */}
           <div className="rounded-2xl bg-[#10141D] border border-white/10 p-6 sm:p-8 lg:p-10 shadow-xl space-y-6">
@@ -294,12 +241,154 @@ export default function PrivacyPolicyPage({
 
           </div>
 
-        </div>
-      </main>
+          {/* =====================================================================
+              PART 3: MOTO MAPS APP PRIVACY POLICY
+             ===================================================================== */}
+          <div id="moto-maps-privacy" className="rounded-2xl bg-[#10141D]/90 backdrop-blur-sm border border-white/10 p-5 sm:p-8 lg:p-10 shadow-xl space-y-6">
+            <div className="border-b border-white/10 pb-5">
+              <span className="text-xs font-rajdhani font-black text-[#FECD08] tracking-widest uppercase">
+                PART 3: MOTO MAPS MOBILE &amp; ANDROID AUTO APP
+              </span>
+              <h2 className="font-rajdhani font-black text-2xl sm:text-3xl text-white uppercase mt-1">
+                MOTO Maps Privacy Policy
+              </h2>
+              <p className="text-xs text-zinc-400 mt-1">Effective date: 17 December 2026</p>
+            </div>
 
-      {/* Global Brand Footer */}
-      <Footer />
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              This Privacy Policy explains how LBC Moto (&quot;LBC Moto&quot;, &quot;we&quot;, &quot;us&quot;) collects, uses, shares and protects information when you use the <strong className="text-white">MOTO Maps</strong> app on Android phones and Android Auto (the &quot;App&quot;). By using the App, you agree to this Policy.
+            </p>
 
-    </div>
+            {/* 1. Information we collect */}
+            <div className="space-y-3 border-t border-white/10 pt-5">
+              <h3 className="font-rajdhani font-bold text-lg text-[#FECD08] uppercase tracking-wide">
+                1. Information we collect
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-zinc-300">
+                <div className="p-4 rounded-xl bg-black/40 border border-white/10">
+                  <h4 className="font-rajdhani font-bold text-sm text-white uppercase mb-1">a) Account information</h4>
+                  <p className="leading-relaxed">If you sign in with Google, we receive your name, email address and profile photo from your Google account. You can use the App as a guest without signing in, but group rides, saved-place sync and passes need an account.</p>
+                </div>
+                <div className="p-4 rounded-xl bg-black/40 border border-white/10">
+                  <h4 className="font-rajdhani font-bold text-sm text-white uppercase mb-1">b) Location</h4>
+                  <p className="leading-relaxed">The App uses your device&apos;s precise and approximate location to show your position on the map, plan routes, give turn-by-turn navigation, record rides and show nearby places. Location is used while the App is open, and while navigation, ride recording or group ride sharing is active, which runs as a visible foreground service with an ongoing notification. The App does not request &quot;all the time&quot; background location.</p>
+                </div>
+                <div className="p-4 rounded-xl bg-black/40 border border-white/10">
+                  <h4 className="font-rajdhani font-bold text-sm text-white uppercase mb-1">c) Group ride location sharing</h4>
+                  <p className="leading-relaxed">When you create or join a group ride, your live location, display name, profile photo and ride status (for example &quot;Refueling&quot;, &quot;Food break&quot; or &quot;Need help / SOS&quot;) are shared with the other members of that group through our servers. Sharing stops when you stop sharing or leave the group.</p>
+                </div>
+                <div className="p-4 rounded-xl bg-black/40 border border-white/10">
+                  <h4 className="font-rajdhani font-bold text-sm text-white uppercase mb-1">d) Rides, routes and saved places</h4>
+                  <p className="leading-relaxed">Recorded rides and club rides are stored on your device. Saved places, group details and ride itineraries linked to your account are stored in our cloud database so they sync across your devices.</p>
+                </div>
+                <div className="p-4 rounded-xl bg-black/40 border border-white/10">
+                  <h4 className="font-rajdhani font-bold text-sm text-white uppercase mb-1">e) Voice search</h4>
+                  <p className="leading-relaxed">If you use voice search, the App uses your device&apos;s built-in Google speech recognition service and the microphone. The audio is processed by Google under Google&apos;s privacy policy; MOTO Maps does not record or store your audio.</p>
+                </div>
+                <div className="p-4 rounded-xl bg-black/40 border border-white/10">
+                  <h4 className="font-rajdhani font-bold text-sm text-white uppercase mb-1">f) QR codes</h4>
+                  <p className="leading-relaxed">Group invite QR codes are scanned with Google Play services&apos; code scanner. The App does not get access to your camera or photos.</p>
+                </div>
+                <div className="p-4 rounded-xl bg-black/40 border border-white/10">
+                  <h4 className="font-rajdhani font-bold text-sm text-white uppercase mb-1">g) Purchases and passes</h4>
+                  <p className="leading-relaxed">If you buy a subscription, Google Play processes the payment. We receive the purchase status needed to activate your pass, not your card details. If you redeem a voucher code, we store the code, the plan and the redemption date against your account.</p>
+                </div>
+                <div className="p-4 rounded-xl bg-black/40 border border-white/10">
+                  <h4 className="font-rajdhani font-bold text-sm text-white uppercase mb-1">h) Trial protection</h4>
+                  <p className="leading-relaxed">To prevent misuse of free trials, we store a one-way hashed (non-reversible) version of your email address and your device&apos;s Android ID.</p>
+                </div>
+              </div>
+              <div className="p-4 rounded-xl bg-black/40 border border-white/10 text-xs sm:text-sm text-zinc-300">
+                <h4 className="font-rajdhani font-bold text-sm text-white uppercase mb-1">i) Issue reports</h4>
+                <p className="leading-relaxed">If you tap &quot;Report an issue&quot;, the App prepares an email containing app logs and device information (app version, device make and model, Android version, and your account ID if signed in). Nothing is sent unless you choose to send that email.</p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-[#FECD08]/10 border border-[#FECD08]/30 text-xs sm:text-sm text-zinc-200 font-medium">
+                We do not use advertising SDKs, we do not show ads, and we do not sell your personal information.
+              </div>
+            </div>
+
+            {/* 2–11 Sections */}
+            <div className="divide-y divide-white/10 text-xs sm:text-sm text-zinc-300">
+              <div className="py-4">
+                <h3 className="font-rajdhani font-bold text-base sm:text-lg text-white uppercase mb-2">2. How we use information</h3>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>provide maps, routing, live traffic, navigation and voice guidance on your phone and Android Auto;</li>
+                  <li>run group rides and share live locations and statuses with your group;</li>
+                  <li>sync your saved places, itineraries and pass status;</li>
+                  <li>activate and check subscriptions, trials and voucher passes;</li>
+                  <li>respond to support requests and fix bugs;</li>
+                  <li>keep the App secure and prevent fraud and abuse.</li>
+                </ul>
+              </div>
+
+              <div className="py-4">
+                <h3 className="font-rajdhani font-bold text-base sm:text-lg text-white uppercase mb-2">3. Third-party services</h3>
+                <ul className="list-disc pl-5 space-y-1 mb-2">
+                  <li><strong className="text-white">Google Firebase</strong> (Authentication and Realtime Database): sign-in and cloud data storage</li>
+                  <li><strong className="text-white">Google Maps Platform</strong> (Maps SDK, Routes API, Places API, Static Maps): maps, routes, traffic and place search. Your location or search terms are sent to Google to provide these.</li>
+                  <li><strong className="text-white">Google Play Billing</strong>: subscription payments</li>
+                  <li><strong className="text-white">Google Play services</strong>: location, Google sign-in and the QR code scanner</li>
+                  <li><strong className="text-white">Google speech recognition</strong>: voice search</li>
+                </ul>
+                <p>Google&apos;s privacy policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#FECD08] hover:underline break-all">https://policies.google.com/privacy</a></p>
+              </div>
+
+              <div className="py-4">
+                <h3 className="font-rajdhani font-bold text-base sm:text-lg text-white uppercase mb-2">4. Sharing</h3>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>with other members of a group ride you join, as described above;</li>
+                  <li>with the service providers listed above, to run the App;</li>
+                  <li>if required by law, or to protect the rights, safety and security of our users or LBC Moto.</li>
+                </ul>
+              </div>
+
+              <div className="py-4">
+                <h3 className="font-rajdhani font-bold text-base sm:text-lg text-white uppercase mb-1.5">5. Data retention</h3>
+                <p className="leading-relaxed">We keep account data while your account is active. Group ride live locations are kept only while sharing is active. Voucher and purchase records may be kept as long as needed for accounting and legal purposes. Rides stored on your device stay there until you delete them or uninstall the App.</p>
+              </div>
+
+              <div className="py-4">
+                <h3 className="font-rajdhani font-bold text-base sm:text-lg text-white uppercase mb-1.5">6. Deleting your account and data</h3>
+                <p className="leading-relaxed">You can delete your account inside the App under <strong className="text-white">Settings &gt; Account &gt; Delete account</strong>. This permanently removes your account, saved places, group membership and pass details from our servers. You can also request deletion by emailing <a href="mailto:feedback@lbcmoto.com" className="text-[#FECD08] hover:underline font-semibold">feedback@lbcmoto.com</a> from your registered email address; we will process it within 30 days.</p>
+              </div>
+
+              <div className="py-4">
+                <h3 className="font-rajdhani font-bold text-base sm:text-lg text-white uppercase mb-1.5">7. Security</h3>
+                <p className="leading-relaxed">Data is encrypted in transit (HTTPS), and cloud data is protected by access rules so that only you can read your account data. No method of storage or transmission is 100% secure, but we take reasonable steps to protect your information.</p>
+              </div>
+
+              <div className="py-4">
+                <h3 className="font-rajdhani font-bold text-base sm:text-lg text-white uppercase mb-1.5">8. Your rights</h3>
+                <p className="leading-relaxed">Depending on where you live, including under India&apos;s Digital Personal Data Protection Act, 2023, you may have the right to access, correct or delete your personal data, or to withdraw consent. You can turn off location access in your device settings at any time, though navigation will not work without it. To exercise your rights, contact us at <a href="mailto:feedback@lbcmoto.com" className="text-[#FECD08] hover:underline font-semibold">feedback@lbcmoto.com</a>.</p>
+              </div>
+
+              <div className="py-4">
+                <h3 className="font-rajdhani font-bold text-base sm:text-lg text-white uppercase mb-1.5">9. Children</h3>
+                <p className="leading-relaxed">MOTO Maps is meant for motorcycle riders and is not directed at children under 18. We do not knowingly collect data from children. If you believe a child has given us data, contact us and we will delete it.</p>
+              </div>
+
+              <div className="py-4">
+                <h3 className="font-rajdhani font-bold text-base sm:text-lg text-white uppercase mb-1.5">10. Safety</h3>
+                <p className="leading-relaxed">Always follow traffic laws and keep your attention on the road. Do not interact with the App while riding.</p>
+              </div>
+
+              <div className="py-4">
+                <h3 className="font-rajdhani font-bold text-base sm:text-lg text-white uppercase mb-1.5">11. Changes to this Policy</h3>
+                <p className="leading-relaxed">We may update this Policy from time to time. We will post the new version on this page with a new effective date and, for significant changes, notify you in the App.</p>
+              </div>
+
+              <div className="pt-4">
+                <h3 className="font-rajdhani font-bold text-base sm:text-lg text-white uppercase mb-2">12. Contact us</h3>
+                <p className="leading-relaxed">
+                  <strong className="text-white">LBC Moto</strong> — Wanderfox Services LLP<br />
+                  Email: <a href="mailto:feedback@lbcmoto.com" className="text-[#FECD08] hover:underline font-semibold">feedback@lbcmoto.com</a><br />
+                  Website: <a href="https://www.lbcmoto.com" target="_blank" rel="noopener noreferrer" className="text-[#FECD08] hover:underline">https://www.lbcmoto.com</a><br />
+                  Venkataswamy Reddy Building, 94/14, Annasandrapalya Main Rd, Annasandrapalya Extension, Vinayaka Nagar, HAL, Bengaluru, Karnataka, 560017, India
+                </p>
+              </div>
+            </div>
+          </div>
+
+    </PolicyLayout>
   )
 }

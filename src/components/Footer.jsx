@@ -7,7 +7,8 @@ import {
   CreditCard,
   ArrowRight,
   Globe,
-  Phone
+  Phone,
+  Map
 } from 'lucide-react'
 import { API_BASE_URL } from '../utils/api'
 import { useWishlist } from '../context/WishlistContext'
@@ -22,8 +23,8 @@ const TRUST_BADGES = [
   },
   {
     icon: Truck,
-    title: 'Worldwide Shipping',
-    subtitle: 'Ride Anywhere'
+    title: 'Pan-India Shipping',
+    subtitle: '2–10 Business Days'
   },
   {
     icon: Headphones,
@@ -31,9 +32,9 @@ const TRUST_BADGES = [
     subtitle: 'By Riders, For Riders'
   },
   {
-    icon: RotateCcw,
-    title: 'Easy Returns',
-    subtitle: 'Hassle-Free'
+    icon: ShieldCheck,
+    title: '1 Year Warranty+1 Year Paid Support',
+    subtitle: 'Official Coverage'
   },
   {
     icon: CreditCard,
@@ -47,7 +48,8 @@ const SHOP_LINKS = [
   { label: 'Audio & Comms', hash: '/categories?group=communication' },
   { label: 'Lighting & Safety', hash: '/categories?group=lighting' },
   { label: 'Accessories & Touring', hash: '/categories?group=accessories' },
-  { label: 'Apparel & Gear', hash: '/categories?group=apparel' },
+  { label: 'Touring Gears', hash: '/categories?group=touring-gears' },
+  { label: 'MOTO Maps', hash: '/moto-maps' },
   { label: 'Browse All Categories', hash: '/categories' }
 ]
 
@@ -56,6 +58,7 @@ const ACCOUNT_SUPPORT_LINKS = [
   { label: 'Track Orders', hash: '/track-order' },
   { label: 'Shopping Cart', hash: '/cart' },
   { label: 'Saved Wishlist', action: 'wishlist' },
+  { label: 'Warranty Registration', hash: '/warranty-registration' },
   { label: 'FAQs', hash: '/about/faq' }
 ]
 
@@ -359,20 +362,37 @@ function NewsletterBlock() {
         <p className="text-[11px] font-sora text-[#FECD08] mt-2">{status}</p>
       )}
 
-      <button
-        type="button"
-        onClick={() => navigateToPath('/sos-button-terms')}
-        className="mt-4 inline-flex items-center gap-3 p-1.5 pr-4 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 hover:border-[#FECD08]/60 transition-all cursor-pointer group"
-      >
-        <span className="relative w-8 h-8 rounded-full bg-[#FECD08] text-black flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(254,205,8,0.45)]">
-          <Phone className="w-4 h-4 fill-black" />
-        </span>
-        <span className="w-px h-4 bg-white/20" />
-        <span className="font-sora font-semibold text-xs text-white group-hover:text-[#FECD08] transition-colors">
-          SOS Button App Terms
-        </span>
-        <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#FECD08] group-hover:translate-x-0.5 transition-all" />
-      </button>
+      <div className="mt-4 flex flex-wrap gap-2.5">
+        <button
+          type="button"
+          onClick={() => navigateToPath('/sos-button-terms')}
+          className="inline-flex items-center gap-2.5 p-1.5 pr-3.5 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 hover:border-[#FECD08]/60 transition-all cursor-pointer group"
+        >
+          <span className="relative w-7 h-7 rounded-full bg-[#FECD08] text-black flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(254,205,8,0.45)]">
+            <Phone className="w-3.5 h-3.5 fill-black" />
+          </span>
+          <span className="w-px h-4 bg-white/20" />
+          <span className="font-sora font-semibold text-xs text-white group-hover:text-[#FECD08] transition-colors">
+            SOS Button App Terms
+          </span>
+          <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#FECD08] group-hover:translate-x-0.5 transition-all" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigateToPath('/moto-maps-terms')}
+          className="inline-flex items-center gap-2.5 p-1.5 pr-3.5 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 hover:border-[#FECD08]/60 transition-all cursor-pointer group"
+        >
+          <span className="relative w-7 h-7 rounded-full bg-[#FECD08] text-black flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(254,205,8,0.45)]">
+            <Map className="w-3.5 h-3.5" />
+          </span>
+          <span className="w-px h-4 bg-white/20" />
+          <span className="font-sora font-semibold text-xs text-white group-hover:text-[#FECD08] transition-colors">
+            MOTO Maps Terms
+          </span>
+          <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#FECD08] group-hover:translate-x-0.5 transition-all" />
+        </button>
+      </div>
     </div>
   )
 }

@@ -91,7 +91,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
     },
     {
       q: 'How quickly are orders dispatched across India?',
-      a: 'Orders are dispatched within 24 business hours from our Bangalore warehouse via Bluedart Insured Air Express. Metro deliveries take 2 to 3 days, while rest of India takes 3 to 5 business days.'
+      a: 'Orders are dispatched within 24–48 business hours from our Bengaluru warehouse via insured courier partners. Express metro deliveries take 2 to 3 business days, while standard Pan-India delivery takes up to 10 business days depending on location and stock availability.'
     },
     {
       q: 'Are these navigation units waterproof for monsoon and off-road riding?',
@@ -248,7 +248,7 @@ export default function ContactUsPage({ onNavigateHome, onNavigateCategories }) 
                   </span>
                 </div>
                 <div className="font-sora text-xs sm:text-sm text-zinc-200 mt-1.5 leading-relaxed font-medium">
-                  Venkataswamy Reddy Building, 94/14, Annasandrapalya Main Rd, Annasandrapalya Extension, Vinayaka Nagar, HAL,, Bengaluru, Karnataka, 560017, India
+                  Venkataswamy Reddy Building, 94/14, Annasandrapalya Main Rd, Annasandrapalya Extension, Vinayaka Nagar, HAL, Bengaluru, Karnataka, 560017, India
                 </div>
                 <p className="font-sora text-[11px] text-zinc-400 mt-2">
                   Technical Inspection & Experience Center. Prior appointment recommended for bike trial fittings.
