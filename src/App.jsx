@@ -22,6 +22,7 @@ import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import { AuthProvider } from "./context/AuthContext";
 import WishlistModal from "./components/WishlistModal";
+import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import { slugifyGroup } from "./utils/navigate";
 
 function parseLocation() {
@@ -237,6 +238,7 @@ function AppContent() {
       {/* Global Transparent Sticky Navbar */}
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
       <WishlistModal onSelectProduct={handleSelectProduct} />
+      <FloatingWhatsApp />
 
       {currentPage === "categories" ? (
         <CategoriesPage

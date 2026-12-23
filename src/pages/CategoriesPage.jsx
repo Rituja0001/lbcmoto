@@ -15,7 +15,9 @@ import CouponOfferBadge from '../components/CouponOfferBadge'
 
 export default function CategoriesPage({ initialGroup = 'All Categories', onNavigateHome, onNavigateCollection, onSelectProduct }) {
   const [selectedGroup, setSelectedGroup] = useState(initialGroup || 'All Categories')
-  const [categories, setCategories] = useState(CATEGORIES_DATA)
+  const [categories, setCategories] = useState(
+    CATEGORIES_DATA.map((c) => ({ ...c, badge: '', isBestseller: false }))
+  )
   const [products, setProducts] = useState([])
   const coupons = useCouponOffers()
 
@@ -31,7 +33,12 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
         if (!active || !Array.isArray(data) || data.length === 0) return
         const withCollectionIds = CATEGORIES_DATA.map((category) => {
           const collection = data.find((col) => col.slug === category.id || col.title?.toLowerCase() === category.name.toLowerCase())
-          return { ...category, dbId: collection?.id }
+          return {
+            ...category,
+            dbId: collection?.id,
+            badge: String(collection?.badge || '').trim(),
+            isBestseller: Boolean(collection?.is_bestseller),
+          }
         })
         const existingNames = new Set(CATEGORIES_DATA.map((c) => c.name.toLowerCase()))
         const deactivatedApparel = new Set([
@@ -56,7 +63,8 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
             name: col.title,
             shortName: col.title,
             group: col.category || 'Accessories',
-            badge: 'CATEGORY',
+            badge: String(col.badge || '').trim(),
+            isBestseller: Boolean(col.is_bestseller),
             itemCount: 'Explore',
             desc: col.description || 'Explore LBC Moto category',
             image: resolveMediaUrl(col.image || '/images/LBC-MOTO.webp'),
@@ -174,9 +182,9 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
           CATEGORY FILTER TABS BAR
          ========================================================================= */}
       <section className="relative z-20 w-full border-b border-white/10 bg-[#0A0C10]/95 backdrop-blur-md sticky top-[60px] sm:top-[70px] transition-all">
-        <div className="max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 py-3">
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-            <span className="text-xs font-rajdhani font-bold text-zinc-500 uppercase tracking-wider hidden sm:inline mr-2 shrink-0">
+        <div className="max-w-[1536px] mx-auto px-4 sm:px-8 xl:px-12 2xl:px-16 py-3 sm:py-3.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-rajdhani font-bold text-zinc-400 uppercase tracking-wider hidden md:inline mr-1 shrink-0">
               FILTER:
             </span>
             {CATEGORY_GROUPS.map((group) => {
@@ -191,18 +199,18 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
                   key={group}
                   type="button"
                   onClick={() => setSelectedGroup(group)}
-                  className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-rajdhani font-bold text-xs sm:text-sm tracking-wider uppercase transition-all duration-200 shrink-0 flex items-center gap-2 cursor-pointer border ${
+                  className={`px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full font-rajdhani font-bold text-[11px] sm:text-xs tracking-wider uppercase transition-all duration-200 flex items-center gap-1.5 cursor-pointer border whitespace-nowrap ${
                     isSelected
-                      ? 'bg-[#FECD08] text-[#212121] border-[#FECD08] shadow-lg shadow-[#FECD08]/20 font-black scale-102'
-                      : 'bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border-white/10'
+                      ? 'bg-[#FECD08] text-slate-950 border-[#FECD08] shadow-md shadow-[#FECD08]/20 font-black'
+                      : 'bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white border-white/10 hover:border-white/25'
                   }`}
                 >
                   <span>{group}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-md ${
+                    className={`text-[10px] leading-none px-1.5 py-0.5 rounded-full font-black ${
                       isSelected
-                        ? 'bg-black text-[#FECD08] font-black'
-                        : 'bg-white/10 text-zinc-400'
+                        ? 'bg-black/90 text-[#FECD08]'
+                        : 'bg-white/10 text-zinc-300'
                     }`}
                   >
                     {count}
@@ -283,12 +291,21 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
                   {/* Subtle dark vignette */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#10141D] via-transparent to-black/40 pointer-events-none" />
 
-                  {/* Top-Left Badge */}
-                  <div className="absolute top-2.5 left-2.5 z-10">
-                    <span className="px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/15 text-[9px] sm:text-[10px] font-rajdhani font-black tracking-wider text-[#FECD08] uppercase shadow-md">
-                      {cat.badge}
-                    </span>
-                  </div>
+                  {/* Top-Left Admin-Controlled Badge(s) — hidden unless applied from Admin */}
+                  {(cat.isBestseller || cat.badge) && (
+                    <div className="absolute top-2.5 left-2.5 z-10 flex flex-wrap gap-1.5 max-w-[65%]">
+                      {cat.isBestseller && (
+                        <span className="px-2 py-0.5 rounded-md bg-[#FECD08] text-slate-950 text-[9px] sm:text-[10px] font-rajdhani font-black tracking-wider uppercase shadow-md">
+                          BESTSELLER
+                        </span>
+                      )}
+                      {cat.badge && (
+                        <span className="px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-white/15 text-[9px] sm:text-[10px] font-rajdhani font-black tracking-wider text-[#FECD08] uppercase shadow-md">
+                          {cat.badge}
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   {/* Top-Right Item Count (Dynamic from live products) */}
                   <div className="absolute top-2.5 right-2.5 z-10 hidden sm:block">

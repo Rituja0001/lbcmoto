@@ -119,7 +119,7 @@ export default function TermsConditionsPage({ onNavigateHome }) {
         <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
           <strong className="text-[#FECD08]">Summary:</strong> LBC Moto follows a{' '}
           <strong className="text-white">replacement-only policy</strong> (no returns) for verified manufacturing defects on arrival, backed by{' '}
-          <strong className="text-white">1 Year Warranty+1 Year Paid Support</strong>.
+          <strong className="text-white">1 Year Warranty + 1 Year Paid Support</strong>.
         </p>
       </div>
 

@@ -58,7 +58,7 @@ export default function CheckoutPage({
     address1: user?.address || '',
     address2: '',
     city: user?.city || '',
-    state: user?.state || 'Maharashtra',
+    state: user?.state || '',
     pincode: user?.pincode || '',
     bikeModel: '',
     deliverySpeed: 'standard', // 'standard' or 'priority'
@@ -76,7 +76,7 @@ export default function CheckoutPage({
       lastName: prev.lastName || user.last_name || '',
       address1: prev.address1 || user.address || '',
       city: prev.city || user.city || '',
-      state: prev.state === 'Maharashtra' && user.state ? user.state : prev.state,
+      state: !prev.state && user.state ? user.state : prev.state,
       pincode: prev.pincode || user.pincode || '',
     }))
   }, [user])
@@ -376,7 +376,7 @@ export default function CheckoutPage({
               </h1>
             </div>
 
-            <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <form noValidate onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               
               {/* -------------------------------------------------------------------
                   LEFT COLUMN: CHECKOUT FORM FIELDS (8 cols on desktop)
@@ -595,7 +595,7 @@ export default function CheckoutPage({
                         />
                         <div>
                           <div className="font-rajdhani font-bold text-sm text-white uppercase">Standard Express</div>
-                          <div className="text-[11px] text-zinc-400 font-sora">3-5 Days via Bluedart</div>
+                          <div className="text-[11px] text-zinc-400 font-sora">24–48 business hours dispatch • 2–10 business days delivery</div>
                         </div>
                       </div>
                       <span className="font-rajdhani font-black text-xs text-[#FECD08] uppercase">FREE</span>
@@ -804,7 +804,7 @@ export default function CheckoutPage({
                     </div>
                     <div className="flex items-center gap-2">
                       <Truck className="w-4 h-4 text-[#FECD08] shrink-0" />
-                      <span>Free Pan-India Delivery via Bluedart</span>
+                      <span>Pan-India Shipping • 2–10 Business Days</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Lock className="w-4 h-4 text-[#FECD08] shrink-0" />

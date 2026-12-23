@@ -1,6 +1,7 @@
-// Exactly the 10 brands specified by client:
-// 1. LBC MOTO, 2. CARPURIDE, 3. AOOCCI, 4. ASMAX, 5. KEYWIG, 
-// 6. XPLORER PRO, 7. POWER X3, 8. HyperKool, 9. LDNIO, 10. TUYU
+import { useState, useEffect } from 'react'
+import { API_BASE_URL, resolveMediaUrl } from '../utils/api'
+
+// Default brands (seeded into PostgreSQL & managed from Admin > Brands)
 const BRANDS = [
   {
     id: 'lbc-moto',
@@ -167,8 +168,54 @@ const BRANDS = [
 ]
 
 export default function BrandScrollerSection({ showHeader = true, py }) {
-  // Double the array for seamless infinite marquee loop (50% translation)
-  const marqueeBrands = [...BRANDS, ...BRANDS]
+  const [liveBrands, setLiveBrands] = useState(null)
+
+  useEffect(() => {
+    let active = true
+    fetch(`${API_BASE_URL}/api/brands`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !Array.isArray(data)) return
+        setLiveBrands(data)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const builtInByName = new Map(BRANDS.map((b) => [b.name.trim().toLowerCase(), b]))
+
+  const activeItems =
+    liveBrands !== null
+      ? liveBrands.map((b) => {
+          const match = builtInByName.get(String(b.name || '').trim().toLowerCase())
+          const hasLogo = Boolean(b.logo_url && String(b.logo_url).trim())
+          return {
+            id: `api-${b.id}`,
+            name: b.name,
+            logo: hasLogo ? (
+              <img
+                src={resolveMediaUrl(b.logo_url)}
+                alt={b.name}
+                className="max-h-10 sm:max-h-12 max-w-[140px] sm:max-w-[170px] object-contain"
+              />
+            ) : match ? (
+              match.logo
+            ) : (
+              <span className="font-rajdhani font-black text-base sm:text-lg tracking-[0.14em] text-black uppercase whitespace-nowrap">
+                {b.name}
+              </span>
+            ),
+          }
+        })
+      : BRANDS
+
+  if (liveBrands !== null && activeItems.length === 0) return null
+
+  // Ensure smooth infinite marquee loop regardless of brand count
+  const minCycle = activeItems.length > 0 && activeItems.length < 6 ? [...activeItems, ...activeItems] : activeItems
+  const marqueeBrands = [...minCycle, ...minCycle]
 
   const pyClasses = py || (showHeader ? 'py-10 sm:py-14' : 'py-6 sm:py-8')
 

@@ -6,7 +6,6 @@ const toSub = (cat) => ({
   subtitle: cat.desc,
   href: `#categories/${cat.id}`,
   image: cat.image,
-  badge: cat.badge,
 })
 
 const byGroup = (groupName) =>
@@ -31,19 +30,11 @@ export const navigationData = [
   },
   {
     id: 'communication',
-    title: 'Communication',
+    title: 'Intercoms & Aux Lights',
     href: '#categories?group=Audio%20%26%20Comms',
     isMegaMenu: true,
-    viewAllHref: '#categories?group=Audio%20%26%20Comms',
-    subcategories: byGroup('Audio & Comms'),
-  },
-  {
-    id: 'lighting',
-    title: 'Lighting',
-    href: '#categories?group=Lighting%20%26%20Safety',
-    isMegaMenu: true,
-    viewAllHref: '#categories?group=Lighting%20%26%20Safety',
-    subcategories: byGroup('Lighting & Safety'),
+    viewAllHref: '#categories',
+    subcategories: [...byGroup('Audio & Comms'), ...byGroup('Lighting & Safety')],
   },
   {
     id: 'accessories',
@@ -59,7 +50,12 @@ export const navigationData = [
     href: '#categories?group=Touring%20Gears',
     isMegaMenu: true,
     viewAllHref: '#categories?group=Touring%20Gears',
-    subcategories: byGroup('Touring Gears'),
+    subcategories: byGroup('Touring Gears').filter((item) => item.slug !== 'moto-maps'),
+  },
+  {
+    id: 'moto-maps',
+    title: 'MOTO Maps',
+    href: '#moto-maps',
   },
   {
     id: 'story',

@@ -20,7 +20,7 @@ export function resolveMediaUrl(path) {
 
 const MODEL_TAG_RULES = [
   // Bike / Fitment compatibility
-  { label: "BMW", regex: /\b(bmw|bm6|bm300|s5\s*pro|b3\s*elite|r1300|f750|750\/850|850gs|900\s*gsa)\b/i },
+  { label: "BMW", regex: /\b(bmw|bm6|bm300|s5\s*pro|r1300|f750|750\/850|850gs|900\s*gsa)\b/i },
   { label: "Universal", regex: /\buniversal\b/i },
   { label: "KTM", regex: /\bktm\b/i },
   { label: "Himalayan", regex: /\bhimalayan\b/i },

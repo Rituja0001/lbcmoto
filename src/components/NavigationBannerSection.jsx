@@ -125,19 +125,7 @@ export default function NavigationBannerSection() {
 
                   {/* Subtle bottom blend into docked label */}
                   <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
-
-                  {/* Subtle color tint on hover */}
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none"
-                    style={{ backgroundColor: brand.accentColor }}
-                  />
                 </div>
-
-                {/* Angled Glowing Cross Divider Edge */}
-                <div
-                  className="absolute inset-y-0 left-0 w-[3px] opacity-70 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-[0_0_15px_rgba(254,205,8,0.5)] z-20"
-                  style={{ backgroundColor: brand.accentColor }}
-                />
 
                 {/* 2. Lower Grounded Black Dock for Name & CTA (Properly Anchored) */}
                 <div className="relative z-10 w-full bg-gradient-to-t from-black via-black/95 to-black/85 border-t border-white/10 pt-4 pb-7 xl:pb-9 px-6 flex flex-col items-center text-center select-none shadow-[0_-15px_30px_rgba(0,0,0,0.9)]">

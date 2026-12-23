@@ -236,7 +236,7 @@ export default function WarrantyRegistrationPage({ onNavigateHome }) {
             <div className="p-3.5 rounded-xl bg-[#10141D]/85 border border-white/10 flex items-center gap-3">
               <ShieldCheck className="w-5 h-5 text-[#FECD08] shrink-0" />
               <div className="text-xs">
-                <div className="font-rajdhani font-bold uppercase text-white">1 Year Warranty+1 Year Paid Support</div>
+                <div className="font-rajdhani font-bold uppercase text-white">1 Year Warranty + 1 Year Paid Support</div>
                 <div className="text-[11px] text-zinc-400">Official LBC Moto coverage</div>
               </div>
             </div>

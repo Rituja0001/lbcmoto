@@ -32,6 +32,7 @@ import { API_BASE_URL, handleImgError, mapBackendProductToDetail } from '../util
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import Footer from '../components/Footer'
+import NotFoundPage from './NotFoundPage'
 import { navigateToPath } from '../utils/navigate'
 import { getApplicableCoupon, useCouponOffers } from '../hooks/useCouponOffers'
 import CouponOfferBadge from '../components/CouponOfferBadge'
@@ -60,17 +61,42 @@ function splitHtmlAndImages(html = '') {
     }
     const parent = img.parentElement
     img.remove()
-    if (parent && parent !== container && !parent.textContent.trim() && parent.querySelectorAll('img, iframe, video, table').length === 0) {
+    if (
+      parent &&
+      parent !== container &&
+      !parent.textContent.replace(/\u00a0/g, '').trim() &&
+      parent.querySelectorAll('img, iframe, video, table').length === 0
+    ) {
       parent.remove()
     }
   })
 
-  // Clean up any empty wrapper paragraphs/divs left behind
-  Array.from(container.querySelectorAll('p, div, span')).forEach((el) => {
-    if (!el.textContent.replace(/\u00a0/g, '').trim() && el.querySelectorAll('img, iframe, video, table, br, hr').length === 0) {
-      el.remove()
+  // Strip empty nested sections (e.g. legacy empty #features-section white blocks)
+  Array.from(container.querySelectorAll('section')).forEach((sec) => {
+    const hasMedia = sec.querySelectorAll('img, iframe, video, table, hr').length > 0
+    const text = sec.textContent.replace(/\u00a0/g, '').trim()
+    if (!hasMedia && !text) {
+      sec.remove()
     }
   })
+
+  // Keep every blank line as a controlled 9px spacer so 1 Enter = ~9px gap
+  Array.from(container.children).forEach((el) => {
+    const isMedia = el.querySelectorAll('img, iframe, video, table, hr').length > 0
+    const text = el.textContent.replace(/\u00a0/g, '').trim()
+    if (!isMedia && !text) {
+      el.className = 'desc-gap'
+      el.innerHTML = ''
+    }
+  })
+
+  // Trim leading / trailing empty spacer paragraphs
+  while (container.firstElementChild?.classList?.contains('desc-gap')) {
+    container.firstElementChild.remove()
+  }
+  while (container.lastElementChild?.classList?.contains('desc-gap')) {
+    container.lastElementChild.remove()
+  }
 
   return {
     textHtml: container.innerHTML.trim(),
@@ -222,9 +248,21 @@ export default function ProductPage({
   }, [product])
 
   useEffect(() => {
+    if (product?.name) {
+      document.title = `${product.name} | LBC Moto`
+    } else if (!loading && !product) {
+      document.title = 'Product Not Found | LBC Moto'
+    }
+    return () => {
+      document.title = 'LBC Moto — Live by Compass. Not by Time.'
+    }
+  }, [product?.name, loading, product])
+
+  useEffect(() => {
     let active = true
     const localFallback = PRODUCTS_DATA[productId] || null
     setLoading(true)
+    setProduct(null)
     setActiveImageIdx(0)
 
     fetch(`${API_BASE_URL}/api/products/${encodeURIComponent(productId)}/`)
@@ -247,7 +285,7 @@ export default function ProductPage({
                 comment: r.comment || '',
               }))
               mapped.reviewsCount = revs.length
-            } else if (localFallback.reviews?.length > 0 && data.slug === localFallback.id) {
+            } else if (localFallback?.reviews?.length > 0 && data.slug === localFallback.id) {
               mapped.reviews = localFallback.reviews
               mapped.reviewsCount = localFallback.reviewsCount
             }
@@ -267,7 +305,7 @@ export default function ProductPage({
       .catch(() => {
         if (active) {
           setProduct(localFallback)
-          setSelectedBundleId(localFallback.bundles?.[0]?.id || 'standard')
+          setSelectedBundleId(localFallback?.bundles?.[0]?.id || 'standard')
           setLoading(false)
         }
       })
@@ -277,7 +315,7 @@ export default function ProductPage({
     }
   }, [productId])
 
-  if (loading || !product) {
+  if (loading) {
     return (
       <div className="w-full min-h-screen bg-[#07090D] text-white flex flex-col font-sora pt-16 sm:pt-20">
         <div className="max-w-[1536px] mx-auto w-full px-4 sm:px-8 xl:px-12 2xl:px-16 py-10">
@@ -297,6 +335,15 @@ export default function ProductPage({
         </div>
         <Footer />
       </div>
+    )
+  }
+
+  if (!product) {
+    return (
+      <NotFoundPage
+        onNavigateHome={onNavigateHome}
+        onNavigateCategories={onNavigateCategories}
+      />
     )
   }
 
@@ -606,9 +653,15 @@ export default function ProductPage({
                       <Star key={i} className={`w-4 h-4 ${(product.reviews?.length || 0) > 0 && i <= Math.round(product.rating || 0) ? 'fill-[#FECD08] text-[#FECD08]' : 'text-zinc-600'}`} />
                     ))}
                   </div>
-                  <span className="font-rajdhani font-black text-sm text-white">5.0</span>
+                  {(product.reviewsCount || 0) > 0 && (
+                    <span className="font-rajdhani font-black text-sm text-white">
+                      {((product.reviews || []).reduce((s, r) => s + Number(r.rating || 5), 0) / (product.reviews?.length || 1)).toFixed(1)}
+                    </span>
+                  )}
                   <a href="#reviews" className="font-sora text-xs text-zinc-400 hover:text-[#FECD08] underline ml-1">
-                    ({product.reviewsCount} verified reviews)
+                    {(product.reviewsCount || 0) > 0
+                      ? `(${product.reviewsCount} ${product.reviewsCount === 1 ? 'verified review' : 'verified reviews'})`
+                      : '(No reviews yet)'}
                   </a>
                 </div>
 
@@ -844,23 +897,23 @@ export default function ProductPage({
               <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/5">
                 <Truck className="w-5 h-5 text-[#FECD08] shrink-0" />
                 <div>
-                  <div className="font-rajdhani font-bold text-xs text-white uppercase">Free Pan-India Delivery</div>
-                  <div className="text-[10px] text-zinc-400">Insured express via Bluedart</div>
+                  <div className="font-rajdhani font-bold text-xs text-white uppercase">Pan-India Shipping</div>
+                  <div className="text-[10px] text-zinc-400">2–10 business days delivery</div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/5">
+                <Clock className="w-5 h-5 text-[#FECD08] shrink-0" />
+                <div>
+                  <div className="font-rajdhani font-bold text-xs text-white uppercase">Dispatch Time</div>
+                  <div className="text-[10px] text-zinc-400">24–48 business hours</div>
                 </div>
               </div>
 
               <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/5">
                 <ShieldCheck className="w-5 h-5 text-[#FECD08] shrink-0" />
                 <div>
-                  <div className="font-rajdhani font-bold text-xs text-white uppercase">1-Year Brand Warranty</div>
-                  <div className="text-[10px] text-zinc-400">LBC Moto Official Support</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/5">
-                <ShieldCheck className="w-5 h-5 text-[#FECD08] shrink-0" />
-                <div>
-                  <div className="font-rajdhani font-bold text-xs text-white uppercase leading-tight">1 Year Warranty+1 Year Paid Support</div>
+                  <div className="font-rajdhani font-bold text-xs text-white uppercase leading-tight">1 Year Warranty + 1 Year Paid Support</div>
                   <div className="text-[10px] text-zinc-400">Official LBC Moto Support</div>
                 </div>
               </div>
@@ -964,7 +1017,7 @@ export default function ProductPage({
                   return (
                     <div className="space-y-6">
                       {textHtml && (
-                        <div className="p-5 sm:p-7 rounded-2xl bg-[#10141D] border border-white/10 overflow-x-auto text-zinc-300 font-sora text-xs sm:text-sm leading-relaxed [&_table]:w-full [&_table]:border-collapse [&_td]:p-2 [&_td]:border [&_td]:border-white/10 [&_a]:text-[#FECD08] [&_h1]:font-rajdhani [&_h1]:text-white [&_h1]:font-black [&_h2]:font-rajdhani [&_h2]:text-white [&_h2]:font-black [&_h3]:font-rajdhani [&_h3]:text-white [&_h3]:font-bold [&_strong]:text-white">
+                        <div className="p-5 sm:p-7 rounded-2xl bg-[#10141D] border border-white/10 overflow-x-auto text-zinc-300 font-sora text-xs sm:text-sm leading-relaxed [&_p]:mb-1.5 [&_p:last-child]:mb-0 [&_.desc-gap]:h-[9px] [&_.desc-gap]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mt-1 [&_ul]:mb-2 [&_ul]:space-y-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mt-1 [&_ol]:mb-2 [&_ol]:space-y-1 [&_li]:leading-snug [&_table]:w-full [&_table]:border-collapse [&_td]:p-2 [&_td]:border [&_td]:border-white/10 [&_a]:text-[#FECD08] [&_h1]:font-rajdhani [&_h1]:text-white [&_h1]:font-black [&_h1]:text-2xl [&_h1]:mt-4 [&_h1]:mb-1.5 [&_h2]:font-rajdhani [&_h2]:text-white [&_h2]:font-black [&_h2]:text-xl [&_h2]:mt-4 [&_h2]:mb-1.5 [&_h3]:font-rajdhani [&_h3]:text-white [&_h3]:font-bold [&_h3]:text-lg [&_h3]:mt-3 [&_h3]:mb-1 [&_strong]:text-white [&_b]:text-white">
                           <div dangerouslySetInnerHTML={{ __html: textHtml }} />
                         </div>
                       )}

@@ -103,7 +103,7 @@ export default function CategoryStorySection({ onNavigateCategories, onNavigateC
               onClick={handleCategoriesClick}
               className="px-6 py-2.5 rounded-xl bg-[#FECD08] hover:bg-[#e5b807] text-[#212121] font-rajdhani font-black text-sm uppercase tracking-wider transition-all duration-200 flex items-center gap-2 cursor-pointer group shadow-xl shadow-[#FECD08]/20"
             >
-              <span>EXPLORE ALL 15 CATEGORIES</span>
+              <span>EXPLORE ALL CATEGORIES</span>
               <ArrowRight className="w-4 h-4 text-[#212121] group-hover:translate-x-1 transition-transform" />
             </a>
           </div>
@@ -140,11 +140,6 @@ export default function CategoryStorySection({ onNavigateCategories, onNavigateC
                   />
                   {/* Dark Vignette Overlay for Crisp Readability */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-transparent opacity-90 group-hover:opacity-80 transition-opacity duration-300" />
-                </div>
-
-                {/* Card Top Category Badge */}
-                <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 px-2 py-0.5 rounded bg-black/80 backdrop-blur-md border border-white/15 text-[9px] sm:text-[10px] font-rajdhani text-[#FECD08] font-bold tracking-wider uppercase">
-                  {cat.badge}
                 </div>
 
                 {/* Card Bottom Content Area */}

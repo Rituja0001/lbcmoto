@@ -109,6 +109,14 @@ export default function CollectionPage({
     [categorySlug]
   )
 
+  useEffect(() => {
+    const titleName = activeCategoryObj?.name || (categorySlug ? categorySlug.replace(/-/g, ' ') : 'All Gear')
+    document.title = `${titleName} | LBC Moto`
+    return () => {
+      document.title = 'LBC Moto — Live by Compass. Not by Time.'
+    }
+  }, [activeCategoryObj, categorySlug])
+
   const normalizeCat = (s = '') =>
     String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 

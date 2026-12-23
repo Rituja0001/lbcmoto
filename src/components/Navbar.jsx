@@ -25,9 +25,9 @@ const NAV_TARGETS = {
   shop: { page: 'categories', param: 'All Categories', href: '/categories' },
   navigation: { page: 'categories', param: 'Navigation', href: '/categories?group=navigation' },
   communication: { page: 'categories', param: 'Communication', href: '/categories?group=communication' },
-  lighting: { page: 'categories', param: 'Lighting', href: '/categories?group=lighting' },
   accessories: { page: 'categories', param: 'Accessories', href: '/categories?group=accessories' },
   'touring-gears': { page: 'categories', param: 'Touring Gears', href: '/categories?group=touring-gears' },
+  'moto-maps': { page: 'moto-maps', param: undefined, href: '/moto-maps' },
   story: { page: 'about', param: undefined, href: '/about' },
 }
 
@@ -36,6 +36,7 @@ const SHOW_SUB_NAV = true
 
 const SITE_PAGES = [
   { id: 'about', label: 'About LBC Moto', path: '/about', keywords: 'about story roots company philosophy brand' },
+  { id: 'moto-maps', label: 'MOTO Maps App', path: '/moto-maps', keywords: 'moto maps navigation android auto group rides pass gpx' },
   { id: 'faq', label: 'FAQs & Technical Help', path: '/about/faq', keywords: 'faq help warranty installation waterproof tpms questions' },
   { id: 'contact', label: 'Contact Us', path: '/contact', keywords: 'contact support whatsapp phone email bangalore office inquiry' },
   { id: 'track', label: 'Track Your Order', path: '/track-order', keywords: 'track order shipping delivery status' },
@@ -43,7 +44,7 @@ const SITE_PAGES = [
   { id: 'cart', label: 'Shopping Cart', path: '/cart', keywords: 'cart bag checkout' },
   { id: 'privacy', label: 'Privacy Policy', path: '/privacy-policy', keywords: 'privacy policy data' },
   { id: 'terms', label: 'Terms & Conditions', path: '/terms-and-conditions', keywords: 'terms conditions legal' },
-  { id: 'refund', label: 'Refund & Shipping Policy', path: '/refund-policy', keywords: 'refund return shipping warranty policy' },
+  { id: 'refund', label: 'Warranty & Replacement Policy', path: '/refund-policy', keywords: 'refund return shipping warranty replacement policy' },
 ]
 
 const POPULAR_SEARCHES = ['Carpuride', 'ASMAX Intercom', 'Aux Lights', 'Motorcycle Bags', 'Riding Jersey']
@@ -542,12 +543,6 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#141414]/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
-
-                      {sub.badge && (
-                        <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[9px] font-rajdhani text-[#FECD08] font-bold uppercase tracking-wider">
-                          {sub.badge}
-                        </div>
-                      )}
                     </div>
 
                     {/* Text Details */}
@@ -634,7 +629,7 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
               >
                 <div className="flex items-center gap-2">
                   <Compass className="w-4 h-4 text-[#212121]" />
-                  <span>BROWSE ALL 15 CATEGORIES</span>
+                  <span>BROWSE ALL CATEGORIES</span>
                 </div>
                 <ArrowRight className="w-3.5 h-3.5 text-[#212121]" />
               </button>

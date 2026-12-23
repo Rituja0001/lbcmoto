@@ -153,7 +153,7 @@ export default function CartPage({
               <div className="p-3.5 sm:p-4 rounded-xl bg-[#FECD08]/10 border border-[#FECD08]/30 text-[#FECD08] flex items-center gap-3 text-xs font-sora">
                 <Truck className="w-5 h-5 shrink-0 text-[#FECD08]" />
                 <div>
-                  <strong className="font-semibold text-white">Free Insured Express Shipping unlocked!</strong> Your entire order qualifies for zero-cost pan-India dispatch.
+                  <strong className="font-semibold text-white">Pan-India Shipping included!</strong> Dispatch in 24–48 business hours • Delivery in 2–10 business days.
                 </div>
               </div>
 
@@ -284,7 +284,7 @@ export default function CartPage({
                 </div>
                 <div className="p-3 rounded-xl bg-[#10141D] border border-white/10 text-center flex flex-col items-center justify-center">
                   <ShieldCheck className="w-5 h-5 text-[#FECD08] mb-1.5" />
-                  <span className="font-rajdhani font-bold text-xs text-white uppercase">1 Year Warranty+1 Year Paid Support</span>
+                  <span className="font-rajdhani font-bold text-xs text-white uppercase">1 Year Warranty + 1 Year Paid Support</span>
                   <span className="text-[10px] text-zinc-400 font-sora">Official LBC Moto Support</span>
                 </div>
                 <div className="p-3 rounded-xl bg-[#10141D] border border-white/10 text-center flex flex-col items-center justify-center">
