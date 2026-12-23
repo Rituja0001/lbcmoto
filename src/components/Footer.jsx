@@ -44,10 +44,10 @@ const TRUST_BADGES = [
 ]
 
 const SHOP_LINKS = [
-  { label: 'Navigation & Cockpit', hash: '/categories?group=navigation' },
-  { label: 'Audio & Comms', hash: '/categories?group=communication' },
-  { label: 'Lighting & Safety', hash: '/categories?group=lighting' },
-  { label: 'Accessories & Touring', hash: '/categories?group=accessories' },
+  { label: 'Navigation & Cockpit', hash: '/categories?group=navigation-cockpit' },
+  { label: 'Audio & Comms', hash: '/categories?group=audio-comms' },
+  { label: 'Lighting & Safety', hash: '/categories?group=lighting-safety' },
+  { label: 'Accessories & Touring', hash: '/categories?group=accessories-touring' },
   { label: 'Touring Gears', hash: '/categories?group=touring-gears' },
   { label: 'MOTO Maps', hash: '/moto-maps' },
   { label: 'Browse All Categories', hash: '/categories' }

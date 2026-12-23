@@ -61,10 +61,10 @@ function parseLocation() {
   let categoryGroup = "All Categories";
   if (groupParam) {
     const cleanG = groupParam.replace(/-/g, " ").toLowerCase();
-    if (cleanG.includes("nav")) categoryGroup = "Navigation";
-    else if (cleanG.includes("comm")) categoryGroup = "Communication";
-    else if (cleanG.includes("light")) categoryGroup = "Lighting";
-    else if (cleanG.includes("access")) categoryGroup = "Accessories";
+    if (cleanG.includes("nav") || cleanG.includes("cockpit")) categoryGroup = "Navigation & Cockpit";
+    else if (cleanG.includes("comm") || cleanG.includes("audio") || cleanG.includes("intercom")) categoryGroup = "Audio & Comms";
+    else if (cleanG.includes("light") || cleanG.includes("safety")) categoryGroup = "Lighting & Safety";
+    else if (cleanG.includes("access")) categoryGroup = "Accessories & Touring";
     else if (cleanG.includes("touring")) categoryGroup = "Touring Gears";
     else if (cleanG.includes("apparel")) categoryGroup = "Touring Gears";
     else categoryGroup = groupParam;
