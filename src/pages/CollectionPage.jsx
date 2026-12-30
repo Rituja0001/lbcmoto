@@ -619,6 +619,8 @@ export default function CollectionPage({
                     : product.variantObjects?.[0] || null
                   const displayImage = activeVariantObj?.image || product.image
                   const displayPrice = activeVariantObj?.price ?? product.price
+                  const mrpPrice = product.mrp && Number(product.mrp) > Number(displayPrice) ? Number(product.mrp) : null
+                  const discountPct = mrpPrice ? Math.round(((mrpPrice - Number(displayPrice)) / mrpPrice) * 100) : 0
 
                   const isMenuOpen = openVariantMenuId === product.id
 
@@ -762,10 +764,22 @@ export default function CollectionPage({
                             {product.name}
                           </h3>
 
-                          {/* Price & Out of stock status */}
+                          {/* Price, MRP strikethrough, Offer % & Out of stock status */}
                           <div className="mt-2 sm:mt-3">
-                            <div className="font-rajdhani font-black text-base sm:text-2xl text-white tracking-tight leading-none">
-                              ₹ {Number(displayPrice).toLocaleString('en-IN')}
+                            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 leading-none">
+                              <span className="font-rajdhani font-black text-base sm:text-2xl text-white tracking-tight">
+                                ₹ {Number(displayPrice).toLocaleString('en-IN')}
+                              </span>
+                              {mrpPrice && discountPct > 0 && (
+                                <>
+                                  <span className="font-rajdhani font-semibold text-xs sm:text-sm text-zinc-400 line-through">
+                                    ₹ {mrpPrice.toLocaleString('en-IN')}
+                                  </span>
+                                  <span className="font-rajdhani font-black text-[10px] sm:text-xs text-[#FECD08] tracking-wide uppercase">
+                                    {discountPct}% OFF
+                                  </span>
+                                </>
+                              )}
                             </div>
 
                             {!product.inStock && (

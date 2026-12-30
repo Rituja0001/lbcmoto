@@ -90,6 +90,7 @@ export function mapBackendProductToCard(p) {
     name: p.title,
     price,
     originalPrice: oldPrice,
+    mrp: p.old_price ? Number(p.old_price) : null,
     rating: Number(p.rating || 5),
     reviewsCount: p.reviews_count || 12,
     type: p.category || "Navigation & Radar",
