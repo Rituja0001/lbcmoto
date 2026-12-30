@@ -295,7 +295,20 @@ export default function ProductPage({
         }
         if (active) {
           setProduct(mapped)
-          setSelectedBundleId(mapped.bundles?.[0]?.id || 'standard')
+          const variantParam = new URLSearchParams(window.location.search).get('variant')
+          const matchedBundle = variantParam
+            ? mapped.bundles?.find(
+                (b) =>
+                  String(b.id) === String(variantParam) ||
+                  String(b.name || '').toLowerCase() === String(variantParam).toLowerCase()
+              )
+            : null
+          const initialBundle = matchedBundle || mapped.bundles?.[0] || null
+          setSelectedBundleId(initialBundle?.id || 'standard')
+          if (initialBundle?.image && Array.isArray(mapped.images)) {
+            const matchIdx = mapped.images.findIndex((im) => im.url === initialBundle.image)
+            if (matchIdx >= 0) setActiveImageIdx(matchIdx)
+          }
           const tv = mapped.tabVisibility || { features: true, specs: true, inTheBox: true, reviews: true }
           const firstVisible = ['features', 'specs', 'inTheBox', 'reviews'].find((k) => tv[k] !== false)
           if (firstVisible) setActiveTab(firstVisible)
@@ -719,6 +732,11 @@ export default function ProductPage({
                             const matchIdx = product.images.findIndex((im) => im.url === bundle.image)
                             if (matchIdx >= 0) setActiveImageIdx(matchIdx)
                           }
+                          try {
+                            const u = new URL(window.location.href)
+                            u.searchParams.set('variant', String(bundle.id))
+                            window.history.replaceState({}, '', `${u.pathname}${u.search}${u.hash}`)
+                          } catch {}
                         }}
                         className={`p-3.5 rounded-xl text-left border transition-all cursor-pointer flex flex-col justify-between ${
                           isSelected

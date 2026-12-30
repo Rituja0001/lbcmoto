@@ -44,8 +44,23 @@ export default function CollectionPage({
   const [typeOpen, setTypeOpen] = useState(true)
   const [modelOpen, setModelOpen] = useState(true)
 
-  // Track chosen variant per product
+  // Track chosen variant per product & currently open custom variant dropdown
   const [selectedVariants, setSelectedVariants] = useState({})
+  const [openVariantMenuId, setOpenVariantMenuId] = useState(null)
+
+  useEffect(() => {
+    if (!openVariantMenuId) return
+    const closeMenu = () => setOpenVariantMenuId(null)
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setOpenVariantMenuId(null)
+    }
+    window.addEventListener('click', closeMenu)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('click', closeMenu)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [openVariantMenuId])
 
   useEffect(() => {
     setSelectedType('All Types')
@@ -605,17 +620,26 @@ export default function CollectionPage({
                   const displayImage = activeVariantObj?.image || product.image
                   const displayPrice = activeVariantObj?.price ?? product.price
 
+                  const isMenuOpen = openVariantMenuId === product.id
+
                   return (
                     <div
                       key={product.id}
                       onClick={() => {
-                        if (onSelectProduct) onSelectProduct(product.slug || product.id)
+                        if (onSelectProduct) {
+                          onSelectProduct(
+                            product.slug || product.id,
+                            hasMultiVariants ? (activeVariantObj?.id || activeVariantObj?.name || '') : ''
+                          )
+                        }
                       }}
-                      className="group relative rounded-2xl overflow-hidden bg-[#10141D] border border-white/10 hover:border-[#FECD08]/60 transition-all duration-300 hover:shadow-2xl hover:shadow-[#FECD08]/15 hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer"
+                      className={`group relative rounded-2xl overflow-visible bg-[#10141D] border border-white/10 hover:border-[#FECD08]/60 transition-all duration-300 hover:shadow-2xl hover:shadow-[#FECD08]/15 hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer ${
+                        isMenuOpen ? 'z-30 border-[#FECD08]/70' : 'z-0'
+                      }`}
                     >
                       
                       {/* Upper Thumbnail Box */}
-                      <div className="relative w-full aspect-[4/3] sm:aspect-[1/1] overflow-hidden bg-black/60 flex items-center justify-center p-3 sm:p-5">
+                      <div className="relative w-full aspect-[4/3] sm:aspect-[1/1] rounded-t-2xl overflow-hidden bg-black/60 flex items-center justify-center p-3 sm:p-5">
                         <img
                           src={displayImage}
                           alt={product.name}
@@ -669,27 +693,67 @@ export default function CollectionPage({
                       <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between">
                         
                         <div>
-                          {/* Variant Pill Dropdown (switches image & price live on grid card) */}
+                          {/* Custom Pill Variant Dropdown (stays within card width & wraps long names) */}
                           {hasMultiVariants && (
-                            <div className="mb-2 sm:mb-2.5" onClick={(e) => e.stopPropagation()}>
-                              <select
+                            <div className="relative mb-2 sm:mb-2.5" onClick={(e) => e.stopPropagation()}>
+                              <button
+                                type="button"
+                                aria-haspopup="listbox"
+                                aria-expanded={isMenuOpen}
                                 aria-label={`Select variant for ${product.name}`}
-                                value={activeVariantObj?.name || currentVariant}
-                                onChange={(e) => {
+                                onClick={(e) => {
                                   e.stopPropagation()
-                                  setSelectedVariants((prev) => ({
-                                    ...prev,
-                                    [product.id]: e.target.value,
-                                  }))
+                                  setOpenVariantMenuId((prev) => (prev === product.id ? null : product.id))
                                 }}
-                                className="w-full text-[11px] sm:text-xs font-sora font-medium bg-black/70 border border-white/25 hover:border-[#FECD08]/70 focus:border-[#FECD08] rounded-full px-3 py-1.5 text-zinc-200 focus:text-white outline-none cursor-pointer truncate transition-colors"
+                                className={`w-full flex items-center justify-between gap-2 text-[11px] sm:text-xs font-sora font-medium bg-black/70 border rounded-full px-3 py-1.5 text-zinc-100 cursor-pointer transition-colors ${
+                                  isMenuOpen
+                                    ? 'border-[#FECD08] text-white'
+                                    : 'border-white/25 hover:border-[#FECD08]/70'
+                                }`}
                               >
-                                {product.variantObjects.map((v) => (
-                                  <option key={v.id || v.name} value={v.name} className="bg-[#10141D] text-white">
-                                    {v.name}
-                                  </option>
-                                ))}
-                              </select>
+                                <span className="truncate text-left">
+                                  {activeVariantObj?.name || currentVariant}
+                                </span>
+                                <ChevronDown
+                                  className={`w-3.5 h-3.5 shrink-0 text-zinc-300 transition-transform duration-200 ${
+                                    isMenuOpen ? 'rotate-180 text-[#FECD08]' : ''
+                                  }`}
+                                />
+                              </button>
+
+                              {isMenuOpen && (
+                                <div
+                                  role="listbox"
+                                  className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl bg-[#10141D] border border-white/20 shadow-2xl shadow-black/80 max-h-56 overflow-y-auto py-1"
+                                >
+                                  {product.variantObjects.map((v) => {
+                                    const isSelected = (activeVariantObj?.name || currentVariant) === v.name
+                                    return (
+                                      <button
+                                        key={v.id || v.name}
+                                        type="button"
+                                        role="option"
+                                        aria-selected={isSelected}
+                                        onClick={(e) => {
+                                          e.stopPropagation()
+                                          setSelectedVariants((prev) => ({
+                                            ...prev,
+                                            [product.id]: v.name,
+                                          }))
+                                          setOpenVariantMenuId(null)
+                                        }}
+                                        className={`w-full text-left px-3 py-2 text-[11px] sm:text-xs leading-snug break-words whitespace-normal transition-colors cursor-pointer ${
+                                          isSelected
+                                            ? 'bg-[#FECD08] text-slate-950 font-bold'
+                                            : 'text-zinc-200 hover:bg-white/10 hover:text-white'
+                                        }`}
+                                      >
+                                        {v.name}
+                                      </button>
+                                    )
+                                  })}
+                                </div>
+                              )}
                             </div>
                           )}
 
@@ -759,8 +823,14 @@ export default function CollectionPage({
 
                           <button
                             type="button"
-                            onClick={() => {
-                              if (onSelectProduct) onSelectProduct(product.slug || product.id)
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              if (onSelectProduct) {
+                                onSelectProduct(
+                                  product.slug || product.id,
+                                  hasMultiVariants ? (activeVariantObj?.id || activeVariantObj?.name || '') : ''
+                                )
+                              }
                             }}
                             aria-label="View product details"
                             className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"

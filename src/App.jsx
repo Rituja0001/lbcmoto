@@ -231,11 +231,12 @@ function AppContent() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 
-  const handleSelectProduct = (productId) => {
+  const handleSelectProduct = (productId, variantParam = "") => {
     const pId = productId || "carpuride-w702bs";
     setSelectedProductId(pId);
     setCurrentPage("product");
-    window.history.pushState({}, "", `/product/${pId}`);
+    const qs = variantParam ? `?variant=${encodeURIComponent(String(variantParam))}` : "";
+    window.history.pushState({}, "", `/product/${pId}${qs}`);
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 
