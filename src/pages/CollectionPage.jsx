@@ -597,7 +597,13 @@ export default function CollectionPage({
                 {filteredProducts.map((product) => {
                   const isWishlisted = checkWishlisted(product.id)
                   const isAdded = !!addedItems[product.id]
+                  const hasMultiVariants = Array.isArray(product.variantObjects) && product.variantObjects.length > 1
                   const currentVariant = selectedVariants[product.id] || product.variants?.[0]
+                  const activeVariantObj = hasMultiVariants
+                    ? product.variantObjects.find((v) => v.name === currentVariant) || product.variantObjects[0]
+                    : product.variantObjects?.[0] || null
+                  const displayImage = activeVariantObj?.image || product.image
+                  const displayPrice = activeVariantObj?.price ?? product.price
 
                   return (
                     <div
@@ -611,7 +617,7 @@ export default function CollectionPage({
                       {/* Upper Thumbnail Box */}
                       <div className="relative w-full aspect-[4/3] sm:aspect-[1/1] overflow-hidden bg-black/60 flex items-center justify-center p-3 sm:p-5">
                         <img
-                          src={product.image}
+                          src={displayImage}
                           alt={product.name}
                           onError={handleImgError}
                           className="w-full h-full object-contain group-hover:scale-108 transition-transform duration-500"
@@ -663,6 +669,30 @@ export default function CollectionPage({
                       <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between">
                         
                         <div>
+                          {/* Variant Pill Dropdown (switches image & price live on grid card) */}
+                          {hasMultiVariants && (
+                            <div className="mb-2 sm:mb-2.5" onClick={(e) => e.stopPropagation()}>
+                              <select
+                                aria-label={`Select variant for ${product.name}`}
+                                value={activeVariantObj?.name || currentVariant}
+                                onChange={(e) => {
+                                  e.stopPropagation()
+                                  setSelectedVariants((prev) => ({
+                                    ...prev,
+                                    [product.id]: e.target.value,
+                                  }))
+                                }}
+                                className="w-full text-[11px] sm:text-xs font-sora font-medium bg-black/70 border border-white/25 hover:border-[#FECD08]/70 focus:border-[#FECD08] rounded-full px-3 py-1.5 text-zinc-200 focus:text-white outline-none cursor-pointer truncate transition-colors"
+                              >
+                                {product.variantObjects.map((v) => (
+                                  <option key={v.id || v.name} value={v.name} className="bg-[#10141D] text-white">
+                                    {v.name}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                          )}
+
                           {/* Product Title */}
                           <h3 className="font-rajdhani font-black text-xs sm:text-base text-white group-hover:text-[#FECD08] transition-colors line-clamp-2 leading-snug">
                             {product.name}
@@ -671,7 +701,7 @@ export default function CollectionPage({
                           {/* Price & Out of stock status */}
                           <div className="mt-2 sm:mt-3">
                             <div className="font-rajdhani font-black text-base sm:text-2xl text-white tracking-tight leading-none">
-                              ₹ {product.price.toLocaleString('en-IN')}
+                              ₹ {Number(displayPrice).toLocaleString('en-IN')}
                             </div>
 
                             {!product.inStock && (
@@ -688,7 +718,15 @@ export default function CollectionPage({
                             type="button"
                             onClick={(e) => {
                               if (product.inStock) {
-                                handleAddToCart(product, e)
+                                handleAddToCart(
+                                  {
+                                    ...product,
+                                    price: displayPrice,
+                                    image: displayImage,
+                                    variantId: activeVariantObj?.id || null,
+                                  },
+                                  e
+                                )
                               } else {
                                 e.stopPropagation()
                                 setNotifiedItems((prev) => ({ ...prev, [product.id]: true }))

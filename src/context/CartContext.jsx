@@ -109,7 +109,7 @@ export function CartProvider({ children }) {
           dbId: product.dbId || null,
           category: product.type || product.category || '',
           collectionIds: product.collections || product.raw?.collections || [],
-          variantId: product.variants?.find((entry) => entry.color === variant || entry.name === variant)?.id || null,
+          variantId: product.variantId || product.variants?.find((entry) => entry && (entry.color === variant || entry.name === variant))?.id || null,
           name: product.name,
           price: product.price,
           originalPrice: product.originalPrice || Math.round(product.price * 1.15),

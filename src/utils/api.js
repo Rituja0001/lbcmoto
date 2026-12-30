@@ -61,11 +61,25 @@ export function extractModelTags(p) {
 }
 
 export function mapBackendProductToCard(p) {
-  const price = Number(p.price || 0);
-  const oldPrice = p.old_price ? Number(p.old_price) : Math.round(price * 1.15);
+  const basePrice = Number(p.price || 0);
+  const oldPrice = p.old_price ? Number(p.old_price) : Math.round(basePrice * 1.15);
   const stockQty = Number(p.stock_quantity ?? 10);
-  const variants = Array.isArray(p.variants) && p.variants.length > 0
-    ? p.variants.map((v) => v.color).filter(Boolean)
+  const baseImage = resolveMediaUrl(p.image);
+  const variantObjects = Array.isArray(p.variants) && p.variants.length > 0
+    ? p.variants
+        .filter((v) => v && v.color)
+        .map((v) => ({
+          id: v.id,
+          name: v.color,
+          price: v.price !== null && v.price !== undefined && Number(v.price) > 0 ? Number(v.price) : basePrice,
+          stock_quantity: v.stock_quantity !== null && v.stock_quantity !== undefined ? Number(v.stock_quantity) : stockQty,
+          sku: v.sku || "",
+          image: v.image ? resolveMediaUrl(v.image) : baseImage,
+        }))
+    : [];
+  const price = variantObjects.length > 0 ? variantObjects[0].price : basePrice;
+  const variants = variantObjects.length > 0
+    ? variantObjects.map((v) => v.name)
     : ["Standard Kit"];
   const modelTags = extractModelTags(p);
 
@@ -106,8 +120,9 @@ export function mapBackendProductToCard(p) {
         : p.is_sale
         ? "bg-[#FECD08] text-slate-950 font-black"
         : undefined,
-    image: resolveMediaUrl(p.image),
+    image: variantObjects[0]?.image || baseImage,
     variants,
+    variantObjects,
     raw: p,
   };
 }
@@ -128,6 +143,16 @@ export function mapBackendProductToDetail(p) {
     for (const img of p.images) {
       if (img.image) {
         gallery.push({ url: resolveMediaUrl(img.image), alt: p.title });
+      }
+    }
+  }
+  if (Array.isArray(p.variants)) {
+    for (const v of p.variants) {
+      if (v?.image) {
+        const url = resolveMediaUrl(v.image);
+        if (!gallery.some((g) => g.url === url)) {
+          gallery.push({ url, alt: `${p.title} - ${v.color || "Variant"}` });
+        }
       }
     }
   }
