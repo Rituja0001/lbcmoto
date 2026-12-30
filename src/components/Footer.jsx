@@ -45,8 +45,7 @@ const TRUST_BADGES = [
 
 const SHOP_LINKS = [
   { label: 'Navigation & Cockpit', hash: '/categories?group=navigation-cockpit' },
-  { label: 'Audio & Comms', hash: '/categories?group=audio-comms' },
-  { label: 'Lighting & Safety', hash: '/categories?group=lighting-safety' },
+  { label: 'Intercoms & Aux Lights', hash: '/categories?group=intercoms-aux-lights' },
   { label: 'Accessories & Touring', hash: '/categories?group=accessories-touring' },
   { label: 'Touring Gears', hash: '/categories?group=touring-gears' },
   { label: 'MOTO Maps', hash: '/moto-maps' },

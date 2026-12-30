@@ -23,9 +23,9 @@ import { useAuth } from '../context/AuthContext'
 
 const NAV_TARGETS = {
   shop: { page: 'categories', param: 'All Categories', href: '/categories' },
-  navigation: { page: 'categories', param: 'Navigation', href: '/categories?group=navigation' },
-  communication: { page: 'categories', param: 'Communication', href: '/categories?group=communication' },
-  accessories: { page: 'categories', param: 'Accessories', href: '/categories?group=accessories' },
+  navigation: { page: 'categories', param: 'Navigation & Cockpit', href: '/categories?group=navigation-cockpit' },
+  communication: { page: 'categories', param: 'Intercoms & Aux Lights', href: '/categories?group=intercoms-aux-lights' },
+  accessories: { page: 'categories', param: 'Accessories & Touring', href: '/categories?group=accessories-touring' },
   'touring-gears': { page: 'categories', param: 'Touring Gears', href: '/categories?group=touring-gears' },
   'moto-maps': { page: 'moto-maps', param: undefined, href: '/moto-maps' },
   story: { page: 'about', param: undefined, href: '/about' },
@@ -471,13 +471,13 @@ export default function Navbar({ currentPage = 'home', onNavigate }) {
             onMouseLeave={handleMouseLeave}
             className="absolute top-full left-0 right-0 w-full bg-[#181818]/98 backdrop-blur-2xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.9)] z-40 transition-all duration-200 animate-in fade-in slide-in-from-top-1"
           >
-            <div className="w-full px-4 sm:px-8 xl:px-12 2xl:px-16 py-8">
+            <div className="w-full px-4 sm:px-8 xl:px-12 2xl:px-16 py-4">
               
               {/* Mega Menu Top Header */}
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#FECD08]" />
-                  <h3 className="font-rajdhani font-bold text-xl sm:text-2xl uppercase tracking-wider text-white">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#FECD08]" />
+                  <h3 className="font-rajdhani font-bold text-lg sm:text-xl uppercase tracking-wider text-white">
                     {activeCategoryData.title}
                   </h3>
                   <span className="text-xs font-sora text-white/50 hidden sm:inline">

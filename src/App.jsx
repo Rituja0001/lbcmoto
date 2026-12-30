@@ -62,8 +62,7 @@ function parseLocation() {
   if (groupParam) {
     const cleanG = groupParam.replace(/-/g, " ").toLowerCase();
     if (cleanG.includes("nav") || cleanG.includes("cockpit")) categoryGroup = "Navigation & Cockpit";
-    else if (cleanG.includes("comm") || cleanG.includes("audio") || cleanG.includes("intercom")) categoryGroup = "Audio & Comms";
-    else if (cleanG.includes("light") || cleanG.includes("safety")) categoryGroup = "Lighting & Safety";
+    else if (cleanG.includes("comm") || cleanG.includes("audio") || cleanG.includes("intercom") || cleanG.includes("light") || cleanG.includes("aux") || cleanG.includes("safety")) categoryGroup = "Intercoms & Aux Lights";
     else if (cleanG.includes("access")) categoryGroup = "Accessories & Touring";
     else if (cleanG.includes("touring")) categoryGroup = "Touring Gears";
     else if (cleanG.includes("apparel")) categoryGroup = "Touring Gears";
@@ -174,7 +173,14 @@ function AppContent() {
     let targetPath = "/";
 
     if (page === "categories") {
-      const grp = param || "All Categories";
+      const rawGrp = param || "All Categories";
+      const cleanG = String(rawGrp).replace(/-/g, " ").toLowerCase();
+      let grp = rawGrp;
+      if (cleanG === "all categories" || cleanG === "all") grp = "All Categories";
+      else if (cleanG.includes("nav") || cleanG.includes("cockpit")) grp = "Navigation & Cockpit";
+      else if (cleanG.includes("comm") || cleanG.includes("audio") || cleanG.includes("intercom") || cleanG.includes("light") || cleanG.includes("aux") || cleanG.includes("safety")) grp = "Intercoms & Aux Lights";
+      else if (cleanG.includes("access")) grp = "Accessories & Touring";
+      else if (cleanG.includes("touring") || cleanG.includes("apparel")) grp = "Touring Gears";
       setSelectedCategoryGroup(grp);
       targetPath = grp && grp !== "All Categories" ? `/categories?group=${slugifyGroup(grp)}` : "/categories";
     } else if (page === "products" || page === "collection") {

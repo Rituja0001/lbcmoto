@@ -51,6 +51,7 @@ export default function RideBuilderAndCommunitySection() {
   const [selectedBike, setSelectedBike] = useState('Adventure / ADV')
   const [builderStep, setBuilderStep] = useState(1)
   const [catalogProducts, setCatalogProducts] = useState([])
+  const [rideBuilderConfig, setRideBuilderConfig] = useState({ max_items: 6, config: {} })
   const [kitAdded, setKitAdded] = useState(false)
   const [highlightKit, setHighlightKit] = useState(false)
 
@@ -58,6 +59,17 @@ export default function RideBuilderAndCommunitySection() {
     fetch(`${API_BASE_URL}/api/products/`)
       .then((r) => (r.ok ? r.json() : []))
       .then((data) => setCatalogProducts(Array.isArray(data) ? data : []))
+      .catch(() => {})
+    fetch(`${API_BASE_URL}/api/ride-builder/`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((rb) => {
+        if (rb && typeof rb === 'object') {
+          setRideBuilderConfig({
+            max_items: Number(rb.max_items) > 0 ? Number(rb.max_items) : 6,
+            config: rb.config && typeof rb.config === 'object' ? rb.config : {},
+          })
+        }
+      })
       .catch(() => {})
   }, [])
 
@@ -73,10 +85,25 @@ export default function RideBuilderAndCommunitySection() {
 
   const matchedKit = (() => {
     if (!catalogProducts.length) return []
+    const maxItems = Number(rideBuilderConfig.max_items) > 0 ? Number(rideBuilderConfig.max_items) : 6
+    const cfg = rideBuilderConfig.config || {}
+    const styleIds = Array.isArray(cfg[selectedStyle]) ? cfg[selectedStyle].map(Number) : []
+    const bikeIds = Array.isArray(cfg[selectedBike]) ? cfg[selectedBike].map(Number) : []
+    const combinedIds = [...new Set([...styleIds, ...bikeIds])]
+
+    if (combinedIds.length > 0) {
+      const byId = new Map(catalogProducts.map((p) => [Number(p.id), p]))
+      const adminPicked = combinedIds.map((id) => byId.get(id)).filter(Boolean)
+      if (adminPicked.length > 0) {
+        return adminPicked.slice(0, maxItems)
+      }
+    }
+
     const kwMap = {
       city: ['intercom', 'mount', 'charger', 'asmax'],
       highway: ['carpuride', 'navigation', 'radar', 'intercom'],
       mountains: ['navigation', 'guard', 'aoocci', 'light'],
+      tours: ['carpuride', 'bag', 'intercom', 'light'],
       offroad: ['guard', 'aoocci', 'mount', 'bag'],
       night: ['light', 'fog', 'aux'],
       'Adventure / ADV': ['navigation', 'guard', 'light', 'aoocci'],
@@ -92,7 +119,7 @@ export default function RideBuilderAndCommunitySection() {
       const hay = `${p.title || ''} ${p.category || ''}`.toLowerCase()
       return kws.some((k) => hay.includes(k))
     })
-    return (hits.length > 0 ? hits : catalogProducts).slice(0, 3)
+    return (hits.length > 0 ? hits : catalogProducts).slice(0, maxItems)
   })()
 
   // Stories Carousel state

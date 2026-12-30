@@ -13,7 +13,7 @@ export const COLLECTION_PRODUCTS = [
     image: '/images/products/bmw-bm6-navigation.webp',
     variants: [
       'BM6 Display Only',
-      'With Dual 4K Dashcam',
+      'With Dual 2K Dashcam',
       'With BMW Dedicated Bracket'
     ]
   },

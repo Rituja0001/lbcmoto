@@ -42,7 +42,7 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
         })
         const existingNames = new Set(CATEGORIES_DATA.map((c) => c.name.toLowerCase()))
         const deactivatedApparel = new Set([
-          'riding jersey & balaclavas',
+          'moto maps',
           'men t-shirts',
           'women t-shirts',
           'plus & oversized t-shirts',
@@ -170,7 +170,7 @@ export default function CategoriesPage({ initialGroup = 'All Categories', onNavi
               </h1>
 
               <p className="font-sora text-xs sm:text-sm text-zinc-200 mt-2.5 leading-relaxed drop-shadow">
-                From motorcycle smart navigation screens and dual 4K cameras to voice mesh intercoms, high-lumens auxiliary fog lighting, and touring gear.
+                From motorcycle smart navigation screens and dual 2K cameras to voice mesh intercoms, high-lumens auxiliary fog lighting, and touring gear.
               </p>
             </div>
           </div>

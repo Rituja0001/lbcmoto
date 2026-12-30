@@ -85,7 +85,7 @@ export default function AboutUsPage({
   const faqs = [
     {
       q: 'What is LBC Moto and what do you specialize in?',
-      a: 'LBC Moto is an authorized motorcycle cockpit technology and rider equipment specialist based in Bangalore, India. We curate top-tier wireless CarPlay/Android Auto navigation screens, dual 4K dashcams, TPMS telemetry, and touring gear tailored for modern adventure and street motorcycles.'
+      a: 'LBC Moto is an authorized motorcycle cockpit technology and rider equipment specialist based in Bangalore, India. We curate top-tier wireless CarPlay/Android Auto navigation screens, dual 2K dashcams, TPMS telemetry, and touring gear tailored for modern adventure and street motorcycles.'
     },
     {
       q: 'Are your smart screens compatible with all motorcycle models?',
