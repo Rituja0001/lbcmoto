@@ -19,19 +19,22 @@ import {
   Utensils,
   Hotel,
   Wrench,
-  QrCode
+  QrCode,
+  ShoppingCart,
+  CheckCircle2,
+  Mail
 } from 'lucide-react'
 import Footer from '../components/Footer'
+import { useCart } from '../context/CartContext'
 import { navigateToPath } from '../utils/navigate'
 import roadBg from '../assets/images/category-road-bg.webp'
-
-const WHATSAPP_NUMBER = '919113267548'
 
 const PASSES = [
   {
     id: '1-month',
     name: '1 Month',
     price: '₹149',
+    amount: 149,
     period: '/ month',
     note: 'India pricing · $1.99/month in other countries',
     badge: 'Monthly',
@@ -41,6 +44,7 @@ const PASSES = [
     id: '3-months',
     name: '3 Months',
     price: '₹429',
+    amount: 429,
     period: '',
     note: 'India pricing',
     badge: null,
@@ -50,6 +54,7 @@ const PASSES = [
     id: '6-months',
     name: '6 Months',
     price: '₹799',
+    amount: 799,
     period: '',
     note: 'India pricing',
     badge: null,
@@ -59,6 +64,7 @@ const PASSES = [
     id: '1-year',
     name: '12 Months',
     price: '₹1,699',
+    amount: 1699,
     period: '',
     note: 'India pricing',
     badge: null,
@@ -271,17 +277,35 @@ function FeatureVisual({ feature }) {
 }
 
 export default function MotoMapsPage() {
+  const { addToCart } = useCart()
   const [heroFailed, setHeroFailed] = useState(false)
+  const [addedPassId, setAddedPassId] = useState(null)
 
   const scrollTo = (id) => {
     const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const getPassUrl = (planName) =>
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      `Hi, I'd like to buy the MOTO Maps ${planName} pass.`
-    )}`
+  const handleAddPassToCart = (plan) => {
+    addToCart(
+      {
+        id: `moto-maps-${plan.id}`,
+        dbId: null,
+        name: `MOTO Maps Pass — ${plan.name}`,
+        price: plan.amount,
+        originalPrice: plan.amount,
+        image: '/images/moto-maps/hero-feature.webp',
+        category: 'MOTO Maps',
+        slug: 'moto-maps',
+      },
+      1,
+      `${plan.name} Digital Pass`
+    )
+    setAddedPassId(plan.id)
+    setTimeout(() => {
+      setAddedPassId((cur) => (cur === plan.id ? null : cur))
+    }, 2400)
+  }
 
   return (
     <div className="relative w-full min-h-screen bg-[#07090D] text-white flex flex-col font-sora selection:bg-[#FECD08] selection:text-[#212121] pt-16 sm:pt-20 overflow-x-hidden">
@@ -497,12 +521,18 @@ export default function MotoMapsPage() {
                 Get your MOTO Maps pass
               </h2>
               <p className="font-sora text-sm sm:text-base text-zinc-400 mt-3">
-                Choose the pass that suits your riding. Tap a pass to message us on WhatsApp.
+                Choose the pass that suits your riding and add it to your cart.
               </p>
+              <div className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-full bg-[#FECD08]/10 border border-[#FECD08]/30 text-[#FECD08] text-xs font-sora font-semibold">
+                <Mail className="w-3.5 h-3.5 shrink-0" />
+                <span>Pass codes will be mailed to the email address provided.</span>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-              {PASSES.map((plan) => (
+              {PASSES.map((plan) => {
+                const isAdded = addedPassId === plan.id
+                return (
                 <div
                   key={plan.id}
                   className={`relative flex flex-col rounded-2xl p-6 sm:p-7 text-center transition-all duration-200 hover:-translate-y-1 ${
@@ -534,30 +564,38 @@ export default function MotoMapsPage() {
                     {plan.note}
                   </p>
 
-                  <a
-                    href={getPassUrl(plan.name)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`mt-auto w-full py-3.5 px-4 rounded-full font-rajdhani font-black text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors ${
-                      plan.featured
+                  <button
+                    type="button"
+                    onClick={() => handleAddPassToCart(plan)}
+                    className={`mt-auto w-full py-3.5 px-4 rounded-full font-rajdhani font-black text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                      isAdded
+                        ? 'bg-emerald-500 text-white'
+                        : plan.featured
                         ? 'bg-[#FECD08] hover:bg-white text-slate-950'
                         : 'bg-white/10 hover:bg-[#FECD08] text-white hover:text-slate-950 border border-white/15'
                     }`}
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="w-4 h-4 shrink-0 fill-current"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c-.1-.1-.2-.2-.4-.3z" />
-                    </svg>
-                    <span>Buy {plan.name}</span>
-                  </a>
+                    {isAdded ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                        <span>Added to Cart</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingCart className="w-4 h-4 shrink-0" />
+                        <span>Add {plan.name}</span>
+                      </>
+                    )}
+                  </button>
                 </div>
-              ))}
+                )
+              })}
             </div>
 
             <div className="text-center text-xs sm:text-sm text-zinc-400 mt-10 space-y-3">
+              <p className="text-zinc-300 font-medium">
+                Pass codes will be mailed to the email address provided at checkout.
+              </p>
               <p>
                 Already have a voucher code? Redeem your pass code in the MOTO Maps app. Questions? Email{' '}
                 <a href="mailto:feedback@lbcmoto.com" className="text-[#FECD08] hover:underline font-semibold">

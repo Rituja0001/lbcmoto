@@ -220,7 +220,7 @@ export default function NavigationBannerSection() {
 
       {/* =========================================================================
           BOTTOM FEATURE STRIP (FULL-WIDTH TRUST BAR)
-          Turn-by-Turn GPS | Offline Maps Ready | IPX7 Weatherproof | Dynamic Route Planning
+          Turn-by-Turn GPS | Moto Maps Ready | IP67 Weatherproof | Dynamic Route Planning
          ========================================================================= */}
       <div className="relative z-30 w-full px-4 sm:px-8 xl:px-12 2xl:px-16 py-3 border-t border-white/10 bg-black/90 backdrop-blur-md">
         <div className="max-w-[1536px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-xs font-sora text-white/80">
@@ -240,7 +240,7 @@ export default function NavigationBannerSection() {
               <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
             <div>
-              <div className="font-semibold text-white text-xs">Offline Maps Ready</div>
+              <div className="font-semibold text-white text-xs">Moto Maps Ready</div>
               <div className="text-[10px] text-zinc-400 hidden sm:block">CarPlay & Android Auto</div>
             </div>
           </div>
@@ -250,7 +250,7 @@ export default function NavigationBannerSection() {
               <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
             <div>
-              <div className="font-semibold text-white text-xs">IPX7 Weatherproof</div>
+              <div className="font-semibold text-white text-xs">IP67 Weatherproof</div>
               <div className="text-[10px] text-zinc-400 hidden sm:block">Vibration-Damped Mounts</div>
             </div>
           </div>
@@ -261,7 +261,7 @@ export default function NavigationBannerSection() {
             </div>
             <div>
               <div className="font-semibold text-white text-xs">Dynamic Route Planning</div>
-              <div className="text-[10px] text-zinc-400 hidden sm:block">Dual 4K & Radar Telemetry</div>
+              <div className="text-[10px] text-zinc-400 hidden sm:block">Dual 2K Recording & Radar Telemetry</div>
             </div>
           </div>
 

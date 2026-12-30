@@ -31,10 +31,10 @@ export const navigationData = [
   {
     id: 'communication',
     title: 'Intercoms & Aux Lights',
-    href: '#categories?group=Audio%20%26%20Comms',
+    href: '#categories?group=Intercoms%20%26%20Aux%20Lights',
     isMegaMenu: true,
-    viewAllHref: '#categories',
-    subcategories: [...byGroup('Audio & Comms'), ...byGroup('Lighting & Safety')],
+    viewAllHref: '#categories?group=Intercoms%20%26%20Aux%20Lights',
+    subcategories: byGroup('Intercoms & Aux Lights'),
   },
   {
     id: 'accessories',

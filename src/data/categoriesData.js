@@ -27,9 +27,9 @@ export const CATEGORIES_DATA = [
     name: 'AOOCCI Navigation',
     shortName: 'AOOCCI',
     group: 'Navigation & Cockpit',
-    badge: 'DUAL 4K HUD',
+    badge: 'DUAL 2K HUD',
     itemCount: '6 Products',
-    desc: 'Dual 4K Sony Sensor Recording Cockpit Displays & GPS Dashcams',
+    desc: 'Dual 2K Sony Sensor Recording Cockpit Displays & GPS Dashcams',
     image: '/images/Aoocci.webp',
     accent: '#FECD08'
   },
@@ -48,7 +48,7 @@ export const CATEGORIES_DATA = [
     id: 'asmax-intercoms-chin-mounts',
     name: 'ASMAX Intercoms and Chin Mounts',
     shortName: 'Intercoms & Audio',
-    group: 'Audio & Comms',
+    group: 'Intercoms & Aux Lights',
     badge: 'VOICE MESH',
     itemCount: '14 Products',
     desc: 'Dynamic 10-rider voice mesh communication, ENC audio & aerodynamic chin docks',
@@ -59,7 +59,7 @@ export const CATEGORIES_DATA = [
     id: 'auxiliary-lights-fog-lights',
     name: 'Auxiliary Lights / Fog Lights',
     shortName: 'Aux Lighting',
-    group: 'Lighting & Safety',
+    group: 'Intercoms & Aux Lights',
     badge: 'EXTREME LUMENS',
     itemCount: '18 Products',
     desc: 'High-intensity dual LED projectors, amber fog pods & smart wiring relays',
@@ -112,38 +112,26 @@ export const CATEGORIES_DATA = [
     accent: '#FECD08'
   },
   {
-    id: 'cooling-riding-vest',
-    name: 'Cooling Riding Vest',
-    shortName: 'Cooling Vest',
+    id: 'riding-jersey-balaclavas',
+    name: 'Riding Jersey & Balaclavas',
+    shortName: 'Jerseys & Balaclavas',
     group: 'Touring Gears',
-    badge: 'ALL-WEATHER',
+    badge: 'BREATHABLE',
     itemCount: 'Explore',
-    desc: 'Evaporative cooling vests & breathable thermal gear engineered for hot highway rides',
+    desc: 'Moisture-wicking riding jerseys, UV balaclavas & breathable gear engineered for long highway rides',
     image: '/images/categories/Rider-Jersey.png',
     accent: '#38BDF8'
-  },
-  {
-    id: 'moto-maps',
-    name: 'MOTO Maps',
-    shortName: 'MOTO Maps',
-    group: 'Touring Gears',
-    badge: 'COMING SOON',
-    itemCount: 'Routes & Guides',
-    desc: 'Curated motorcycle touring routes, offline GPX packs & adventure trail maps across India',
-    image: '/images/LBC-MOTO.webp',
-    accent: '#FECD08'
   }
   /*
    * DEACTIVATED: Apparel categories paused until Print-on-Demand supplier supports custom API integration.
-   * Categories: riding-jersey-balaclavas, men-tshirts, women-tshirts, plus-oversized-tshirts, jackets-pullovers, caps-badges-more
+   * Categories: men-tshirts, women-tshirts, plus-oversized-tshirts, jackets-pullovers, caps-badges-more
    */
 ]
 
 export const CATEGORY_GROUPS = [
   'All Categories',
   'Navigation & Cockpit',
-  'Audio & Comms',
-  'Lighting & Safety',
+  'Intercoms & Aux Lights',
   'Accessories & Touring',
   'Touring Gears'
 ]
