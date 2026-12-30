@@ -78,15 +78,6 @@ export default function CollectionPage({
         if (!active || !Array.isArray(data)) return
         const mapped = data.map(mapBackendProductToCard)
         setProducts(mapped)
-        setSelectedVariants((prev) => {
-          const next = { ...prev }
-          mapped.forEach((p) => {
-            if (!next[p.id] && p.variants?.length > 0) {
-              next[p.id] = p.variants[0]
-            }
-          })
-          return next
-        })
       })
       .catch(() => {})
       .finally(() => {
@@ -613,11 +604,12 @@ export default function CollectionPage({
                   const isWishlisted = checkWishlisted(product.id)
                   const isAdded = !!addedItems[product.id]
                   const hasMultiVariants = Array.isArray(product.variantObjects) && product.variantObjects.length > 1
-                  const currentVariant = selectedVariants[product.id] || product.variants?.[0]
+                  const userPickedVariant = selectedVariants[product.id]
+                  const currentVariant = userPickedVariant || product.variants?.[0]
                   const activeVariantObj = hasMultiVariants
                     ? product.variantObjects.find((v) => v.name === currentVariant) || product.variantObjects[0]
                     : product.variantObjects?.[0] || null
-                  const displayImage = activeVariantObj?.image || product.image
+                  const displayImage = (userPickedVariant && activeVariantObj?.image) ? activeVariantObj.image : product.image
                   const displayPrice = activeVariantObj?.price ?? product.price
                   const mrpPrice = product.mrp && Number(product.mrp) > Number(displayPrice) ? Number(product.mrp) : null
                   const discountPct = mrpPrice ? Math.round(((mrpPrice - Number(displayPrice)) / mrpPrice) * 100) : 0

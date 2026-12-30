@@ -121,7 +121,7 @@ export function mapBackendProductToCard(p) {
         : p.is_sale
         ? "bg-[#FECD08] text-slate-950 font-black"
         : undefined,
-    image: variantObjects[0]?.image || baseImage,
+    image: baseImage,
     variants,
     variantObjects,
     raw: p,
